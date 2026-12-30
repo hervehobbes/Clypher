@@ -10,6 +10,12 @@ Encrypted history, instant keyboard search, text transformations on paste.
 WPF / .NET 10 application, encrypted SQLite database (SQLCipher), driven entirely from the
 keyboard through a single window opened by a global shortcut.
 
+## Installation
+
+Download `Clypher.exe` from the [latest release](https://github.com/hervehobbes/Clypher/releases/latest)
+and run it: Clypher starts in the notification area, and `Ctrl+Shift+V` opens the search window.
+There is no installer, and .NET does not need to be installed. Requires Windows 11 x64.
+
 The executable is not code-signed: Windows SmartScreen may warn on first launch. Each release
 publishes its SHA-256 checksum.
 
@@ -18,6 +24,7 @@ publishes its SHA-256 checksum.
 ## Contents
 
 - [Clypher](#clypher)
+  - [Installation](#installation)
   - [Contents](#contents)
   - [How it works](#how-it-works)
   - [Features](#features)
