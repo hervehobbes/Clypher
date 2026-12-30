@@ -11,7 +11,7 @@
     <NoWarn>$(NoWarn);WPF0001</NoWarn>
     <!-- Icône de l'exe (Explorateur, barre des tâches), incorporée dans le single-file. -->
     <ApplicationIcon>Assets\clypher.ico</ApplicationIcon>
-    <Version>1.0.10</Version>
+    <Version>1.1.0</Version>
     <!-- Shown in the Details tab of the file properties. -->
     <Copyright>Hervé Thouzard</Copyright>
   </PropertyGroup>
