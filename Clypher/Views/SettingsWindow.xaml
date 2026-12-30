@@ -1,0 +1,532 @@
+<Window x:Class="Clypher.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:helpers="clr-namespace:Clypher.Helpers"
+        xmlns:res="clr-namespace:Clypher.Resources"
+        x:Name="SettingsWindowRoot"
+        Style="{StaticResource BaseWindowStyle}"
+        Title="{x:Static res:Strings.Settings_Window_Title}"
+        Icon="{DynamicResource AppIcon}"
+        Width="900" Height="700"
+        ShowInTaskbar="False"
+        ResizeMode="CanResize">
+    <!-- Pas de WindowStartupLocation : CenterOwner sans Owner (fenêtre ouverte
+         depuis la tray) retombe sur un centrage à l'écran principal. Le placement
+         (position mémorisée, sinon écran courant) est fait par Services.WindowPlacer
+         avant Show(). -->
+    <Window.Resources>
+        <ResourceDictionary>
+
+            <!-- Style Card pour les sections -->
+            <Style x:Key="SettingsCardStyle" TargetType="Border">
+                <Setter Property="Background" Value="{DynamicResource BrushSurface}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource BrushBorder}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="CornerRadius" Value="8"/>
+                <Setter Property="Padding" Value="20"/>
+                <Setter Property="Margin" Value="0,0,0,16"/>
+                <Setter Property="Effect">
+                    <Setter.Value>
+                        <!-- Noir volontairement figé : une ombre portée est noire quelle que
+                             soit la polarité du thème, et DropShadowEffect.Color attend une
+                             Color, pas un pinceau — la basculer sur la palette imposerait un
+                             jeton Color en plus dans les 20 fichiers de thème, sans gain. -->
+                        <DropShadowEffect Color="#000000" Opacity="0.15" BlurRadius="8" ShadowDepth="2" Direction="270"/>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Style pour les titres de section -->
+            <Style x:Key="SectionHeaderStyle" TargetType="StackPanel">
+                <Setter Property="Orientation" Value="Horizontal"/>
+                <Setter Property="Margin" Value="0,0,0,12"/>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Margin="12" KeyboardNavigation.TabNavigation="Cycle" Background="{DynamicResource BrushBackground}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TabControl Grid.Row="0" x:Name="MainTabControl">
+            <TabItem x:Name="GeneralTab" Header="{x:Static res:Strings.Settings_Tab_General}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20">
+                    <StackPanel>
+                        <!-- Section : Démarrage -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel>
+                                <StackPanel Style="{StaticResource SectionHeaderStyle}">
+                                    <TextBlock Text="&#xE7E8;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                               Foreground="{DynamicResource BrushAccent}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                    <Label Content="{x:Static res:Strings.Settings_Label_Startup}" Target="{Binding ElementName=StartWithWindowsCheckBox}"
+                                           FontWeight="SemiBold" FontSize="14" Padding="0" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource BrushTextPrimary}"/>
+                                </StackPanel>
+                                <CheckBox x:Name="StartWithWindowsCheckBox" Content="{x:Static res:Strings.Settings_CheckBox_StartWithWindows}"
+                                          IsChecked="{Binding StartWithWindows}" FontSize="13" Padding="6,4" Margin="0,2,0,8"
+                                          AutomationProperties.AutomationId="StartWithWindowsCheckBox"/>
+                                <TextBlock Text="{x:Static res:Strings.Settings_Hint_StartWithWindows}"
+                                           Foreground="{DynamicResource BrushTextMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Section : Thème de l'application -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel>
+                                <StackPanel Style="{StaticResource SectionHeaderStyle}">
+                                    <TextBlock Text="&#xE771;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                               Foreground="{DynamicResource BrushAccent}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                    <Label Content="{x:Static res:Strings.Settings_Label_Theme}" Target="{Binding ElementName=ThemeComboBox}"
+                                           FontWeight="SemiBold" FontSize="14" Padding="0" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource BrushTextPrimary}"/>
+                                </StackPanel>
+                                <!-- Alimenté par ThemePalette.Options : ajouter un thème
+                                     ne demande aucune retouche ici. -->
+                                <ComboBox x:Name="ThemeComboBox"
+                                          Width="240" HorizontalAlignment="Left"
+                                          ItemsSource="{Binding ThemesDisponibles}"
+                                          DisplayMemberPath="Libelle"
+                                          SelectedValue="{Binding ThemePreference}"
+                                          SelectedValuePath="Id"
+                                          MaxDropDownHeight="360"
+                                          FontSize="13" Padding="8,6" Margin="0,0,0,8"
+                                          AutomationProperties.AutomationId="ThemeComboBox"/>
+                                <TextBlock Text="{x:Static res:Strings.Settings_Hint_ThemeFollowSystem}"
+                                           Foreground="{DynamicResource BrushTextMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Section : Icône de l'application -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel>
+                                <StackPanel Style="{StaticResource SectionHeaderStyle}">
+                                    <TextBlock Text="&#xE8B9;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                               Foreground="{DynamicResource BrushAccent}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                    <Label Content="{x:Static res:Strings.Settings_Label_AppIcon}" Target="{Binding ElementName=AppIconComboBox}"
+                                           FontWeight="SemiBold" FontSize="14" Padding="0" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource BrushTextPrimary}"/>
+                                </StackPanel>
+                                <ComboBox x:Name="AppIconComboBox"
+                                          Width="240" HorizontalAlignment="Left"
+                                          ItemsSource="{Binding IconesDisponibles}"
+                                          SelectedValue="{Binding AppIcon}"
+                                          SelectedValuePath="Id"
+                                          FontSize="13" Padding="8,6" Margin="0,0,0,8"
+                                          AutomationProperties.AutomationId="AppIconComboBox">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Image Source="{Binding Apercu}" Width="32" Height="32"
+                                                       RenderOptions.BitmapScalingMode="HighQuality" Margin="0,0,10,0"/>
+                                                <TextBlock Text="{Binding Libelle}" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                                <TextBlock Text="{x:Static res:Strings.Settings_Hint_AppIcon}"
+                                           Foreground="{DynamicResource BrushTextMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Section : Nombre maximum -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel>
+                                <StackPanel Style="{StaticResource SectionHeaderStyle}">
+                                    <TextBlock Text="&#xE716;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                               Foreground="{DynamicResource BrushAccent}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                    <Label Content="{x:Static res:Strings.Settings_Label_MaxHistorySize}" Target="{Binding ElementName=MaxHistorySizeTextBox}"
+                                           FontWeight="SemiBold" FontSize="14" Padding="0" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource BrushTextPrimary}"/>
+                                </StackPanel>
+                                <TextBox x:Name="MaxHistorySizeTextBox" Text="{Binding MaxHistorySize, UpdateSourceTrigger=PropertyChanged}"
+                                         helpers:PositiveIntegerValidation.IsEnabled="True"
+                                         Margin="0,0,0,8" FontSize="13" Padding="8,6"/>
+                                <TextBlock Text="{x:Static res:Strings.Settings_Hint_MaxHistorySize}"
+                                           Foreground="{DynamicResource BrushTextMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Section : Longueur maximale -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel>
+                                <StackPanel Style="{StaticResource SectionHeaderStyle}">
+                                    <TextBlock Text="&#xE8A7;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                               Foreground="{DynamicResource BrushAccent}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                    <Label Content="{x:Static res:Strings.Settings_Label_MaxContentLength}" Target="{Binding ElementName=MaxContentLengthTextBox}"
+                                           FontWeight="SemiBold" FontSize="14" Padding="0" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource BrushTextPrimary}"/>
+                                </StackPanel>
+                                <TextBox x:Name="MaxContentLengthTextBox" Text="{Binding MaxContentLength, UpdateSourceTrigger=PropertyChanged}"
+                                         helpers:PositiveIntegerValidation.IsEnabled="True"
+                                         Margin="0,0,0,8" FontSize="13" Padding="8,6"/>
+                                <TextBlock Text="{x:Static res:Strings.Settings_Hint_MaxContentLength}"
+                                           Foreground="{DynamicResource BrushTextMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Section : Types de contenus capturés -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel>
+                                <StackPanel Style="{StaticResource SectionHeaderStyle}">
+                                    <TextBlock Text="&#xE8C8;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                               Foreground="{DynamicResource BrushAccent}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                    <Label Content="{x:Static res:Strings.Settings_Label_CaptureTypes}" Target="{Binding ElementName=CaptureTextCheckBox}"
+                                           FontWeight="SemiBold" FontSize="14" Padding="0" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource BrushTextPrimary}"/>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,8">
+                                    <CheckBox x:Name="CaptureTextCheckBox" Content="{x:Static res:Strings.Settings_CheckBox_CaptureText}"
+                                              IsChecked="{Binding CaptureText}" FontSize="13" Padding="6,4" Margin="0,2"/>
+                                    <CheckBox x:Name="CaptureImagesCheckBox" Content="{x:Static res:Strings.Settings_CheckBox_CaptureImages}"
+                                              IsChecked="{Binding CaptureImages}" FontSize="13" Padding="6,4" Margin="0,2"/>
+                                    <CheckBox x:Name="CaptureFilesCheckBox" Content="{x:Static res:Strings.Settings_CheckBox_CaptureFiles}"
+                                              IsChecked="{Binding CaptureFiles}" FontSize="13" Padding="6,4" Margin="0,2"/>
+                                    <CheckBox x:Name="CaptureHtmlCheckBox" Content="{x:Static res:Strings.Settings_CheckBox_CaptureHtml}"
+                                              IsChecked="{Binding CaptureHtml}" IsEnabled="{Binding CaptureText}"
+                                              FontSize="13" Padding="6,4" Margin="0,2"/>
+                                </StackPanel>
+                                <TextBlock Text="{x:Static res:Strings.Settings_Hint_CaptureTypes}"
+                                           Foreground="{DynamicResource BrushTextMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Section : Confidentialité -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel>
+                                <StackPanel Style="{StaticResource SectionHeaderStyle}">
+                                    <TextBlock Text="&#xE72E;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                               Foreground="{DynamicResource BrushAccent}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                    <Label Content="{x:Static res:Strings.Settings_Label_Privacy}" Target="{Binding ElementName=RespectClipboardExclusionCheckBox}"
+                                           FontWeight="SemiBold" FontSize="14" Padding="0" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource BrushTextPrimary}"/>
+                                </StackPanel>
+                                <CheckBox x:Name="RespectClipboardExclusionCheckBox" Content="{x:Static res:Strings.Settings_CheckBox_RespectExclusion}"
+                                          IsChecked="{Binding RespectClipboardExclusionFormats}" FontSize="13" Padding="6,4" Margin="0,2,0,8"/>
+                                <TextBlock Text="{x:Static res:Strings.Settings_Hint_Exclusion}"
+                                           Foreground="{DynamicResource BrushTextMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                <CheckBox x:Name="DetectSensitiveContentCheckBox" Content="{x:Static res:Strings.Settings_CheckBox_DetectSensitive}"
+                                          IsChecked="{Binding DetectSensitiveContent}" FontSize="13" Padding="6,4" Margin="0,12,0,8"/>
+                                <TextBlock Text="{x:Static res:Strings.Settings_Hint_DetectSensitive}"
+                                           Foreground="{DynamicResource BrushTextMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Section : Collage multiple -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel>
+                                <StackPanel Style="{StaticResource SectionHeaderStyle}">
+                                    <TextBlock Text="&#xE77F;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                               Foreground="{DynamicResource BrushAccent}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                    <Label Content="{x:Static res:Strings.Settings_Label_MultiPaste}" Target="{Binding ElementName=MultiPasteSeparatorTextBox}"
+                                           FontWeight="SemiBold" FontSize="14" Padding="0" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource BrushTextPrimary}"/>
+                                </StackPanel>
+                                <TextBox x:Name="MultiPasteSeparatorTextBox"
+                                         Text="{Binding MultiPasteSeparator, UpdateSourceTrigger=PropertyChanged}"
+                                         Width="120" HorizontalAlignment="Left"
+                                         Margin="0,0,0,8" FontSize="13" Padding="8,6"/>
+                                <TextBlock Text="{x:Static res:Strings.Settings_Hint_MultiPasteSeparator}"
+                                           Foreground="{DynamicResource BrushTextMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Section : Affichage de la liste -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel>
+                                <StackPanel Style="{StaticResource SectionHeaderStyle}">
+                                    <TextBlock Text="&#xE8A9;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                               Foreground="{DynamicResource BrushAccent}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                    <Label Content="{x:Static res:Strings.Settings_Label_ListDisplay}" Target="{Binding ElementName=CompactEntryDisplayCheckBox}"
+                                           FontWeight="SemiBold" FontSize="14" Padding="0" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource BrushTextPrimary}"/>
+                                </StackPanel>
+                                <CheckBox x:Name="CompactEntryDisplayCheckBox" Content="{x:Static res:Strings.Settings_CheckBox_CompactDisplay}"
+                                          IsChecked="{Binding CompactEntryDisplay}" FontSize="13" Padding="6,4" Margin="0,2,0,8"/>
+                                <CheckBox x:Name="ImageHoverPreviewCheckBox" Content="{x:Static res:Strings.Settings_CheckBox_ImagePreview}"
+                                          IsChecked="{Binding ImageHoverPreview}" FontSize="13" Padding="6,4" Margin="0,2,0,8"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Section : Purge des éléments supprimés -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel>
+                                <StackPanel Style="{StaticResource SectionHeaderStyle}">
+                                    <TextBlock Text="&#xE74D;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                               Foreground="{DynamicResource BrushAccent}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                    <Label Content="{x:Static res:Strings.Settings_Label_PurgeDeletedAfter}"
+                                           Target="{Binding ElementName=DeletedEntriesRetentionDaysTextBox}"
+                                           FontWeight="SemiBold" FontSize="14" Padding="0" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource BrushTextPrimary}"/>
+                                </StackPanel>
+                                <TextBox x:Name="DeletedEntriesRetentionDaysTextBox"
+                                         Text="{Binding DeletedEntriesRetentionDays, UpdateSourceTrigger=PropertyChanged}"
+                                         helpers:PositiveIntegerValidation.IsEnabled="True"
+                                         Margin="0,0,0,8" FontSize="13" Padding="8,6"/>
+                                <TextBlock Text="{x:Static res:Strings.Settings_Hint_PurgeDeleted}"
+                                           Foreground="{DynamicResource BrushTextMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Section : Dossier des paramètres -->
+                        <Border Style="{StaticResource SettingsCardStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xF12B;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                           Foreground="{DynamicResource BrushAccent}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <TextBlock VerticalAlignment="Center">
+                                    <Hyperlink Command="{Binding OpenSettingsFolderCommand}" Foreground="{DynamicResource BrushAccent}">
+                                        <Run Text="{x:Static res:Strings.Settings_Link_OpenSettingsFolder}"/>
+                                    </Hyperlink>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Section : Maintenance -->
+                        <Border Style="{StaticResource SettingsCardStyle}" Margin="0">
+                            <StackPanel>
+                                <StackPanel Style="{StaticResource SectionHeaderStyle}">
+                                    <TextBlock Text="&#xE90F;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                               Foreground="{DynamicResource BrushAccent}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                    <Label Content="{x:Static res:Strings.Settings_Label_Maintenance}" Target="{Binding ElementName=VacuumButton}"
+                                           FontWeight="SemiBold" FontSize="14" Padding="0" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource BrushTextPrimary}"/>
+                                </StackPanel>
+                                <Button x:Name="EmptyTrashButton" Content="{x:Static res:Strings.Settings_Btn_EmptyTrash}" Width="160" Padding="12,8"
+                                        HorizontalAlignment="Left" Margin="0,0,0,8" Command="{Binding EmptyTrashCommand}"/>
+                                <TextBlock Text="{Binding TrashStatus}" Foreground="{DynamicResource BrushTextMuted}"
+                                           FontSize="13" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                                <Button x:Name="VacuumButton" Content="{x:Static res:Strings.Settings_Btn_Vacuum}" Width="160" Padding="12,8"
+                                        HorizontalAlignment="Left" Margin="0,0,0,8" Command="{Binding VacuumCommand}"/>
+                                <TextBlock Text="{Binding VacuumResult}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,4">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{DynamicResource BrushTextPrimary}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding VacuumResultIsError}" Value="True">
+                                                    <Setter Property="Foreground" Value="{DynamicResource BrushDanger}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <TextBlock Text="{x:Static res:Strings.Settings_Hint_Vacuum}"
+                                           Foreground="{DynamicResource BrushTextMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem x:Name="HotkeyTab" Header="{x:Static res:Strings.Settings_Tab_Hotkey}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20">
+                    <Border Style="{StaticResource SettingsCardStyle}" Margin="0">
+                        <StackPanel>
+                            <StackPanel Style="{StaticResource SectionHeaderStyle}">
+                                <TextBlock Text="&#xE765;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                           Foreground="{DynamicResource BrushAccent}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <TextBlock Text="{x:Static res:Strings.Settings_Label_CurrentHotkey}" FontWeight="SemiBold" FontSize="14"
+                                           Foreground="{DynamicResource BrushTextPrimary}" VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <TextBox x:Name="HotkeyTextBox"
+                                     IsReadOnly="True"
+                                     Focusable="True"
+                                     Text="{Binding HotkeyDisplay, Mode=OneWay}"
+                                     PreviewKeyDown="OnHotkeyPreviewKeyDown"
+                                     Margin="0,0,0,16"
+                                     FontSize="16"
+                                     FontWeight="SemiBold"
+                                     HorizontalAlignment="Center"
+                                     Width="280"
+                                     TextAlignment="Center"
+                                     Padding="8,10"
+                                     Background="{DynamicResource BrushBackgroundAlt}"
+                                     Foreground="{DynamicResource BrushTextPrimary}"
+                                     Cursor="Hand">
+                                <TextBox.Style>
+                                    <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                                        <Setter Property="BorderBrush" Value="{DynamicResource BrushBorder}"/>
+                                        <Setter Property="BorderThickness" Value="2"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsCapturingHotkey}" Value="True">
+                                                <Setter Property="BorderBrush" Value="{DynamicResource BrushAccent}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBox.Style>
+                            </TextBox>
+
+                            <Button HorizontalAlignment="Center" Width="160" Margin="0,0,0,16" Padding="12,8">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                        <Setter Property="Content" Value="{x:Static res:Strings.Settings_Btn_ModifyHotkey}"/>
+                                        <Setter Property="Command" Value="{Binding StartHotkeyCaptureCommand}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsCapturingHotkey}" Value="True">
+                                                <Setter Property="Content" Value="{x:Static res:Strings.Settings_Btn_ConfirmHotkey}"/>
+                                                <Setter Property="Command" Value="{Binding ValidateHotkeyCommand}"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+
+                            <TextBlock Text="{x:Static res:Strings.Settings_Hint_HotkeyCapture}"
+                                       Foreground="{DynamicResource BrushTextMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+                            <TextBlock Text="{x:Static res:Strings.Settings_Status_WaitingForHotkey}"
+                                       Foreground="{DynamicResource BrushAccent}" FontSize="13" FontWeight="SemiBold"
+                                       Visibility="Collapsed">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsCapturingHotkey}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem x:Name="ExcludedAppsTab" Header="{x:Static res:Strings.Settings_Tab_ExcludedApps}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20">
+                    <Border Style="{StaticResource SettingsCardStyle}" Margin="0">
+                        <StackPanel>
+                            <StackPanel Style="{StaticResource SectionHeaderStyle}">
+                                <TextBlock Text="&#xE746;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                           Foreground="{DynamicResource BrushAccent}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                <TextBlock Text="{x:Static res:Strings.Settings_Label_IgnoredApps}" FontWeight="SemiBold" FontSize="14"
+                                           Foreground="{DynamicResource BrushTextPrimary}" VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <Border BorderBrush="{DynamicResource BrushBorder}" BorderThickness="1" CornerRadius="6"
+                                    Background="{DynamicResource BrushBackgroundAlt}" Margin="0,0,0,16" MinHeight="220">
+                                <ListBox ItemsSource="{Binding ExcludedApps}" BorderThickness="0" Background="Transparent">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="12,6">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{Binding}" VerticalAlignment="Center" FontSize="13"
+                                                           Foreground="{DynamicResource BrushTextPrimary}"/>
+                                                <Button Grid.Column="1" Content="&#xE106;" FontFamily="Segoe MDL2 Assets" Width="36" Height="32"
+                                                        Command="{Binding DataContext.RemoveExcludedAppCommand, ElementName=SettingsWindowRoot}"
+                                                        CommandParameter="{Binding}" ToolTip="{x:Static res:Strings.Settings_Tooltip_RemoveExcludedApp}">
+                                                    <Button.Style>
+                                                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                                            <Setter Property="Background" Value="Transparent"/>
+                                                            <Setter Property="BorderThickness" Value="0"/>
+                                                            <Setter Property="Foreground" Value="{DynamicResource BrushTextMuted}"/>
+                                                            <Style.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter Property="Background" Value="{DynamicResource BrushAccent}"/>
+                                                                    <Setter Property="Foreground" Value="{DynamicResource BrushOnAccent}"/>
+                                                                </Trigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Button.Style>
+                                                </Button>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Border>
+
+                            <TextBlock Text="{x:Static res:Strings.Settings_Label_RunningApps}" FontWeight="SemiBold" FontSize="13"
+                                       Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,12"/>
+
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <ComboBox Grid.Column="0" ItemsSource="{Binding RunningApps}"
+                                          SelectedItem="{Binding SelectedRunningApp}"
+                                          IsEditable="True" TextSearch.TextPath="."
+                                          ToolTip="{x:Static res:Strings.Settings_Tooltip_RunningAppsInput}"
+                                          VerticalAlignment="Center" FontSize="13" Padding="8,6">
+                                    <ComboBox.Style>
+                                        <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+                                            <Setter Property="Background" Value="{DynamicResource BrushBackgroundAlt}"/>
+                                            <Setter Property="BorderBrush" Value="{DynamicResource BrushBorder}"/>
+                                            <Setter Property="BorderThickness" Value="1"/>
+                                            <Setter Property="Foreground" Value="{DynamicResource BrushTextPrimary}"/>
+                                        </Style>
+                                    </ComboBox.Style>
+                                </ComboBox>
+                                <Button Grid.Column="1" Content="{x:Static res:Strings.Settings_Btn_AddRunningApp}" Margin="12,0,8,0" Padding="16,8"
+                                        Command="{Binding AddRunningAppCommand}" Width="120">
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+                                            <Setter Property="Background" Value="{DynamicResource BrushAccent}"/>
+                                            <Setter Property="Foreground" Value="{DynamicResource BrushOnAccent}"/>
+                                            <Style.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter Property="Opacity" Value="0.8"/>
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                                <Button Grid.Column="2" Content="&#xE117;" FontFamily="Segoe MDL2 Assets"
+                                        ToolTip="{x:Static res:Strings.Settings_Tooltip_RefreshRunningApps}"
+                                        Command="{Binding RefreshRunningAppsCommand}" Width="40" Height="36" Padding="0">
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                            <Setter Property="Background" Value="Transparent"/>
+                                            <Setter Property="BorderThickness" Value="1"/>
+                                            <Setter Property="BorderBrush" Value="{DynamicResource BrushBorder}"/>
+                                            <Setter Property="Foreground" Value="{DynamicResource BrushTextMuted}"/>
+                                            <Style.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter Property="Background" Value="{DynamicResource BrushAccent}"/>
+                                                    <Setter Property="Foreground" Value="{DynamicResource BrushOnAccent}"/>
+                                                    <Setter Property="BorderBrush" Value="{DynamicResource BrushAccent}"/>
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem x:Name="TransformRulesTab" Header="{x:Static res:Strings.Settings_Tab_TransformRules}"/>
+            <TabItem x:Name="ScriptsTab" Header="{x:Static res:Strings.Settings_Tab_Scripts}"/>
+            <TabItem x:Name="GroupsTab" Header="{x:Static res:Strings.Settings_Tab_Groups}"/>
+            <TabItem x:Name="WorkspacesTab" Header="{x:Static res:Strings.Settings_Tab_Workspaces}"/>
+            <TabItem x:Name="TagsTab" Header="{x:Static res:Strings.Settings_Tab_Tags}"/>
+            <TabItem x:Name="ImportExportTab" Header="{x:Static res:Strings.Settings_Tab_ImportExport}"/>
+            <TabItem x:Name="StatisticsTab" Header="{x:Static res:Strings.Settings_Tab_Statistics}"/>
+            <TabItem x:Name="ErrorsTab" Header="{x:Static res:Strings.Settings_Tab_Errors}"/>
+        </TabControl>
+
+        <Grid Grid.Row="1" Margin="0,8,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock x:Name="VersionInfoText" Grid.Column="0" VerticalAlignment="Center"
+                       Foreground="{DynamicResource BrushTextMuted}" FontSize="11"/>
+
+            <StackPanel x:Name="SaveCancelButtons" Grid.Column="1" Orientation="Horizontal">
+                <Button Content="{x:Static res:Strings.Settings_Btn_Cancel}" Width="90" Command="{Binding CancelCommand}" IsCancel="True"/>
+                <Button Content="{x:Static res:Strings.Settings_Btn_Save}" Width="90" Margin="8,0,0,0" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding SaveCommand}" IsDefault="True"/>
+            </StackPanel>
+            <Button x:Name="CloseButton" Grid.Column="1" Content="{x:Static res:Strings.Settings_Btn_Close}"
+                    Width="90" IsCancel="True" Click="OnCloseClick" Visibility="Collapsed"/>
+        </Grid>
+    </Grid>
+</Window>

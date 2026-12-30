@@ -1,0 +1,78 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- La palette Brush* est composée à l'exécution par ThemePalette (fragments de
+         Themes/Fragments/) et injectée par ThemeService. Les styles ci-dessous la
+         référencent en DynamicResource — obligatoire : StaticResource est figé au
+         chargement et ne verrait jamais la palette, injectée après ce fichier. -->
+
+    <!-- Window : Fluent n'a pas de style implicite Window, on garde le nôtre. -->
+    <Style x:Key="BaseWindowStyle" TargetType="Window">
+        <Setter Property="Background" Value="{DynamicResource BrushBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrushTextPrimary}" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontSize" Value="13" />
+    </Style>
+
+    <!-- TextBox : rebasé sur Fluent (template/focus/coins arrondis fournis par
+         Fluent), on ne garde que la palette. -->
+    <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+        <Setter Property="Background" Value="{DynamicResource BrushSurface}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrushTextPrimary}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BrushBorder}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource BrushTextPrimary}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource BrushAccent}" />
+    </Style>
+
+    <!-- Button : rebasé sur Fluent, ControlTemplate custom retiré. Les Setter de
+         palette (Background/Foreground/BorderBrush) s'appliquent à l'état de repos
+         (le template Fluent utilise {TemplateBinding Background}). Pas de trigger
+         IsMouseOver ici : le survol/pressé est géré par le template Fluent lui-même
+         (via {DynamicResource ButtonBackgroundPointerOver}, qui l'emporte sur un
+         Style.Trigger). Le survol est donc le survol Fluent natif — décision assumée. -->
+    <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Background" Value="{DynamicResource BrushSurface}" />
+        <Setter Property="Foreground" Value="{DynamicResource BrushTextPrimary}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BrushBorder}" />
+        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style x:Key="PrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Background" Value="{DynamicResource BrushAccent}" />
+    </Style>
+
+    <!-- ListBox / ListBoxItem : rebasés sur Fluent, ControlTemplate custom retiré.
+         Focusable reste True (défaut Fluent : Focusable=False casse la sélection au clic).
+         La couleur de sélection vient des
+         pinceaux ListBoxItemSelected*ThemeBrush de Fluent, désormais teintés par
+         ClypherAccent du thème courant — un Style.Trigger Background serait sans effet
+         (le trigger de template Fluent l'emporte).
+         Source : dotnet/wpf .../Styles/ListBoxItem.xaml -->
+    <Style TargetType="ListBox" BasedOn="{StaticResource {x:Type ListBox}}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{DynamicResource BrushTextPrimary}" />
+    </Style>
+
+    <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+        <Setter Property="Focusable" Value="True" />
+        <Setter Property="Padding" Value="8,6" />
+        <Setter Property="Foreground" Value="{DynamicResource BrushTextPrimary}" />
+    </Style>
+
+    <!-- ComboBox / ComboBoxItem : rebasés sur Fluent SANS forcer les couleurs.
+         Un simple Setter Background/Foreground casse le rendu (texte de la
+         sélection fermée + fond du popup pilotés par des ressources de thème
+         Fluent, pas par TemplateBinding Background/Foreground). On laisse Fluent
+         piloter les couleurs pour un rendu cohérent fermé/ouvert. -->
+    <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}" />
+
+    <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}" />
+
+    <!-- CheckBox -->
+    <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+        <Setter Property="Foreground" Value="{DynamicResource BrushTextPrimary}" />
+    </Style>
+
+</ResourceDictionary>

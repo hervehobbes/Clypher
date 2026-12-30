@@ -1,0 +1,28 @@
+<Project>
+
+  <PropertyGroup>
+    <!-- Cible unique : Windows 11 x64. Un build RID-specific ne copie
+         que le natif SQLCipher win-x64, à plat dans la sortie, au lieu de l'arborescence
+         runtimes/ complète (~25 RID livrés par SQLitePCLRaw.lib.e_sqlcipher). -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+
+    <!-- Depuis .NET 6, déclarer un RuntimeIdentifier n'implique plus self-contained.
+         Explicite ici pour lever toute ambiguïté sur les builds de dev. Le publish
+         single-file passe SelfContained=true en ligne de commande : une propriété
+         globale MSBuild l'emporte sur celle-ci, le publish reste donc inchangé. -->
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+
+  <!-- Portes de sécurité bloquantes dès la compilation (les trois projets), pas seulement
+       sous le -warnaserror de la DoD. CodeAnalysisTreatWarningsAsErrors est nécessaire : le
+       SDK fixe chaque règle CA en « warning » par identifiant, ce qui l'emporte sur toute
+       sévérité de catégorie ; la propriété lui fait choisir ses fichiers *_warnaserror. -->
+  <PropertyGroup>
+    <AnalysisModeSecurity>All</AnalysisModeSecurity>
+    <CodeAnalysisTreatWarningsAsErrors>true</CodeAnalysisTreatWarningsAsErrors>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <WarningsAsErrors>$(WarningsAsErrors);NU1903;NU1904</WarningsAsErrors>
+  </PropertyGroup>
+
+</Project>

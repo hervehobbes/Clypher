@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Clypher/Clypher.csproj" />
+  <Project Path="Clypher.Tests/Clypher.Tests.csproj" />
+  <Project Path="Clypher.UiTests/Clypher.UiTests.csproj" />
+</Solution>

@@ -1,0 +1,67 @@
+<!-- One Dark — thème sombre. Source : dépôt atom/one-dark-syntax (+ gris d'interface d'atom/one-dark-ui)
+     fond #282C34 · chrome #21252B · barre de titre #181A1F · survol #2C313A · bord #3E4452
+     mono-1 #ABB2BF · mono-2 #828997 · mono-3 #5C6370
+     blue #61AFEF · cyan #56B6C2 · red #E06C75 · green #98C379 · yellow #E5C07B
+
+     Fragment XML sans élément racine : concaténé par ThemeService entre les voiles de
+     polarité et la couche de pinceaux Fluent (cf. outils/Extraire-Fluent.ps1).
+     • Texte atténué : mono-3 #5C6370 ne passe pas 3:1 sur le fond — le rôle échoit à mono-2
+     #828997 (le jeton texte secondaire reprend le même ton, la palette n'en offre pas plus). -->
+
+<!-- === Rampe d'accent (consommée par les pinceaux Fluent) ================== -->
+<Color x:Key="ClypherAccent">#61AFEF</Color>
+<Color x:Key="ClypherAccentFill">#61AFEF</Color>
+<Color x:Key="ClypherAccentText">#56B6C2</Color>
+
+<!-- === Fonds et surfaces =================================================== -->
+<Color x:Key="ApplicationBackgroundColor">#282C34</Color>
+<Color x:Key="SolidBackgroundFillColorBase">#282C34</Color>
+<Color x:Key="SolidBackgroundFillColorBaseAlt">#181A1F</Color>
+<Color x:Key="SolidBackgroundFillColorSecondary">#21252B</Color>
+<Color x:Key="SolidBackgroundFillColorTertiary">#2C313A</Color>
+<Color x:Key="SolidBackgroundFillColorQuarternary">#3E4452</Color>
+<Color x:Key="ControlSolidFillColorDefault">#2C313A</Color>
+<Color x:Key="AcrylicBackgroundFillColorDefault">#21252B</Color>
+<Color x:Key="LayerOnMicaBaseAltFillColorTertiary">#2C313A</Color>
+
+<!-- === Textes ============================================================== -->
+<Color x:Key="TextFillColorPrimary">#ABB2BF</Color>
+<Color x:Key="TextFillColorSecondary">#828997</Color>
+<Color x:Key="TextFillColorTertiary">#828997</Color>
+<Color x:Key="TextFillColorDisabled">#5C6370</Color>
+<Color x:Key="TextFillColorInverse">#282C34</Color>
+<!-- « OnAccent » : posé SUR l'accent #61AFEF lumineux, donc sombre. -->
+<Color x:Key="TextOnAccentFillColorPrimary">#282C34</Color>
+<Color x:Key="TextOnAccentFillColorSecondary">#21252B</Color>
+<Color x:Key="TextOnAccentFillColorDisabled">#5C6370</Color>
+<Color x:Key="TextOnAccentFillColorSelectedText">#282C34</Color>
+
+<!-- === Contours ============================================================ -->
+<Color x:Key="CardStrokeColorDefaultSolid">#2C313A</Color>
+<Color x:Key="FocusStrokeColorOuter">#ABB2BF</Color>
+
+<!-- === Couleurs sémantiques ================================================ -->
+<Color x:Key="SystemFillColorSuccess">#98C379</Color>
+<Color x:Key="SystemFillColorCaution">#E5C07B</Color>
+<Color x:Key="SystemFillColorCritical">#E06C75</Color>
+<Color x:Key="SystemFillColorSolidNeutral">#828997</Color>
+<Color x:Key="SystemFillColorSuccessBackground">#2C313A</Color>
+<Color x:Key="SystemFillColorCautionBackground">#2C313A</Color>
+<Color x:Key="SystemFillColorCriticalBackground">#2C313A</Color>
+<Color x:Key="SystemFillColorSolidAttentionBackground">#3E4452</Color>
+<Color x:Key="SystemFillColorSolidNeutralBackground">#3E4452</Color>
+
+<!-- === Jetons Clypher (consommés par les vues en DynamicResource) ========== -->
+<SolidColorBrush x:Key="BrushBackground"    Color="#282C34" />
+<SolidColorBrush x:Key="BrushBackgroundAlt" Color="#21252B" />
+<SolidColorBrush x:Key="BrushSurface"       Color="#2C313A" />
+<SolidColorBrush x:Key="BrushBorder"        Color="#3E4452" />
+<SolidColorBrush x:Key="BrushAccent"        Color="#61AFEF" />
+<SolidColorBrush x:Key="BrushAccentHover"   Color="#56B6C2" />
+<SolidColorBrush x:Key="BrushTextPrimary"   Color="#ABB2BF" />
+<SolidColorBrush x:Key="BrushTextSecondary" Color="#828997" />
+<SolidColorBrush x:Key="BrushTextMuted"     Color="#828997" />
+<SolidColorBrush x:Key="BrushDanger"        Color="#E06C75" />
+<SolidColorBrush x:Key="BrushSuccess"       Color="#98C379" />
+<SolidColorBrush x:Key="BrushSelection"     Color="#3361AFEF" />
+<SolidColorBrush x:Key="BrushOnAccent"      Color="#282C34" />

@@ -1,0 +1,178 @@
+<UserControl x:Class="Clypher.Views.StatisticsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:Clypher.Converters"
+             xmlns:models="clr-namespace:Clypher.Models"
+             xmlns:res="clr-namespace:Clypher.Resources"
+             Loaded="OnLoaded">
+    <UserControl.Resources>
+        <conv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+    </UserControl.Resources>
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Barre de titre + sélecteur de workspace + bouton Actualiser -->
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Orientation="Horizontal">
+                <TextBlock Text=" &#xE9D2;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                           Foreground="{DynamicResource BrushAccent}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBlock Text="{x:Static res:Strings.Statistics_Header_Title}"
+                           FontWeight="SemiBold" FontSize="14"
+                           Foreground="{DynamicResource BrushTextPrimary}" VerticalAlignment="Center"/>
+            </StackPanel>
+            <ComboBox Grid.Column="1" ItemsSource="{Binding WorkspaceOptions}"
+                      SelectedItem="{Binding SelectedWorkspaceOption}"
+                      DisplayMemberPath="Label" MinWidth="160" Margin="0,0,12,0"
+                      Visibility="{Binding HasWorkspaceChoice, Converter={StaticResource BoolToVisibilityConverter}}"/>
+            <Button Grid.Column="2" ToolTip="{x:Static res:Strings.Statistics_Tooltip_Refresh}"
+                    Command="{Binding RefreshCommand}" Padding="12,6">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE72C;" FontFamily="Segoe MDL2 Assets"
+                               VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <AccessText Text="{x:Static res:Strings.Statistics_Btn_Refresh}"
+                                VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+        </Grid>
+
+        <!-- Indicateur de chargement -->
+        <TextBlock Grid.Row="0" Text="{x:Static res:Strings.Statistics_Status_Computing}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                   Margin="0,0,0,12" Foreground="{DynamicResource BrushTextMuted}" FontSize="12">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsLoading}" Value="True">
+                            <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
+
+        <!-- Trois ventilations côte à côte -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Par mois -->
+            <Border Grid.Column="0" Background="{DynamicResource BrushBackgroundAlt}"
+                    BorderBrush="{DynamicResource BrushBorder}" BorderThickness="1"
+                    CornerRadius="8" Padding="16" Margin="0,0,8,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="{x:Static res:Strings.Statistics_Header_ByMonth}" FontWeight="SemiBold" FontSize="13"
+                               Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,8"/>
+                    <ScrollViewer Grid.Row="1"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  Padding="0,0,14,0">
+                    <ItemsControl ItemsSource="{Binding ByMonth}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type models:StatBucket}">
+                                <Grid Margin="0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{Binding Label}"
+                                               Foreground="{DynamicResource BrushTextPrimary}" FontSize="13"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Count}"
+                                               Foreground="{DynamicResource BrushTextMuted}" FontSize="13"
+                                               Margin="12,0,0,0"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+
+            <!-- Par type -->
+            <Border Grid.Column="1" Background="{DynamicResource BrushBackgroundAlt}"
+                    BorderBrush="{DynamicResource BrushBorder}" BorderThickness="1"
+                    CornerRadius="8" Padding="16" Margin="8,0,8,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="{x:Static res:Strings.Statistics_Header_ByType}" FontWeight="SemiBold" FontSize="13"
+                               Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,8"/>
+                    <ScrollViewer Grid.Row="1"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  Padding="0,0,14,0">
+                    <ItemsControl ItemsSource="{Binding ByType}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type models:StatBucket}">
+                                <Grid Margin="0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{Binding Label}"
+                                               Foreground="{DynamicResource BrushTextPrimary}" FontSize="13"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Count}"
+                                               Foreground="{DynamicResource BrushTextMuted}" FontSize="13"
+                                               Margin="12,0,0,0"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+
+            <!-- Par application -->
+            <Border Grid.Column="2" Background="{DynamicResource BrushBackgroundAlt}"
+                    BorderBrush="{DynamicResource BrushBorder}" BorderThickness="1"
+                    CornerRadius="8" Padding="16" Margin="8,0,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="{x:Static res:Strings.Statistics_Header_ByApp}" FontWeight="SemiBold" FontSize="13"
+                               Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,0,8"/>
+                    <ScrollViewer Grid.Row="1"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  Padding="0,0,14,0">
+                    <ItemsControl ItemsSource="{Binding ByApp}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type models:StatBucket}">
+                                <Grid Margin="0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{Binding Label}"
+                                               Foreground="{DynamicResource BrushTextPrimary}" FontSize="13"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Count}"
+                                               Foreground="{DynamicResource BrushTextMuted}" FontSize="13"
+                                               Margin="12,0,0,0"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

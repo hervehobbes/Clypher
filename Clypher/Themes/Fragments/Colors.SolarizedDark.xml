@@ -1,0 +1,68 @@
+<!-- Solarized Sombre — thème sombre. Palette officielle : https://ethanschoonover.com/solarized
+     base03 #002B36 · base02 #073642 · base01 #586E75 · base00 #657B83
+     base1 #93A1A1 · base0 #839496 · blue #268BD2 · cyan #2AA198
+     green #859900 · yellow #B58900 · red #DC322F
+
+     Fragment XML sans élément racine : concaténé par ThemeService entre les voiles de
+     polarité et la couche de pinceaux Fluent (cf. outils/Extraire-Fluent.ps1).
+     • Texte courant : base1 (emphase officielle de Solarized) — base0 #839496, le corps de
+     référence de Vim, ne passe pas 4,5:1 sur la surface base02.
+     • La palette n'offre que deux fonds : Tertiary reprend base02, BaseAlt reprend base03. -->
+
+<!-- === Rampe d'accent (consommée par les pinceaux Fluent) ================== -->
+<Color x:Key="ClypherAccent">#268BD2</Color>
+<Color x:Key="ClypherAccentFill">#268BD2</Color>
+<Color x:Key="ClypherAccentText">#2AA198</Color>
+
+<!-- === Fonds et surfaces =================================================== -->
+<Color x:Key="ApplicationBackgroundColor">#002B36</Color>
+<Color x:Key="SolidBackgroundFillColorBase">#002B36</Color>
+<Color x:Key="SolidBackgroundFillColorBaseAlt">#002B36</Color>
+<Color x:Key="SolidBackgroundFillColorSecondary">#073642</Color>
+<Color x:Key="SolidBackgroundFillColorTertiary">#073642</Color>
+<Color x:Key="SolidBackgroundFillColorQuarternary">#586E75</Color>
+<Color x:Key="ControlSolidFillColorDefault">#073642</Color>
+<Color x:Key="AcrylicBackgroundFillColorDefault">#073642</Color>
+<Color x:Key="LayerOnMicaBaseAltFillColorTertiary">#073642</Color>
+
+<!-- === Textes ============================================================== -->
+<Color x:Key="TextFillColorPrimary">#93A1A1</Color>
+<Color x:Key="TextFillColorSecondary">#839496</Color>
+<Color x:Key="TextFillColorTertiary">#657B83</Color>
+<Color x:Key="TextFillColorDisabled">#586E75</Color>
+<Color x:Key="TextFillColorInverse">#002B36</Color>
+<!-- « OnAccent » : posé SUR l'accent #268BD2 sombre, donc clair. -->
+<Color x:Key="TextOnAccentFillColorPrimary">#FDF6E3</Color>
+<Color x:Key="TextOnAccentFillColorSecondary">#EEE8D5</Color>
+<Color x:Key="TextOnAccentFillColorDisabled">#93A1A1</Color>
+<Color x:Key="TextOnAccentFillColorSelectedText">#FDF6E3</Color>
+
+<!-- === Contours ============================================================ -->
+<Color x:Key="CardStrokeColorDefaultSolid">#073642</Color>
+<Color x:Key="FocusStrokeColorOuter">#93A1A1</Color>
+
+<!-- === Couleurs sémantiques ================================================ -->
+<Color x:Key="SystemFillColorSuccess">#859900</Color>
+<Color x:Key="SystemFillColorCaution">#B58900</Color>
+<Color x:Key="SystemFillColorCritical">#DC322F</Color>
+<Color x:Key="SystemFillColorSolidNeutral">#839496</Color>
+<Color x:Key="SystemFillColorSuccessBackground">#073642</Color>
+<Color x:Key="SystemFillColorCautionBackground">#073642</Color>
+<Color x:Key="SystemFillColorCriticalBackground">#073642</Color>
+<Color x:Key="SystemFillColorSolidAttentionBackground">#586E75</Color>
+<Color x:Key="SystemFillColorSolidNeutralBackground">#586E75</Color>
+
+<!-- === Jetons Clypher (consommés par les vues en DynamicResource) ========== -->
+<SolidColorBrush x:Key="BrushBackground"    Color="#002B36" />
+<SolidColorBrush x:Key="BrushBackgroundAlt" Color="#073642" />
+<SolidColorBrush x:Key="BrushSurface"       Color="#073642" />
+<SolidColorBrush x:Key="BrushBorder"        Color="#586E75" />
+<SolidColorBrush x:Key="BrushAccent"        Color="#268BD2" />
+<SolidColorBrush x:Key="BrushAccentHover"   Color="#2AA198" />
+<SolidColorBrush x:Key="BrushTextPrimary"   Color="#93A1A1" />
+<SolidColorBrush x:Key="BrushTextSecondary" Color="#839496" />
+<SolidColorBrush x:Key="BrushTextMuted"     Color="#657B83" />
+<SolidColorBrush x:Key="BrushDanger"        Color="#DC322F" />
+<SolidColorBrush x:Key="BrushSuccess"       Color="#859900" />
+<SolidColorBrush x:Key="BrushSelection"     Color="#33268BD2" />
+<SolidColorBrush x:Key="BrushOnAccent"      Color="#FDF6E3" />

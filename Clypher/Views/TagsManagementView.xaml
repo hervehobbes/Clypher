@@ -1,0 +1,162 @@
+﻿<UserControl x:Class="Clypher.Views.TagsManagementView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Clypher.Views"
+             xmlns:conv="clr-namespace:Clypher.Converters"
+             xmlns:res="clr-namespace:Clypher.Resources"
+             Loaded="OnLoaded">
+    <UserControl.Resources>
+        <local:TruncateConverter x:Key="TruncateConverter"/>
+        <conv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+    </UserControl.Resources>
+    <Grid Margin="12" KeyboardNavigation.TabNavigation="Cycle">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Gauche : liste des tags -->
+        <Border Grid.Column="0" Background="{DynamicResource BrushBackgroundAlt}"
+                BorderBrush="{DynamicResource BrushBorder}" BorderThickness="1"
+                CornerRadius="8" Padding="16">
+            <ListBox Background="Transparent" BorderThickness="0"
+                     ItemsSource="{Binding Tags}" SelectedItem="{Binding SelectedTag}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Margin="4,2">
+                            <TextBlock Text="&#x1F517;" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="14"
+                                       ToolTip="{x:Static res:Strings.TagsManagement_Tooltip_SharedTag}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsShared}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock Text="{Binding Name}" VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding EntryCount, StringFormat=' ({0})'}"
+                                       Foreground="{DynamicResource BrushTextMuted}" VerticalAlignment="Center" FontSize="12" Margin="4,0,0,0"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+
+        <!-- Droite : recherche par tags (toujours visible) + détail du tag sélectionné -->
+        <Border Grid.Column="1" Background="{DynamicResource BrushBackgroundAlt}"
+                BorderBrush="{DynamicResource BrushBorder}" BorderThickness="1"
+                CornerRadius="8" Padding="20" Margin="12,0,0,0" Width="320">
+            <StackPanel>
+                <!-- Recherche par tags (déplacé depuis l'onglet Général) -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <TextBlock Text="&#xE8EC;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                               Foreground="{DynamicResource BrushAccent}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <Label Content="{x:Static res:Strings.TagsManagement_Label_Search}" Target="{Binding ElementName=TagSearchModeComboBox}"
+                           FontWeight="SemiBold" FontSize="14" Padding="0" VerticalAlignment="Center"
+                           Foreground="{DynamicResource BrushTextPrimary}"/>
+                </StackPanel>
+                <ComboBox x:Name="TagSearchModeComboBox"
+                          HorizontalAlignment="Stretch"
+                          SelectedValue="{Binding TagSearchMode}"
+                          SelectedValuePath="Tag"
+                          FontSize="13" Padding="8,6" Margin="0,0,0,8"
+                          AutomationProperties.AutomationId="TagSearchModeComboBox">
+                    <ComboBoxItem Content="{x:Static res:Strings.TagsManagement_ComboItem_TagModeAnd}" Tag="And"/>
+                    <ComboBoxItem Content="{x:Static res:Strings.TagsManagement_ComboItem_TagModeOr}" Tag="Or"/>
+                </ComboBox>
+                <TextBlock Text="{x:Static res:Strings.TagsManagement_Hint_TagSearchMode}"
+                           Foreground="{DynamicResource BrushTextMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,16"/>
+
+                <Separator Margin="0,0,0,12"/>
+
+                <!-- Aucun tag sélectionné -->
+                <TextBlock Text="{x:Static res:Strings.TagsManagement_Hint_SelectTag}" Foreground="{DynamicResource BrushTextMuted}" FontSize="13">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding SelectedTag}" Value="{x:Null}">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+
+                <!-- Détail du tag sélectionné -->
+                <StackPanel>
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Visibility" Value="Visible"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding SelectedTag}" Value="{x:Null}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+
+                    <TextBlock Text="{x:Static res:Strings.TagsManagement_Label_TagName}" Margin="0,0,0,6" FontSize="12"/>
+                    <TextBox Text="{Binding EditName, UpdateSourceTrigger=PropertyChanged}" Padding="8,6" Margin="0,0,0,8"/>
+
+                    <Button Content="{x:Static res:Strings.TagsManagement_Btn_Rename}" HorizontalAlignment="Left" Margin="0,0,0,8"
+                            Padding="16,6" Command="{Binding RenameTagCommand}"/>
+
+                    <TextBlock Text="{Binding ErrorMessage}" Foreground="{DynamicResource BrushDanger}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Visible"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ErrorMessage}" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+
+                    <CheckBox Content="{x:Static res:Strings.TagsManagement_CheckBox_Shared}" Margin="0,0,0,8" FontSize="13"
+                              IsChecked="{Binding SelectedTag.IsShared, Mode=OneWay}" Command="{Binding ToggleSharedCommand}"
+                              ToolTip="{x:Static res:Strings.TagsManagement_Tooltip_Shared}"/>
+
+                    <Button HorizontalAlignment="Left" Margin="0,0,0,8" Padding="16,6"
+                            Command="{Binding ToggleShowEntriesCommand}">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                <Setter Property="Content" Value="{Binding SelectedTag.EntryCount, StringFormat={x:Static res:Strings.TagsManagement_Btn_ShowEntries}}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsShowingEntries}" Value="True">
+                                        <Setter Property="Content" Value="{x:Static res:Strings.TagsManagement_Btn_HideEntries}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <Border BorderBrush="{DynamicResource BrushBorder}" BorderThickness="1" CornerRadius="6"
+                            Background="{DynamicResource BrushBackground}" Margin="0,0,0,8" MaxHeight="220"
+                            Visibility="{Binding IsShowingEntries, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding SelectedTagEntries}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Preview, Converter={StaticResource TruncateConverter}}"
+                                                   TextTrimming="CharacterEllipsis" Margin="8,4" FontSize="12"
+                                                   Foreground="{DynamicResource BrushTextPrimary}"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Border>
+
+                    <Button Content="{x:Static res:Strings.TagsManagement_Btn_DeleteTag}" HorizontalAlignment="Left" Margin="0,8,0,0"
+                            Padding="16,6" Command="{Binding DeleteTagCommand}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

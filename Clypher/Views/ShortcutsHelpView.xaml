@@ -1,0 +1,68 @@
+<UserControl x:Class="Clypher.Views.ShortcutsHelpView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Clypher.ViewModels"
+             xmlns:res="clr-namespace:Clypher.Resources">
+    <UserControl.Resources>
+        <!-- L'alignement de la colonne repose sur SharedSizeGroup, qui exige que toutes
+             les lignes soient réalisées : poser un VirtualizingStackPanel en ItemsPanel
+             des ItemsControl casserait cet alignement silencieusement. -->
+        <!-- Gabarit unique des lignes de raccourcis : chaque section y pointe via ItemTemplate. -->
+        <DataTemplate x:Key="LigneRaccourci">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="Raccourci"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="{Binding Touche}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource BrushTextPrimary}" Margin="0,0,16,0"/>
+                <TextBlock Grid.Column="1" Text="{Binding Description}" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource BrushTextSecondary}"/>
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+    <!-- Aide des raccourcis (F1) : lignes fournies par ShortcutCatalog, pas de liaison au ViewModel. -->
+    <StackPanel>
+        <TextBlock Text="{x:Static res:Strings.QuickSearch_Help_Title}"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   Foreground="{DynamicResource BrushTextPrimary}"
+                   Margin="0,0,0,16"/>
+
+        <ScrollViewer x:Name="HelpScroll" MaxHeight="400" VerticalScrollBarVisibility="Auto">
+            <!-- IsSharedSizeScope : la colonne « raccourci » est partagée par les
+                 4 sections, d'où l'alignement commun malgré les Grids distincts. -->
+            <StackPanel Grid.IsSharedSizeScope="True">
+                <!-- Navigation liste -->
+                <TextBlock Text="{x:Static res:Strings.QuickSearch_Help_Section_Navigation}"
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource BrushTextPrimary}"
+                           Margin="0,8,0,4"/>
+                <ItemsControl Margin="16,0,0,8" ItemTemplate="{StaticResource LigneRaccourci}" ItemsSource="{x:Static vm:ShortcutCatalog.NavigationRows}"/>
+
+                <!-- Recherche et filtres -->
+                <TextBlock Text="{x:Static res:Strings.QuickSearch_Help_Section_Search}"
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource BrushTextPrimary}"
+                           Margin="0,8,0,4"/>
+                <ItemsControl Margin="16,0,0,8" ItemTemplate="{StaticResource LigneRaccourci}" ItemsSource="{x:Static vm:ShortcutCatalog.SearchRows}"/>
+
+                <!-- Actions sur l'entrée -->
+                <TextBlock Text="{x:Static res:Strings.QuickSearch_Help_Section_Actions}"
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource BrushTextPrimary}"
+                           Margin="0,8,0,4"/>
+                <ItemsControl Margin="16,0,0,8" ItemTemplate="{StaticResource LigneRaccourci}" ItemsSource="{x:Static vm:ShortcutCatalog.ActionsRows}"/>
+
+                <!-- Fenêtre -->
+                <TextBlock Text="{x:Static res:Strings.QuickSearch_Help_Section_Window}"
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource BrushTextPrimary}"
+                           Margin="0,8,0,4"/>
+                <ItemsControl Margin="16,0,0,8" ItemTemplate="{StaticResource LigneRaccourci}" ItemsSource="{x:Static vm:ShortcutCatalog.WindowRows}"/>
+            </StackPanel>
+        </ScrollViewer>
+    </StackPanel>
+</UserControl>

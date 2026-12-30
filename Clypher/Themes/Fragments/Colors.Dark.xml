@@ -1,0 +1,65 @@
+<!-- Clypher Sombre — le thème historique de l'application (accent teal #0E7490).
+     Reprend à l'identique les jetons Brush* de l'ancien Themes/Palette.Dark.xaml, et les
+     complète des couleurs que réclame la couche de pinceaux Fluent.
+
+     Fragment XML sans élément racine : concaténé par ThemeService entre les voiles de
+     polarité et la couche de pinceaux Fluent (cf. outils/Extraire-Fluent.ps1). -->
+
+<!-- === Rampe d'accent (consommée par les pinceaux Fluent) ================== -->
+<Color x:Key="ClypherAccent">#0E7490</Color>
+<Color x:Key="ClypherAccentFill">#0E7490</Color>
+<!-- Texte d'accent : l'accent nu est trop sombre pour se lire sur #1E1E1E, on l'éclaircit. -->
+<Color x:Key="ClypherAccentText">#22D3EE</Color>
+
+<!-- === Fonds et surfaces =================================================== -->
+<Color x:Key="ApplicationBackgroundColor">#1E1E1E</Color>
+<Color x:Key="SolidBackgroundFillColorBase">#1E1E1E</Color>
+<Color x:Key="SolidBackgroundFillColorBaseAlt">#171717</Color>
+<Color x:Key="SolidBackgroundFillColorSecondary">#252526</Color>
+<Color x:Key="SolidBackgroundFillColorTertiary">#2D2D30</Color>
+<Color x:Key="SolidBackgroundFillColorQuarternary">#3F3F46</Color>
+<Color x:Key="ControlSolidFillColorDefault">#2D2D30</Color>
+<Color x:Key="AcrylicBackgroundFillColorDefault">#252526</Color>
+<Color x:Key="LayerOnMicaBaseAltFillColorTertiary">#2D2D30</Color>
+
+<!-- === Textes ============================================================== -->
+<Color x:Key="TextFillColorPrimary">#E4E4E7</Color>
+<Color x:Key="TextFillColorSecondary">#A1A1AA</Color>
+<Color x:Key="TextFillColorTertiary">#71717A</Color>
+<Color x:Key="TextFillColorDisabled">#52525B</Color>
+<Color x:Key="TextFillColorInverse">#1E1E1E</Color>
+<!-- « OnAccent » : posé SUR le teal foncé, donc clair. -->
+<Color x:Key="TextOnAccentFillColorPrimary">#FFFFFF</Color>
+<Color x:Key="TextOnAccentFillColorSecondary">#E4E4E7</Color>
+<Color x:Key="TextOnAccentFillColorDisabled">#A1A1AA</Color>
+<Color x:Key="TextOnAccentFillColorSelectedText">#FFFFFF</Color>
+
+<!-- === Contours ============================================================ -->
+<Color x:Key="CardStrokeColorDefaultSolid">#3F3F46</Color>
+<Color x:Key="FocusStrokeColorOuter">#E4E4E7</Color>
+
+<!-- === Couleurs sémantiques ================================================ -->
+<Color x:Key="SystemFillColorSuccess">#16A34A</Color>
+<Color x:Key="SystemFillColorCaution">#CA8A04</Color>
+<Color x:Key="SystemFillColorCritical">#DC2626</Color>
+<Color x:Key="SystemFillColorSolidNeutral">#71717A</Color>
+<Color x:Key="SystemFillColorSuccessBackground">#2D2D30</Color>
+<Color x:Key="SystemFillColorCautionBackground">#2D2D30</Color>
+<Color x:Key="SystemFillColorCriticalBackground">#2D2D30</Color>
+<Color x:Key="SystemFillColorSolidAttentionBackground">#3F3F46</Color>
+<Color x:Key="SystemFillColorSolidNeutralBackground">#3F3F46</Color>
+
+<!-- === Jetons Clypher (consommés par les vues en DynamicResource) ========== -->
+<SolidColorBrush x:Key="BrushBackground"    Color="#1E1E1E" />
+<SolidColorBrush x:Key="BrushBackgroundAlt" Color="#252526" />
+<SolidColorBrush x:Key="BrushSurface"       Color="#2D2D30" />
+<SolidColorBrush x:Key="BrushBorder"        Color="#3F3F46" />
+<SolidColorBrush x:Key="BrushAccent"        Color="#0E7490" />
+<SolidColorBrush x:Key="BrushAccentHover"   Color="#155E75" />
+<SolidColorBrush x:Key="BrushTextPrimary"   Color="#E4E4E7" />
+<SolidColorBrush x:Key="BrushTextSecondary" Color="#A1A1AA" />
+<SolidColorBrush x:Key="BrushTextMuted"     Color="#71717A" />
+<SolidColorBrush x:Key="BrushDanger"        Color="#DC2626" />
+<SolidColorBrush x:Key="BrushSuccess"       Color="#16A34A" />
+<SolidColorBrush x:Key="BrushSelection"     Color="#330E7490" />
+<SolidColorBrush x:Key="BrushOnAccent"      Color="#FFFFFF" />

@@ -1,0 +1,67 @@
+<!-- Catppuccin Latte — thème clair. Palette officielle : https://catppuccin.com/palette
+     base #EFF1F5 · mantle #E6E9EF · crust #DCE0E8 · surface0 #CCD0DA · surface1 #BCC0CC
+     text #4C4F69 · subtext1 #5C5F77 · subtext0 #6C6F85 · overlay2 #7C7F93 · overlay0 #9CA0B0
+     mauve #8839EF · red #D20F39 · green #40A02B · yellow #DF8E1D
+
+     Fragment XML sans élément racine : concaténé par ThemeService entre les voiles de
+     polarité et la couche de pinceaux Fluent (cf. outils/Extraire-Fluent.ps1).
+     • Catppuccin Latte : la base est le ton le plus clair de la palette — BaseAlt la reprend.
+     • Texte atténué : overlay1 #8C8FA1 ne passe pas 3:1 sur la base, on prend overlay2 #7C7F93. -->
+
+<!-- === Rampe d'accent (consommée par les pinceaux Fluent) ================== -->
+<Color x:Key="ClypherAccent">#8839EF</Color>
+<Color x:Key="ClypherAccentFill">#8839EF</Color>
+<Color x:Key="ClypherAccentText">#8839EF</Color>
+
+<!-- === Fonds et surfaces =================================================== -->
+<Color x:Key="ApplicationBackgroundColor">#EFF1F5</Color>
+<Color x:Key="SolidBackgroundFillColorBase">#EFF1F5</Color>
+<Color x:Key="SolidBackgroundFillColorBaseAlt">#EFF1F5</Color>
+<Color x:Key="SolidBackgroundFillColorSecondary">#E6E9EF</Color>
+<Color x:Key="SolidBackgroundFillColorTertiary">#CCD0DA</Color>
+<Color x:Key="SolidBackgroundFillColorQuarternary">#BCC0CC</Color>
+<Color x:Key="ControlSolidFillColorDefault">#CCD0DA</Color>
+<Color x:Key="AcrylicBackgroundFillColorDefault">#E6E9EF</Color>
+<Color x:Key="LayerOnMicaBaseAltFillColorTertiary">#CCD0DA</Color>
+
+<!-- === Textes ============================================================== -->
+<Color x:Key="TextFillColorPrimary">#4C4F69</Color>
+<Color x:Key="TextFillColorSecondary">#5C5F77</Color>
+<Color x:Key="TextFillColorTertiary">#6C6F85</Color>
+<Color x:Key="TextFillColorDisabled">#9CA0B0</Color>
+<Color x:Key="TextFillColorInverse">#EFF1F5</Color>
+<!-- « OnAccent » : posé SUR l'accent #8839EF sombre, donc clair. -->
+<Color x:Key="TextOnAccentFillColorPrimary">#EFF1F5</Color>
+<Color x:Key="TextOnAccentFillColorSecondary">#E6E9EF</Color>
+<Color x:Key="TextOnAccentFillColorDisabled">#9CA0B0</Color>
+<Color x:Key="TextOnAccentFillColorSelectedText">#EFF1F5</Color>
+
+<!-- === Contours ============================================================ -->
+<Color x:Key="CardStrokeColorDefaultSolid">#CCD0DA</Color>
+<Color x:Key="FocusStrokeColorOuter">#4C4F69</Color>
+
+<!-- === Couleurs sémantiques ================================================ -->
+<Color x:Key="SystemFillColorSuccess">#40A02B</Color>
+<Color x:Key="SystemFillColorCaution">#DF8E1D</Color>
+<Color x:Key="SystemFillColorCritical">#D20F39</Color>
+<Color x:Key="SystemFillColorSolidNeutral">#8C8FA1</Color>
+<Color x:Key="SystemFillColorSuccessBackground">#CCD0DA</Color>
+<Color x:Key="SystemFillColorCautionBackground">#CCD0DA</Color>
+<Color x:Key="SystemFillColorCriticalBackground">#CCD0DA</Color>
+<Color x:Key="SystemFillColorSolidAttentionBackground">#BCC0CC</Color>
+<Color x:Key="SystemFillColorSolidNeutralBackground">#BCC0CC</Color>
+
+<!-- === Jetons Clypher (consommés par les vues en DynamicResource) ========== -->
+<SolidColorBrush x:Key="BrushBackground"    Color="#EFF1F5" />
+<SolidColorBrush x:Key="BrushBackgroundAlt" Color="#E6E9EF" />
+<SolidColorBrush x:Key="BrushSurface"       Color="#CCD0DA" />
+<SolidColorBrush x:Key="BrushBorder"        Color="#BCC0CC" />
+<SolidColorBrush x:Key="BrushAccent"        Color="#8839EF" />
+<SolidColorBrush x:Key="BrushAccentHover"   Color="#7287FD" />
+<SolidColorBrush x:Key="BrushTextPrimary"   Color="#4C4F69" />
+<SolidColorBrush x:Key="BrushTextSecondary" Color="#6C6F85" />
+<SolidColorBrush x:Key="BrushTextMuted"     Color="#7C7F93" />
+<SolidColorBrush x:Key="BrushDanger"        Color="#D20F39" />
+<SolidColorBrush x:Key="BrushSuccess"       Color="#40A02B" />
+<SolidColorBrush x:Key="BrushSelection"     Color="#338839EF" />
+<SolidColorBrush x:Key="BrushOnAccent"      Color="#EFF1F5" />

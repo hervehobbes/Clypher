@@ -1,0 +1,36 @@
+<Application x:Class="Clypher.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:tb="http://www.hardcodet.net/taskbar"
+             xmlns:local="clr-namespace:Clypher"
+             xmlns:res="clr-namespace:Clypher.Resources"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Thème Fluent mergé AVANT Theme.xaml : nécessaire pour que les
+                     BasedOn="{StaticResource {x:Type ...}}" de Theme.xaml résolvent
+                     les styles implicites Fluent au moment du parsing. -->
+                <ResourceDictionary Source="pack://application:,,,/PresentationFramework.Fluent;component/Themes/Fluent.xaml" />
+                <ResourceDictionary Source="Themes/Theme.xaml" />
+                <!-- La PALETTE n'est pas mergée ici : ThemeService la compose en mémoire et
+                     l'ajoute en queue au démarrage (App.xaml.cs, avant toute fenêtre). Elle
+                     ne peut pas être un dictionnaire à part — un {StaticResource} ne
+                     franchissant pas la frontière de fichier, les couleurs du thème doivent
+                     être parsées dans le MÊME document que les pinceaux Fluent
+                     (cf. ThemePalette et outils/Extraire-Fluent.ps1). -->
+            </ResourceDictionary.MergedDictionaries>
+
+        <tb:TaskbarIcon x:Key="TrayIcon"
+                        ToolTipText="Clypher"
+                        TrayMouseDoubleClick="OnTrayDoubleClick">
+            <tb:TaskbarIcon.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="{x:Static res:Strings.Tray_Menu_Settings}" Click="OnShowSettingsClick"/>
+                    <MenuItem Header="{x:Static res:Strings.Tray_Menu_Exit}" Click="OnExitClick"/>
+                </ContextMenu>
+            </tb:TaskbarIcon.ContextMenu>
+        </tb:TaskbarIcon>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

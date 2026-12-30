@@ -1,0 +1,68 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- ThemeMode (thème Fluent) est marqué [Experimental("WPF0001")] : on le pilote en code. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <!-- Icône de l'exe (Explorateur, barre des tâches), incorporée dans le single-file. -->
+    <ApplicationIcon>Assets\clypher.ico</ApplicationIcon>
+    <Version>1.0.10</Version>
+    <!-- Shown in the Details tab of the file properties. -->
+    <Copyright>Hervé Thouzard</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FuzzySharp" Version="2.0.2" />
+    <PackageReference Include="Hardcodet.NotifyIcon.Wpf" Version="2.0.1" />
+    <PackageReference Include="Jint" Version="4.10.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.9" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlcipher" Version="2.1.11" />
+    <!-- Générateur de source des .resx (classe Strings) : tourne dans dotnet build,
+         aucun Designer.cs versionné. Analyseur uniquement, hors dépendances. -->
+    <PackageReference Include="Microsoft.CodeAnalysis.ResxSourceGenerator" Version="5.0.0-1.25277.114" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Data\Migrations\*.sql" />
+    <!-- Fragments de thème : du XAML SANS élément racine, donc pas des Page. Ils sont
+         concaténés puis parsés à l'exécution par ThemeService — un {StaticResource} ne
+         franchissant pas la frontière de fichier, c'est la seule façon pour nos couleurs
+         d'alimenter la couche de pinceaux Fluent (cf. outils/Extraire-Fluent.ps1). -->
+    <EmbeddedResource Include="Themes\Fragments\*.xml" />
+    <!-- Câblage ResxSourceGenerator (référence analyseur ci-dessus) : la cible
+         AddAllResxFilesAsAdditionalFiles du package passe automatiquement les
+         .resx EmbeddedResource en AdditionalFiles. Public=true sur le resx
+         neutre génère la classe publique Clypher.Resources.Strings (nom de
+         manifeste inchangé) ; Strings.fr.resx porte WithCulture (posé par
+         AssignCulture) et ne génère rien — c'est le satellite.
+         Ne jamais filtrer les langues satellites dans ce fichier
+         (cf. ARCHITECTURE.md, « Localization »). -->
+    <EmbeddedResource Update="Resources\Strings.resx" Public="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Déclaré en Resource pour les pack URI (fenêtres, tray, aperçus du sélecteur d'icône) ; les projets
+         SDK-style n'incluent pas automatiquement les .ico. -->
+    <Resource Include="Assets\clypher*.ico" />
+    <Resource Include="Assets\clypher*-64.png" />
+  </ItemGroup>
+
+  <Target Name="GenerateBuildInfo" BeforeTargets="CoreCompile">
+    <PropertyGroup>
+      <BuildDateValue>$([System.DateTime]::Now.ToString("yyyy-MM-dd-HH:mm:ss"))</BuildDateValue>
+    </PropertyGroup>
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)BuildInfo.g.cs" />
+    </ItemGroup>
+    <WriteLinesToFile
+      File="$(IntermediateOutputPath)BuildInfo.g.cs"
+      Lines="namespace Clypher%3B internal static class BuildInfo { public const string BuildDate = &quot;$(BuildDateValue)&quot;%3B }"
+      Overwrite="true" />
+  </Target>
+
+</Project>

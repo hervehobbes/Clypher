@@ -1,0 +1,65 @@
+<!-- Gruvbox Sombre — thème sombre. Palette officielle : dépôt morhetz/gruvbox
+     dark0 #282828 · dark0_hard #1D2021 · dark0_soft #32302F · dark1 #3C3836 · dark2 #504945
+     light1 #EBDBB2 · light2 #D5C4A1 · light3 #BDAE93 · gray #928374
+     orange vif #FE8019 · jaune vif #FABD2F · red vif #FB4934 · green vif #B8BB26
+
+     Fragment XML sans élément racine : concaténé par ThemeService entre les voiles de
+     polarité et la couche de pinceaux Fluent (cf. outils/Extraire-Fluent.ps1). -->
+
+<!-- === Rampe d'accent (consommée par les pinceaux Fluent) ================== -->
+<Color x:Key="ClypherAccent">#FE8019</Color>
+<Color x:Key="ClypherAccentFill">#FE8019</Color>
+<Color x:Key="ClypherAccentText">#FABD2F</Color>
+
+<!-- === Fonds et surfaces =================================================== -->
+<Color x:Key="ApplicationBackgroundColor">#282828</Color>
+<Color x:Key="SolidBackgroundFillColorBase">#282828</Color>
+<Color x:Key="SolidBackgroundFillColorBaseAlt">#1D2021</Color>
+<Color x:Key="SolidBackgroundFillColorSecondary">#32302F</Color>
+<Color x:Key="SolidBackgroundFillColorTertiary">#3C3836</Color>
+<Color x:Key="SolidBackgroundFillColorQuarternary">#504945</Color>
+<Color x:Key="ControlSolidFillColorDefault">#3C3836</Color>
+<Color x:Key="AcrylicBackgroundFillColorDefault">#32302F</Color>
+<Color x:Key="LayerOnMicaBaseAltFillColorTertiary">#3C3836</Color>
+
+<!-- === Textes ============================================================== -->
+<Color x:Key="TextFillColorPrimary">#EBDBB2</Color>
+<Color x:Key="TextFillColorSecondary">#D5C4A1</Color>
+<Color x:Key="TextFillColorTertiary">#BDAE93</Color>
+<Color x:Key="TextFillColorDisabled">#928374</Color>
+<Color x:Key="TextFillColorInverse">#282828</Color>
+<!-- « OnAccent » : posé SUR l'accent #FE8019 lumineux, donc sombre. -->
+<Color x:Key="TextOnAccentFillColorPrimary">#282828</Color>
+<Color x:Key="TextOnAccentFillColorSecondary">#1D2021</Color>
+<Color x:Key="TextOnAccentFillColorDisabled">#928374</Color>
+<Color x:Key="TextOnAccentFillColorSelectedText">#282828</Color>
+
+<!-- === Contours ============================================================ -->
+<Color x:Key="CardStrokeColorDefaultSolid">#3C3836</Color>
+<Color x:Key="FocusStrokeColorOuter">#EBDBB2</Color>
+
+<!-- === Couleurs sémantiques ================================================ -->
+<Color x:Key="SystemFillColorSuccess">#B8BB26</Color>
+<Color x:Key="SystemFillColorCaution">#FABD2F</Color>
+<Color x:Key="SystemFillColorCritical">#FB4934</Color>
+<Color x:Key="SystemFillColorSolidNeutral">#928374</Color>
+<Color x:Key="SystemFillColorSuccessBackground">#3C3836</Color>
+<Color x:Key="SystemFillColorCautionBackground">#3C3836</Color>
+<Color x:Key="SystemFillColorCriticalBackground">#3C3836</Color>
+<Color x:Key="SystemFillColorSolidAttentionBackground">#504945</Color>
+<Color x:Key="SystemFillColorSolidNeutralBackground">#504945</Color>
+
+<!-- === Jetons Clypher (consommés par les vues en DynamicResource) ========== -->
+<SolidColorBrush x:Key="BrushBackground"    Color="#282828" />
+<SolidColorBrush x:Key="BrushBackgroundAlt" Color="#32302F" />
+<SolidColorBrush x:Key="BrushSurface"       Color="#3C3836" />
+<SolidColorBrush x:Key="BrushBorder"        Color="#504945" />
+<SolidColorBrush x:Key="BrushAccent"        Color="#FE8019" />
+<SolidColorBrush x:Key="BrushAccentHover"   Color="#FABD2F" />
+<SolidColorBrush x:Key="BrushTextPrimary"   Color="#EBDBB2" />
+<SolidColorBrush x:Key="BrushTextSecondary" Color="#BDAE93" />
+<SolidColorBrush x:Key="BrushTextMuted"     Color="#928374" />
+<SolidColorBrush x:Key="BrushDanger"        Color="#FB4934" />
+<SolidColorBrush x:Key="BrushSuccess"       Color="#B8BB26" />
+<SolidColorBrush x:Key="BrushSelection"     Color="#33FE8019" />
+<SolidColorBrush x:Key="BrushOnAccent"      Color="#282828" />

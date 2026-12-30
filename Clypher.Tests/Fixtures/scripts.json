@@ -1,0 +1,210 @@
+[
+  {
+    "Id": "765bab12-6bdd-471b-b7be-69c442d0a572",
+    "Name": "CamelCase",
+    "Code": "return input.trim().toLowerCase()\n  .replace(/[\\s_-]+(\\w)/g, (m, c) => c.toUpperCase());",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 0
+  },
+  {
+    "Id": "39b4b6bf-c74c-4018-a0b0-f7864adb7009",
+    "Name": "EN MAJUSCULES",
+    "Code": "return input.toUpperCase();",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 1
+  },
+  {
+    "Id": "1367bada-d52f-43c4-ac17-13ba901f62a5",
+    "Name": "en minuscules",
+    "Code": "return input.toLowerCase();",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 2
+  },
+  {
+    "Id": "c273e163-191d-4988-bd4a-05ddabc7db09",
+    "Name": "Majuscules En Début De Mots",
+    "Code": "return input.replace(/\\S+/g, function (w) {\n  return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();\n});",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 3
+  },
+  {
+    "Id": "57095985-3e30-4207-b86e-57da7d15ca5b",
+    "Name": "Majuscules en début de phrases",
+    "Code": "var s = input.toLowerCase();\nreturn s.replace(/(^\\s*|[.!?:]\\s+|\\n\\s*)([a-z\\u00e0-\\u00ff])/g, function (m, p, c) {\n  return p + c.toUpperCase();\n});",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 4
+  },
+  {
+    "Id": "fa681358-ee09-4086-a654-f1396b3d4015",
+    "Name": "Inverser majuscules/minuscules",
+    "Code": "var o = '';\nfor (var i = 0; i < input.length; i++) {\n  var c = input.charAt(i);\n  var u = c.toUpperCase();\n  o += (c === u) ? c.toLowerCase() : u;\n}\nreturn o;",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 5
+  },
+  {
+    "Id": "abe71d03-d336-428b-b4bb-341213964fec",
+    "Name": "Texte seulement ASCII",
+    "Code": "var A = 'àáâãäåÀÁÂÃÄÅèéêëÈÉÊËìíîïÌÍÎÏòóôõöÒÓÔÕÖùúûüÙÚÛÜçÇñÑÿŸýÝ';\nvar B = 'aaaaaaAAAAAAeeeeEEEEiiiiIIIIoooooOOOOOuuuuUUUUcCnNyYyY';\nvar s = input;\nvar pairs = [['\\u0153', 'oe'], ['\\u0152', 'OE'], ['\\u00e6', 'ae'], ['\\u00c6', 'AE'],\n             ['\\u00df', 'ss'], ['\\u2019', \"'\"], ['\\u2018', \"'\"],\n             ['\\u201c', '\"'], ['\\u201d', '\"'], ['\\u00ab', '\"'], ['\\u00bb', '\"'],\n             ['\\u2013', '-'], ['\\u2014', '-'], ['\\u2026', '...'], ['\\u00a0', ' ']];\nfor (var p = 0; p < pairs.length; p++) {\n  s = s.split(pairs[p][0]).join(pairs[p][1]);\n}\nvar o = '';\nfor (var i = 0; i < s.length; i++) {\n  var c = s.charAt(i);\n  var k = A.indexOf(c);\n  if (k >= 0) { o += B.charAt(k); }\n  else if (s.charCodeAt(i) < 128) { o += c; }\n}\nreturn o;",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 6
+  },
+  {
+    "Id": "cc2ff84b-c86c-4bdf-a116-f6afb06bbdf4",
+    "Name": "Coller + un saut de ligne",
+    "Code": "return input + '\\n';",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 7
+  },
+  {
+    "Id": "80fe3790-a9d0-4345-82ab-999496c67dde",
+    "Name": "Coller + deux sauts de ligne",
+    "Code": "return input + '\\n\\n';",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 8
+  },
+  {
+    "Id": "81338851-489b-43bb-adf9-c87877b2d675",
+    "Name": "Coller + l'heure actuelle",
+    "Code": "function p(n) { return (n < 10 ? '0' : '') + n; }\nvar d = new Date();\nvar stamp = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +\n            ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());\nreturn input + ' ' + stamp;",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 9
+  },
+  {
+    "Id": "429b2d6f-1817-4918-894d-e8a7603d193e",
+    "Name": "Typoglycémie",
+    "Code": "return input.replace(/[A-Za-z\\u00c0-\\u00ff]{4,}/g, function (w) {\n  var m = w.slice(1, -1).split('');\n  for (var i = m.length - 1; i > 0; i--) {\n    var j = Math.floor(Math.random() * (i + 1));\n    var t = m[i]; m[i] = m[j]; m[j] = t;\n  }\n  return w.charAt(0) + m.join('') + w.charAt(w.length - 1);\n});",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 10
+  },
+  {
+    "Id": "fff2a459-6ac7-4aca-9420-e113a499c5b4",
+    "Name": "PascalCase",
+    "Code": "var c = input.trim().toLowerCase().replace(/[\\s_-]+(\\w)/g, function (m, x) { return x.toUpperCase(); });\nreturn c.charAt(0).toUpperCase() + c.slice(1);",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 11
+  },
+  {
+    "Id": "5ce101dd-0592-4024-b8e2-d9f3a99af077",
+    "Name": "snake_case",
+    "Code": "return input.trim()\n  .replace(/([a-z0-9])([A-Z])/g, '$1_$2')\n  .replace(/[\\s\\-.]+/g, '_')\n  .replace(/_{2,}/g, '_')\n  .toLowerCase();",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 12
+  },
+  {
+    "Id": "975e6502-f301-43e4-b973-0d30ed0fe1fe",
+    "Name": "kebab-case / slug",
+    "Code": "var A = 'àáâãäåèéêëìíîïòóôõöùúûüçñ';\nvar B = 'aaaaaaeeeeiiiiooooouuuucn';\nvar s = input.trim().toLowerCase(), o = '';\nfor (var i = 0; i < s.length; i++) {\n  var c = s.charAt(i), k = A.indexOf(c);\n  o += (k >= 0) ? B.charAt(k) : c;\n}\nreturn o.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 13
+  },
+  {
+    "Id": "3e454ee8-91f3-4671-9db0-c108e55dad11",
+    "Name": "JSON indenté (2 espaces)",
+    "Code": "return JSON.stringify(JSON.parse(input), null, 2);",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 14
+  },
+  {
+    "Id": "fe5e0d4b-0f98-4bf7-b86d-f85c0fc60785",
+    "Name": "JSON compacté",
+    "Code": "return JSON.stringify(JSON.parse(input));",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 15
+  },
+  {
+    "Id": "1f9b6ada-2e81-4399-bc58-8dc8f424b072",
+    "Name": "Encoder pour URL",
+    "Code": "return encodeURIComponent(input);",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 16
+  },
+  {
+    "Id": "0d56ae48-5101-4066-bf12-2e5cb1458879",
+    "Name": "Décoder depuis URL",
+    "Code": "return decodeURIComponent(input.replace(/\\+/g, ' '));",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 17
+  },
+  {
+    "Id": "18797dd0-703e-4abf-887d-468e703c7bcb",
+    "Name": "Encoder en Base64",
+    "Code": "var K = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';\nvar b = [];\nfor (var i = 0; i < input.length; i++) {\n  var c = input.charCodeAt(i);\n  if (c < 0x80) { b.push(c); }\n  else if (c < 0x800) { b.push(0xC0 | (c >> 6), 0x80 | (c & 63)); }\n  else if (c >= 0xD800 && c <= 0xDBFF) {\n    var c2 = input.charCodeAt(++i);\n    var cp = ((c - 0xD800) << 10) + (c2 - 0xDC00) + 0x10000;\n    b.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));\n  } else { b.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }\n}\nvar o = '';\nfor (var i = 0; i < b.length; i += 3) {\n  var n = (b[i] << 16) | ((b[i + 1] || 0) << 8) | (b[i + 2] || 0);\n  o += K.charAt((n >> 18) & 63) + K.charAt((n >> 12) & 63) +\n       (i + 1 < b.length ? K.charAt((n >> 6) & 63) : '=') +\n       (i + 2 < b.length ? K.charAt(n & 63) : '=');\n}\nreturn o;",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 18
+  },
+  {
+    "Id": "f9981c2b-c4fb-46ff-9127-aa618c9abd03",
+    "Name": "Décoder depuis Base64",
+    "Code": "var K = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';\nvar s = input.replace(/[^A-Za-z0-9+/=]/g, ''), b = [];\nfor (var i = 0; i < s.length; i += 4) {\n  var n = (K.indexOf(s.charAt(i)) << 18) | (K.indexOf(s.charAt(i + 1)) << 12) |\n          ((K.indexOf(s.charAt(i + 2)) & 63) << 6) | (K.indexOf(s.charAt(i + 3)) & 63);\n  b.push((n >> 16) & 255);\n  if (s.charAt(i + 2) !== '=') { b.push((n >> 8) & 255); }\n  if (s.charAt(i + 3) !== '=') { b.push(n & 255); }\n}\nvar o = '', j = 0;\nwhile (j < b.length) {\n  var c = b[j++];\n  if (c < 0x80) { o += String.fromCharCode(c); }\n  else if (c < 0xE0) { o += String.fromCharCode(((c & 31) << 6) | (b[j++] & 63)); }\n  else if (c < 0xF0) { o += String.fromCharCode(((c & 15) << 12) | ((b[j++] & 63) << 6) | (b[j++] & 63)); }\n  else {\n    var cp = (((c & 7) << 18) | ((b[j++] & 63) << 12) | ((b[j++] & 63) << 6) | (b[j++] & 63)) - 0x10000;\n    o += String.fromCharCode(0xD800 + (cp >> 10), 0xDC00 + (cp & 1023));\n  }\n}\nreturn o;",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 19
+  },
+  {
+    "Id": "1410a4a6-165e-490a-8602-bfd640b81af2",
+    "Name": "Échapper le HTML",
+    "Code": "return input.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')\n            .replace(/\"/g, '&quot;').replace(/'/g, '&#39;');",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 20
+  },
+  {
+    "Id": "c536ceea-a282-4d81-af0d-a3a6f2187fa9",
+    "Name": "Échapper en chaîne C#",
+    "Code": "var s = input.replace(/\\\\/g, '\\\\\\\\').replace(/\"/g, '\\\\\"')\n             .replace(/\\r/g, '\\\\r').replace(/\\n/g, '\\\\n').replace(/\\t/g, '\\\\t');\nreturn '\"' + s + '\"';",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 21
+  },
+  {
+    "Id": "9442002e-b7ec-4652-b146-6ed358d70e8a",
+    "Name": "Trier les lignes (A-Z)",
+    "Code": "return input.split(/\\r?\\n/).sort(function (a, b) {\n  return a.toLowerCase() < b.toLowerCase() ? -1 : (a.toLowerCase() > b.toLowerCase() ? 1 : 0);\n}).join('\\n');",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 22
+  },
+  {
+    "Id": "600d8bae-4dc3-4420-8369-8259f33f0843",
+    "Name": "Dédoublonner les lignes",
+    "Code": "var seen = {}, out = [], lines = input.split(/\\r?\\n/);\nfor (var i = 0; i < lines.length; i++) {\n  var k = lines[i];\n  if (!Object.prototype.hasOwnProperty.call(seen, k)) { seen[k] = true; out.push(k); }\n}\nreturn out.join('\\n');",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 23
+  },
+  {
+    "Id": "1049de94-2c4a-469d-b158-02e39efb9a22",
+    "Name": "Lignes en liste SQL ('a', 'b')",
+    "Code": "var lines = input.split(/\\r?\\n/), out = [];\nfor (var i = 0; i < lines.length; i++) {\n  var v = lines[i].trim();\n  if (v.length > 0) { out.push(\"'\" + v.replace(/'/g, \"''\") + \"'\"); }\n}\nreturn out.join(', ');",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 24
+  },
+  {
+    "Id": "c54f59a0-9c42-4b75-9177-d0cf386f270f",
+    "Name": "Numéroter les lignes",
+    "Code": "var lines = input.split(/\\r?\\n/), w = String(lines.length).length, out = [];\nfor (var i = 0; i < lines.length; i++) {\n  var n = String(i + 1);\n  while (n.length < w) { n = ' ' + n; }\n  out.push(n + '. ' + lines[i]);\n}\nreturn out.join('\\n');",
+    "ExecutionMode": 1,
+    "IsEnabled": true,
+    "Order": 25
+  }
+]

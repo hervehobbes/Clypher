@@ -1,0 +1,68 @@
+<!-- Nord — thème sombre. Palette officielle : https://www.nordtheme.com/docs/colors-and-palettes
+     nord0 #2E3440 · nord1 #3B4252 · nord2 #434C5E · nord3 #4C566A
+     nord4 #D8DEE9 · nord5 #E5E9F0 · nord6 #ECEFF4
+     nord10 #5E81AC (accent) · nord8 #88C0D0 · nord11 #BF616A · nord14 #A3BE8C · nord13 #EBCB8B
+
+     Fragment XML sans élément racine : concaténé par ThemeService entre les voiles de
+     polarité et la couche de pinceaux Fluent (cf. outils/Extraire-Fluent.ps1).
+     • Texte atténué : nord3 #4C566A ne passe pas 3:1 sur nord0 — la palette n'offre rien entre
+     nord3 et nord4, le rôle échoit donc à nord4 #D8DEE9.
+     • La palette n'a rien de plus sombre que nord0 : BaseAlt le reprend. -->
+
+<!-- === Rampe d'accent (consommée par les pinceaux Fluent) ================== -->
+<Color x:Key="ClypherAccent">#5E81AC</Color>
+<Color x:Key="ClypherAccentFill">#5E81AC</Color>
+<Color x:Key="ClypherAccentText">#88C0D0</Color>
+
+<!-- === Fonds et surfaces =================================================== -->
+<Color x:Key="ApplicationBackgroundColor">#2E3440</Color>
+<Color x:Key="SolidBackgroundFillColorBase">#2E3440</Color>
+<Color x:Key="SolidBackgroundFillColorBaseAlt">#2E3440</Color>
+<Color x:Key="SolidBackgroundFillColorSecondary">#3B4252</Color>
+<Color x:Key="SolidBackgroundFillColorTertiary">#434C5E</Color>
+<Color x:Key="SolidBackgroundFillColorQuarternary">#4C566A</Color>
+<Color x:Key="ControlSolidFillColorDefault">#434C5E</Color>
+<Color x:Key="AcrylicBackgroundFillColorDefault">#3B4252</Color>
+<Color x:Key="LayerOnMicaBaseAltFillColorTertiary">#434C5E</Color>
+
+<!-- === Textes ============================================================== -->
+<Color x:Key="TextFillColorPrimary">#ECEFF4</Color>
+<Color x:Key="TextFillColorSecondary">#E5E9F0</Color>
+<Color x:Key="TextFillColorTertiary">#D8DEE9</Color>
+<Color x:Key="TextFillColorDisabled">#4C566A</Color>
+<Color x:Key="TextFillColorInverse">#2E3440</Color>
+<!-- « OnAccent » : posé SUR l'accent #5E81AC sombre, donc clair. -->
+<Color x:Key="TextOnAccentFillColorPrimary">#ECEFF4</Color>
+<Color x:Key="TextOnAccentFillColorSecondary">#E5E9F0</Color>
+<Color x:Key="TextOnAccentFillColorDisabled">#D8DEE9</Color>
+<Color x:Key="TextOnAccentFillColorSelectedText">#ECEFF4</Color>
+
+<!-- === Contours ============================================================ -->
+<Color x:Key="CardStrokeColorDefaultSolid">#434C5E</Color>
+<Color x:Key="FocusStrokeColorOuter">#ECEFF4</Color>
+
+<!-- === Couleurs sémantiques ================================================ -->
+<Color x:Key="SystemFillColorSuccess">#A3BE8C</Color>
+<Color x:Key="SystemFillColorCaution">#EBCB8B</Color>
+<Color x:Key="SystemFillColorCritical">#BF616A</Color>
+<Color x:Key="SystemFillColorSolidNeutral">#81A1C1</Color>
+<Color x:Key="SystemFillColorSuccessBackground">#434C5E</Color>
+<Color x:Key="SystemFillColorCautionBackground">#434C5E</Color>
+<Color x:Key="SystemFillColorCriticalBackground">#434C5E</Color>
+<Color x:Key="SystemFillColorSolidAttentionBackground">#4C566A</Color>
+<Color x:Key="SystemFillColorSolidNeutralBackground">#4C566A</Color>
+
+<!-- === Jetons Clypher (consommés par les vues en DynamicResource) ========== -->
+<SolidColorBrush x:Key="BrushBackground"    Color="#2E3440" />
+<SolidColorBrush x:Key="BrushBackgroundAlt" Color="#3B4252" />
+<SolidColorBrush x:Key="BrushSurface"       Color="#434C5E" />
+<SolidColorBrush x:Key="BrushBorder"        Color="#4C566A" />
+<SolidColorBrush x:Key="BrushAccent"        Color="#5E81AC" />
+<SolidColorBrush x:Key="BrushAccentHover"   Color="#88C0D0" />
+<SolidColorBrush x:Key="BrushTextPrimary"   Color="#ECEFF4" />
+<SolidColorBrush x:Key="BrushTextSecondary" Color="#D8DEE9" />
+<SolidColorBrush x:Key="BrushTextMuted"     Color="#D8DEE9" />
+<SolidColorBrush x:Key="BrushDanger"        Color="#BF616A" />
+<SolidColorBrush x:Key="BrushSuccess"       Color="#A3BE8C" />
+<SolidColorBrush x:Key="BrushSelection"     Color="#335E81AC" />
+<SolidColorBrush x:Key="BrushOnAccent"      Color="#ECEFF4" />

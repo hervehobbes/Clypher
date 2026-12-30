@@ -1,0 +1,66 @@
+<!-- Monokai — thème sombre. Palette de Monokai Pro Community Edition, licence MIT :
+     https://github.com/monokai-pro/zed
+     dark2 #19181A · dark1 #221F22 · fond #2D2A2E · dimmed5 #403E41 · dimmed4 #5B595C
+     text #FCFCFA · dimmed1 #C1C0C0 · dimmed2 #939293 · dimmed3 #727072
+     purple #AB9DF2 · cyan #78DCE8 · red #FF6188 · green #A9DC76 · yellow #FFD866
+
+     Fragment XML sans élément racine : concaténé par ThemeService entre les voiles de
+     polarité et la couche de pinceaux Fluent (cf. outils/Extraire-Fluent.ps1). -->
+
+<!-- === Rampe d'accent (consommée par les pinceaux Fluent) ================== -->
+<Color x:Key="ClypherAccent">#AB9DF2</Color>
+<Color x:Key="ClypherAccentFill">#AB9DF2</Color>
+<Color x:Key="ClypherAccentText">#AB9DF2</Color>
+
+<!-- === Fonds et surfaces =================================================== -->
+<Color x:Key="ApplicationBackgroundColor">#2D2A2E</Color>
+<Color x:Key="SolidBackgroundFillColorBase">#2D2A2E</Color>
+<Color x:Key="SolidBackgroundFillColorBaseAlt">#19181A</Color>
+<Color x:Key="SolidBackgroundFillColorSecondary">#221F22</Color>
+<Color x:Key="SolidBackgroundFillColorTertiary">#403E41</Color>
+<Color x:Key="SolidBackgroundFillColorQuarternary">#5B595C</Color>
+<Color x:Key="ControlSolidFillColorDefault">#403E41</Color>
+<Color x:Key="AcrylicBackgroundFillColorDefault">#221F22</Color>
+<Color x:Key="LayerOnMicaBaseAltFillColorTertiary">#403E41</Color>
+
+<!-- === Textes ============================================================== -->
+<Color x:Key="TextFillColorPrimary">#FCFCFA</Color>
+<Color x:Key="TextFillColorSecondary">#C1C0C0</Color>
+<Color x:Key="TextFillColorTertiary">#939293</Color>
+<Color x:Key="TextFillColorDisabled">#727072</Color>
+<Color x:Key="TextFillColorInverse">#2D2A2E</Color>
+<!-- « OnAccent » : posé SUR l'accent #AB9DF2 lumineux, donc sombre. -->
+<Color x:Key="TextOnAccentFillColorPrimary">#2D2A2E</Color>
+<Color x:Key="TextOnAccentFillColorSecondary">#221F22</Color>
+<Color x:Key="TextOnAccentFillColorDisabled">#727072</Color>
+<Color x:Key="TextOnAccentFillColorSelectedText">#2D2A2E</Color>
+
+<!-- === Contours ============================================================ -->
+<Color x:Key="CardStrokeColorDefaultSolid">#403E41</Color>
+<Color x:Key="FocusStrokeColorOuter">#FCFCFA</Color>
+
+<!-- === Couleurs sémantiques ================================================ -->
+<Color x:Key="SystemFillColorSuccess">#A9DC76</Color>
+<Color x:Key="SystemFillColorCaution">#FFD866</Color>
+<Color x:Key="SystemFillColorCritical">#FF6188</Color>
+<Color x:Key="SystemFillColorSolidNeutral">#727072</Color>
+<Color x:Key="SystemFillColorSuccessBackground">#403E41</Color>
+<Color x:Key="SystemFillColorCautionBackground">#403E41</Color>
+<Color x:Key="SystemFillColorCriticalBackground">#403E41</Color>
+<Color x:Key="SystemFillColorSolidAttentionBackground">#5B595C</Color>
+<Color x:Key="SystemFillColorSolidNeutralBackground">#5B595C</Color>
+
+<!-- === Jetons Clypher (consommés par les vues en DynamicResource) ========== -->
+<SolidColorBrush x:Key="BrushBackground"    Color="#2D2A2E" />
+<SolidColorBrush x:Key="BrushBackgroundAlt" Color="#221F22" />
+<SolidColorBrush x:Key="BrushSurface"       Color="#403E41" />
+<SolidColorBrush x:Key="BrushBorder"        Color="#5B595C" />
+<SolidColorBrush x:Key="BrushAccent"        Color="#AB9DF2" />
+<SolidColorBrush x:Key="BrushAccentHover"   Color="#78DCE8" />
+<SolidColorBrush x:Key="BrushTextPrimary"   Color="#FCFCFA" />
+<SolidColorBrush x:Key="BrushTextSecondary" Color="#C1C0C0" />
+<SolidColorBrush x:Key="BrushTextMuted"     Color="#939293" />
+<SolidColorBrush x:Key="BrushDanger"        Color="#FF6188" />
+<SolidColorBrush x:Key="BrushSuccess"       Color="#A9DC76" />
+<SolidColorBrush x:Key="BrushSelection"     Color="#33AB9DF2" />
+<SolidColorBrush x:Key="BrushOnAccent"      Color="#2D2A2E" />

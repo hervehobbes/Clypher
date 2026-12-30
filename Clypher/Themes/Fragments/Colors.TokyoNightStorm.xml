@@ -1,0 +1,67 @@
+<!-- Tokyo Night Storm — thème sombre. Source : dépôt tokyo-night-vscode-theme (ex-enkia)
+     fond #24283B · panneau latéral #1F2335 · menu déroulant #1B1E2E · ligne active #292E42
+     numéros de ligne #3B4261 · texte #A9B1D6 · blanc terminal #8089B3 · description #545C7E
+     blue #7AA2F7 · cyan #7DCFFF · red #F7768E · green1 #73DACA · yellow #E0AF68
+
+     Fragment XML sans élément racine : concaténé par ThemeService entre les voiles de
+     polarité et la couche de pinceaux Fluent (cf. outils/Extraire-Fluent.ps1).
+     • Texte atténué : le blanc terminal #8089B3 sert aussi de texte secondaire — la description
+     #545C7E ne passe pas 3:1 sur le fond, la palette n'offre rien entre les deux. -->
+
+<!-- === Rampe d'accent (consommée par les pinceaux Fluent) ================== -->
+<Color x:Key="ClypherAccent">#7AA2F7</Color>
+<Color x:Key="ClypherAccentFill">#7AA2F7</Color>
+<Color x:Key="ClypherAccentText">#7DCFFF</Color>
+
+<!-- === Fonds et surfaces =================================================== -->
+<Color x:Key="ApplicationBackgroundColor">#24283B</Color>
+<Color x:Key="SolidBackgroundFillColorBase">#24283B</Color>
+<Color x:Key="SolidBackgroundFillColorBaseAlt">#1B1E2E</Color>
+<Color x:Key="SolidBackgroundFillColorSecondary">#1F2335</Color>
+<Color x:Key="SolidBackgroundFillColorTertiary">#292E42</Color>
+<Color x:Key="SolidBackgroundFillColorQuarternary">#3B4261</Color>
+<Color x:Key="ControlSolidFillColorDefault">#292E42</Color>
+<Color x:Key="AcrylicBackgroundFillColorDefault">#1F2335</Color>
+<Color x:Key="LayerOnMicaBaseAltFillColorTertiary">#292E42</Color>
+
+<!-- === Textes ============================================================== -->
+<Color x:Key="TextFillColorPrimary">#A9B1D6</Color>
+<Color x:Key="TextFillColorSecondary">#8089B3</Color>
+<Color x:Key="TextFillColorTertiary">#545C7E</Color>
+<Color x:Key="TextFillColorDisabled">#3B4261</Color>
+<Color x:Key="TextFillColorInverse">#24283B</Color>
+<!-- « OnAccent » : posé SUR l'accent #7AA2F7 lumineux, donc sombre. -->
+<Color x:Key="TextOnAccentFillColorPrimary">#24283B</Color>
+<Color x:Key="TextOnAccentFillColorSecondary">#1F2335</Color>
+<Color x:Key="TextOnAccentFillColorDisabled">#545C7E</Color>
+<Color x:Key="TextOnAccentFillColorSelectedText">#24283B</Color>
+
+<!-- === Contours ============================================================ -->
+<Color x:Key="CardStrokeColorDefaultSolid">#292E42</Color>
+<Color x:Key="FocusStrokeColorOuter">#A9B1D6</Color>
+
+<!-- === Couleurs sémantiques ================================================ -->
+<Color x:Key="SystemFillColorSuccess">#73DACA</Color>
+<Color x:Key="SystemFillColorCaution">#E0AF68</Color>
+<Color x:Key="SystemFillColorCritical">#F7768E</Color>
+<Color x:Key="SystemFillColorSolidNeutral">#8089B3</Color>
+<Color x:Key="SystemFillColorSuccessBackground">#292E42</Color>
+<Color x:Key="SystemFillColorCautionBackground">#292E42</Color>
+<Color x:Key="SystemFillColorCriticalBackground">#292E42</Color>
+<Color x:Key="SystemFillColorSolidAttentionBackground">#3B4261</Color>
+<Color x:Key="SystemFillColorSolidNeutralBackground">#3B4261</Color>
+
+<!-- === Jetons Clypher (consommés par les vues en DynamicResource) ========== -->
+<SolidColorBrush x:Key="BrushBackground"    Color="#24283B" />
+<SolidColorBrush x:Key="BrushBackgroundAlt" Color="#1F2335" />
+<SolidColorBrush x:Key="BrushSurface"       Color="#292E42" />
+<SolidColorBrush x:Key="BrushBorder"        Color="#3B4261" />
+<SolidColorBrush x:Key="BrushAccent"        Color="#7AA2F7" />
+<SolidColorBrush x:Key="BrushAccentHover"   Color="#7DCFFF" />
+<SolidColorBrush x:Key="BrushTextPrimary"   Color="#A9B1D6" />
+<SolidColorBrush x:Key="BrushTextSecondary" Color="#8089B3" />
+<SolidColorBrush x:Key="BrushTextMuted"     Color="#8089B3" />
+<SolidColorBrush x:Key="BrushDanger"        Color="#F7768E" />
+<SolidColorBrush x:Key="BrushSuccess"       Color="#73DACA" />
+<SolidColorBrush x:Key="BrushSelection"     Color="#337AA2F7" />
+<SolidColorBrush x:Key="BrushOnAccent"      Color="#24283B" />

@@ -1,0 +1,116 @@
+rules:
+  # ReDoS: a regex without an explicit timeout can freeze the UI thread indefinitely.
+  - id: clypher-regex-sans-timeout
+    languages: [csharp]
+    severity: ERROR
+    message: >-
+      Regex without a time cap: overloads without a TimeSpan argument use
+      Regex.InfiniteMatchTimeout. A catastrophically backtracking pattern applied to
+      content that can reach MaxContentLength freezes the UI thread with no bound. Pass
+      TextTransformService.RegexTimeout.
+    paths:
+      exclude:
+        - "*.Tests/**"
+        - "*.UiTests/**"
+    # Enumerated arities rather than "call without a TimeSpan argument": Semgrep does
+    # not infer C# types, only the shape of the call is observable. The listed overloads
+    # are exactly those that do not accept a matchTimeout.
+    pattern-either:
+      - pattern: new Regex($P)
+      - pattern: new Regex($P, $O)
+      - pattern: Regex.IsMatch($I, $P)
+      - pattern: Regex.IsMatch($I, $P, $O)
+      - pattern: Regex.Match($I, $P)
+      - pattern: Regex.Match($I, $P, $O)
+      - pattern: Regex.Matches($I, $P)
+      - pattern: Regex.Matches($I, $P, $O)
+      - pattern: Regex.Split($I, $P)
+      - pattern: Regex.Split($I, $P, $O)
+      - pattern: Regex.Replace($I, $P, $R)
+      - pattern: Regex.Replace($I, $P, $R, $O)
+
+  # Executable planting: launching an executable by bare name can run a look-alike
+  # binary dropped next to the portable executable.
+  - id: clypher-executable-non-qualifie
+    languages: [csharp]
+    severity: ERROR
+    message: >-
+      Executable launched by unqualified name: with UseShellExecute, ShellExecuteEx
+      resolves the name from the current directory — a malicious look-alike dropped next
+      to the portable executable would run. Use an absolute path and
+      ProcessStartInfo.ArgumentList for the arguments.
+    paths:
+      exclude:
+        - "*.Tests/**"
+        - "*.UiTests/**"
+    patterns:
+      - pattern-either:
+          - pattern: new ProcessStartInfo { ..., FileName = $NOM, ... }
+          - pattern: Process.Start($NOM)
+          - pattern: Process.Start($NOM, ...)
+      - metavariable-regex:
+          metavariable: $NOM
+          # Literal without a path separator: "explorer.exe", not a Path.Combine result
+          # nor a variable. A variable does not match (it is not a string).
+          regex: "^\"[^\"\\\\/]+\"$"
+
+  # AppPaths is the single source of truth for the data directory.
+  - id: clypher-dossier-donnees-hors-apppaths
+    languages: [csharp]
+    severity: ERROR
+    message: >-
+      Resolving %AppData% outside Services/AppPaths.cs: an instance launched with
+      --data-dir (CLYPHER_DATA_DIR) stops being isolated from the real profile as soon
+      as a caller rebuilds the path itself. Go through AppPaths.DataDirectory /
+      AppPaths.LogsDirectory.
+    paths:
+      exclude:
+        - "*.Tests/**"
+        - "*.UiTests/**"
+        - "Clypher/Services/AppPaths.cs"
+        # DittoImportService resolves DITTO's own folder (%AppData%\Ditto), not Clypher's:
+        # it has nothing to ask AppPaths.
+        - "Clypher/Services/DittoImportService.cs"
+    pattern: Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)
+
+  # What is copied is stored as is; transformations belong to paste time only.
+  - id: clypher-transformation-a-la-capture
+    languages: [csharp]
+    severity: ERROR
+    message: >-
+      Transformation applied on the CAPTURE path. What is copied is stored as is: the
+      Transform rules and the scripts apply only on PASTE (QuickSearchWindow).
+      Transforming here would make the history unrecoverable.
+    paths:
+      # The capture path, and it alone: App.OnClipboardUpdated then ClipboardService.
+      include:
+        - "Clypher/App.xaml.cs"
+        - "Clypher/Services/ClipboardService.cs"
+    patterns:
+      - pattern-either:
+          - pattern: $S.Apply(...)
+          - pattern: $S.ExecuteAsync(...)
+      - metavariable-regex:
+          metavariable: $S
+          # Anchored at the start by Semgrep: the leading `.*` is required to catch
+          # `_transformService` (not only `transformService`).
+          regex: "(?i).*(transform|script).*"
+
+  # Key.System pitfall (real bug): with Alt held down, a guarded case on another key
+  # can never fire.
+  - id: clypher-garde-alt-sans-key-system
+    languages: [csharp]
+    severity: ERROR
+    message: >-
+      ModifierKeys.Alt guard on a `case` other than Key.System: with Alt held down, WPF
+      delivers e.Key = Key.System and stores the real key in e.SystemKey — this case
+      will NEVER fire. Write `case Key.System when e.SystemKey == Key.X && …` and set
+      e.Handled.
+    paths:
+      exclude:
+        - "*.Tests/**"
+        - "*.UiTests/**"
+    # pattern-regex rather than `pattern`: the target is the syntactic shape of a
+    # guarded `switch` label, which Semgrep's C# AST does not expose as a pattern.
+    # [^:] bounds the guard to its own `case` (the `:` that ends it).
+    pattern-regex: "case\\s+Key\\.(?!System)\\w+\\s+when[^:]*ModifierKeys\\.Alt"

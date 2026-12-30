@@ -1,0 +1,66 @@
+<!-- Catppuccin Macchiato — thème sombre. Palette officielle : https://catppuccin.com/palette
+     base #24273A · mantle #1E2030 · crust #181926 · surface0 #363A4F · surface1 #494D64
+     text #CAD3F5 · subtext1 #B8C0E0 · subtext0 #A5ADCB · overlay1 #8087A2 · overlay0 #6E738D
+     mauve #C6A0F6 · lavender #B7BDF8 · red #ED8796 · green #A6DA95 · yellow #EED49F
+
+     Fragment XML sans élément racine : concaténé par ThemeService entre les voiles de
+     polarité et la couche de pinceaux Fluent (cf. outils/Extraire-Fluent.ps1).
+     • Le mauve de Macchiato est #C6A0F6 — celui de Mocha (#CBA6F7) ne s'y transpose pas. -->
+
+<!-- === Rampe d'accent (consommée par les pinceaux Fluent) ================== -->
+<Color x:Key="ClypherAccent">#C6A0F6</Color>
+<Color x:Key="ClypherAccentFill">#C6A0F6</Color>
+<Color x:Key="ClypherAccentText">#B7BDF8</Color>
+
+<!-- === Fonds et surfaces =================================================== -->
+<Color x:Key="ApplicationBackgroundColor">#24273A</Color>
+<Color x:Key="SolidBackgroundFillColorBase">#24273A</Color>
+<Color x:Key="SolidBackgroundFillColorBaseAlt">#181926</Color>
+<Color x:Key="SolidBackgroundFillColorSecondary">#1E2030</Color>
+<Color x:Key="SolidBackgroundFillColorTertiary">#363A4F</Color>
+<Color x:Key="SolidBackgroundFillColorQuarternary">#494D64</Color>
+<Color x:Key="ControlSolidFillColorDefault">#363A4F</Color>
+<Color x:Key="AcrylicBackgroundFillColorDefault">#1E2030</Color>
+<Color x:Key="LayerOnMicaBaseAltFillColorTertiary">#363A4F</Color>
+
+<!-- === Textes ============================================================== -->
+<Color x:Key="TextFillColorPrimary">#CAD3F5</Color>
+<Color x:Key="TextFillColorSecondary">#B8C0E0</Color>
+<Color x:Key="TextFillColorTertiary">#A5ADCB</Color>
+<Color x:Key="TextFillColorDisabled">#6E738D</Color>
+<Color x:Key="TextFillColorInverse">#24273A</Color>
+<!-- « OnAccent » : posé SUR l'accent #C6A0F6 lumineux, donc sombre. -->
+<Color x:Key="TextOnAccentFillColorPrimary">#24273A</Color>
+<Color x:Key="TextOnAccentFillColorSecondary">#1E2030</Color>
+<Color x:Key="TextOnAccentFillColorDisabled">#6E738D</Color>
+<Color x:Key="TextOnAccentFillColorSelectedText">#24273A</Color>
+
+<!-- === Contours ============================================================ -->
+<Color x:Key="CardStrokeColorDefaultSolid">#363A4F</Color>
+<Color x:Key="FocusStrokeColorOuter">#CAD3F5</Color>
+
+<!-- === Couleurs sémantiques ================================================ -->
+<Color x:Key="SystemFillColorSuccess">#A6DA95</Color>
+<Color x:Key="SystemFillColorCaution">#EED49F</Color>
+<Color x:Key="SystemFillColorCritical">#ED8796</Color>
+<Color x:Key="SystemFillColorSolidNeutral">#8087A2</Color>
+<Color x:Key="SystemFillColorSuccessBackground">#363A4F</Color>
+<Color x:Key="SystemFillColorCautionBackground">#363A4F</Color>
+<Color x:Key="SystemFillColorCriticalBackground">#363A4F</Color>
+<Color x:Key="SystemFillColorSolidAttentionBackground">#494D64</Color>
+<Color x:Key="SystemFillColorSolidNeutralBackground">#494D64</Color>
+
+<!-- === Jetons Clypher (consommés par les vues en DynamicResource) ========== -->
+<SolidColorBrush x:Key="BrushBackground"    Color="#24273A" />
+<SolidColorBrush x:Key="BrushBackgroundAlt" Color="#1E2030" />
+<SolidColorBrush x:Key="BrushSurface"       Color="#363A4F" />
+<SolidColorBrush x:Key="BrushBorder"        Color="#494D64" />
+<SolidColorBrush x:Key="BrushAccent"        Color="#C6A0F6" />
+<SolidColorBrush x:Key="BrushAccentHover"   Color="#B7BDF8" />
+<SolidColorBrush x:Key="BrushTextPrimary"   Color="#CAD3F5" />
+<SolidColorBrush x:Key="BrushTextSecondary" Color="#A5ADCB" />
+<SolidColorBrush x:Key="BrushTextMuted"     Color="#8087A2" />
+<SolidColorBrush x:Key="BrushDanger"        Color="#ED8796" />
+<SolidColorBrush x:Key="BrushSuccess"       Color="#A6DA95" />
+<SolidColorBrush x:Key="BrushSelection"     Color="#33C6A0F6" />
+<SolidColorBrush x:Key="BrushOnAccent"      Color="#24273A" />

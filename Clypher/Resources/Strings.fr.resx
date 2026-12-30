@@ -1,0 +1,1981 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Satellite FR. Doit rester en parité stricte des clés avec Strings.resx
+       (contrôle : RessourcesInvariantesTests). -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="QuickSearch_Help_Title" xml:space="preserve">
+    <value>Raccourcis clavier</value>
+    <comment>Title of the F1 shortcuts overlay.</comment>
+  </data>
+  <data name="QuickSearch_Help_Section_Navigation" xml:space="preserve">
+    <value>Navigation liste</value>
+    <comment>Section header of the F1 shortcuts overlay: list navigation shortcuts.</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_UpDown" xml:space="preserve">
+    <value>↑ / ↓</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (list navigation section). Arrow glyphs stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_UpDown" xml:space="preserve">
+    <value>Sélectionner</value>
+    <comment>Description, right column of the F1 shortcuts overlay (list navigation section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_ShiftUpDown" xml:space="preserve">
+    <value>Shift+↑/↓</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (list navigation section). Arrow glyphs stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_ShiftUpDown" xml:space="preserve">
+    <value>Sélection multiple</value>
+    <comment>Description, right column of the F1 shortcuts overlay (list navigation section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_PageUpDown" xml:space="preserve">
+    <value>Page↑/Page↓</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (list navigation section). The key names are localized: PgUp/PgDn in English, Page↑/Page↓ in French.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_PageUpDown" xml:space="preserve">
+    <value>Par page</value>
+    <comment>Description, right column of the F1 shortcuts overlay (list navigation section): moves the selection by a whole page.</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_CtrlA" xml:space="preserve">
+    <value>Ctrl+A</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (list navigation section). Key names stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_CtrlA" xml:space="preserve">
+    <value>Tout sélectionner</value>
+    <comment>Description, right column of the F1 shortcuts overlay (list navigation section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_Enter" xml:space="preserve">
+    <value>Entrée</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (list navigation section). The key name is localized: Enter in English, Entrée in French.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_Enter" xml:space="preserve">
+    <value>Coller l'entrée sélectionnée (avec sa mise en forme)</value>
+    <comment>Description, right column of the F1 shortcuts overlay (list navigation section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_ShiftEnter" xml:space="preserve">
+    <value>Shift+Entrée</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (list navigation section). The key name is localized: Enter in English, Entrée in French.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_ShiftEnter" xml:space="preserve">
+    <value>Coller l'entrée sélectionnée en texte brut</value>
+    <comment>Description, right column of the F1 shortcuts overlay (list navigation section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_AltEnter" xml:space="preserve">
+    <value>Alt+Entrée</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (list navigation section). The key name is localized: Enter in English, Entrée in French.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_AltEnter" xml:space="preserve">
+    <value>Coller toutes les entrées sélectionnées</value>
+    <comment>Description, right column of the F1 shortcuts overlay (list navigation section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_AltShiftEnter" xml:space="preserve">
+    <value>Alt+Shift+Entrée</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (list navigation section). The key name is localized: Enter in English, Entrée in French.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_AltShiftEnter" xml:space="preserve">
+    <value>Coller toutes les entrées sélectionnées, dans l'ordre inverse</value>
+    <comment>Description, right column of the F1 shortcuts overlay (list navigation section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_CtrlEnter" xml:space="preserve">
+    <value>Ctrl+Entrée</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (list navigation section). The key name is localized: Enter in English, Entrée in French.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_CtrlEnter" xml:space="preserve">
+    <value>Palette de transformations à appliquer au collage</value>
+    <comment>Description, right column of the F1 shortcuts overlay (list navigation section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_Ctrl1to0" xml:space="preserve">
+    <value>Ctrl+1..9, 0</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (list navigation section). The 1..9, 0 range stays identical in all languages; 0 targets the 10th entry.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_Ctrl1to0" xml:space="preserve">
+    <value>Coller la Nième entrée de la liste</value>
+    <comment>Description, right column of the F1 shortcuts overlay (list navigation section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_Del" xml:space="preserve">
+    <value>Suppr</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (list navigation section). The key name is localized: Del in English, Suppr in French.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_Del" xml:space="preserve">
+    <value>Supprimer la sélection</value>
+    <comment>Description, right column of the F1 shortcuts overlay (list navigation section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_ShiftDel" xml:space="preserve">
+    <value>Shift+Suppr</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (list navigation section). The key name is localized: Del in English, Suppr in French.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_ForceDelete" xml:space="preserve">
+    <value>Suppression forcée (sans confirmation)</value>
+    <comment>Description shared by two rows of the F1 shortcuts overlay (Shift+Del and Ctrl+Shift+D): one key, two references.</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_CtrlZ" xml:space="preserve">
+    <value>Ctrl+Z</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (list navigation section). Key names stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_CtrlZ" xml:space="preserve">
+    <value>Annuler la dernière suppression</value>
+    <comment>Description, right column of the F1 shortcuts overlay (list navigation section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Section_Search" xml:space="preserve">
+    <value>Recherche et filtres</value>
+    <comment>Section header of the F1 shortcuts overlay: search and filter shortcuts.</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_CtrlF" xml:space="preserve">
+    <value>Ctrl+F</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (search and filters section). Key names stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_CtrlF" xml:space="preserve">
+    <value>Zone de recherche</value>
+    <comment>Description, right column of the F1 shortcuts overlay (search and filters section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_CtrlShiftL" xml:space="preserve">
+    <value>Ctrl+Shift+L</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (search and filters section). Key names stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_CtrlShiftL" xml:space="preserve">
+    <value>Palette de filtres (toutes dimensions)</value>
+    <comment>Description, right column of the F1 shortcuts overlay (search and filters section): opens the two-level filters palette at the dimensions level.</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_TagSearch" xml:space="preserve">
+    <value>/t tag1 tag2</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (search and filters section). The /t command prefix is not translated: the value stays identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_TagSearch" xml:space="preserve">
+    <value>Rechercher par tags</value>
+    <comment>Description, right column of the F1 shortcuts overlay (search and filters section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_GroupSearch" xml:space="preserve">
+    <value>/g groupe texte</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (search and filters section). The /g command prefix is not translated.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_GroupSearch" xml:space="preserve">
+    <value>Rechercher dans un groupe</value>
+    <comment>Description, right column of the F1 shortcuts overlay (search and filters section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_RegexSearch" xml:space="preserve">
+    <value>/r motif</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (search and filters section). The /r command prefix is not translated.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_RegexSearch" xml:space="preserve">
+    <value>Rechercher par expression régulière</value>
+    <comment>Description, right column of the F1 shortcuts overlay (search and filters section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_CtrlSpace" xml:space="preserve">
+    <value>Ctrl+Espace</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (search and filters section). The key name is localized: Space in English, Espace in French.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_CtrlSpace" xml:space="preserve">
+    <value>Autosuggestion de tags ou de groupes (modes « /t », « /g »)</value>
+    <comment>Description, right column of the F1 shortcuts overlay (search and filters section). The /t and /g command prefixes stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_CtrlG" xml:space="preserve">
+    <value>Ctrl+G</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (search and filters section). Key names stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_CtrlG" xml:space="preserve">
+    <value>Palette de filtres : valeurs de groupe</value>
+    <comment>Description, right column of the F1 shortcuts overlay (search and filters section): opens the filters palette directly at the group values level.</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_CtrlT" xml:space="preserve">
+    <value>Ctrl+T</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (search and filters section). Key names stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_CtrlT" xml:space="preserve">
+    <value>Palette de filtres : valeurs de type</value>
+    <comment>Description, right column of the F1 shortcuts overlay (search and filters section): opens the filters palette directly at the content-type values level.</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_CtrlE" xml:space="preserve">
+    <value>Ctrl+E</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (search and filters section). Key names stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_CtrlE" xml:space="preserve">
+    <value>Palette de filtres : valeurs d'application</value>
+    <comment>Description, right column of the F1 shortcuts overlay (search and filters section): opens the filters palette directly at the source-application values level.</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_CtrlR" xml:space="preserve">
+    <value>Ctrl+R</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (search and filters section). Key names stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_CtrlR" xml:space="preserve">
+    <value>Palette de filtres : valeurs d'état</value>
+    <comment>Description, right column of the F1 shortcuts overlay (search and filters section): opens the filters palette directly at the state (active / deleted / all) values level. Keep the " / " separator pattern in the parenthetical.</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_CtrlS" xml:space="preserve">
+    <value>Ctrl+S</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (search and filters section). Key names stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_CtrlS" xml:space="preserve">
+    <value>Palette de filtres (niveau Tri)</value>
+    <comment>Description, right column of the F1 shortcuts overlay (search and filters section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_CtrlShiftS" xml:space="preserve">
+    <value>Ctrl+Shift+S</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (search and filters section). Key names stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_CtrlShiftS" xml:space="preserve">
+    <value>Inverser sens du tri</value>
+    <comment>Description, right column of the F1 shortcuts overlay (search and filters section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_ShiftF11" xml:space="preserve">
+    <value>Shift+F11</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (search and filters section). Key names stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_ShiftF11" xml:space="preserve">
+    <value>Réinitialiser filtres et tris</value>
+    <comment>Description, right column of the F1 shortcuts overlay (search and filters section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Section_Actions" xml:space="preserve">
+    <value>Actions sur l'entrée sélectionnée</value>
+    <comment>Section header of the F1 shortcuts overlay: actions on the selected entry.</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_CtrlP" xml:space="preserve">
+    <value>Ctrl+P</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (actions section). Key names stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_CtrlP" xml:space="preserve">
+    <value>Épingler / Désépingler</value>
+    <comment>Description, right column of the F1 shortcuts overlay (actions section). Keep the " / " separator pattern.</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_CtrlI" xml:space="preserve">
+    <value>Ctrl+I</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (actions section). Key names stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_CtrlI" xml:space="preserve">
+    <value>Tags</value>
+    <comment>Description, right column of the F1 shortcuts overlay (actions section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_CtrlD" xml:space="preserve">
+    <value>Ctrl+D</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (actions section). Key names stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_CtrlD" xml:space="preserve">
+    <value>Supprimer</value>
+    <comment>Description, right column of the F1 shortcuts overlay (actions section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_CtrlShiftD" xml:space="preserve">
+    <value>Ctrl+Shift+D</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (actions section). Key names stay identical in all languages. Its description shares the Desc_ForceDelete key with the Shift+Del row.</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_CtrlShiftR" xml:space="preserve">
+    <value>Ctrl+Shift+R</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (actions section). Key names stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_CtrlShiftR" xml:space="preserve">
+    <value>Restaurer (entrées supprimées)</value>
+    <comment>Description, right column of the F1 shortcuts overlay (actions section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_F3" xml:space="preserve">
+    <value>F3</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (actions section). Key names stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_F3" xml:space="preserve">
+    <value>Modifier (texte) / Prévisualiser (image)</value>
+    <comment>Description, right column of the F1 shortcuts overlay (actions section). Keep the " / " separator pattern between the text and image cases.</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_Apps" xml:space="preserve">
+    <value>Apps / Shift+F10</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (actions section). Both alternatives stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_Apps" xml:space="preserve">
+    <value>Menu contextuel</value>
+    <comment>Description, right column of the F1 shortcuts overlay (actions section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Section_Window" xml:space="preserve">
+    <value>Fenêtre</value>
+    <comment>Section header of the F1 shortcuts overlay: window-level shortcuts.</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_F1" xml:space="preserve">
+    <value>F1</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (window section). Key names stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_F1" xml:space="preserve">
+    <value>Aide (raccourcis)</value>
+    <comment>Description, right column of the F1 shortcuts overlay (window section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_CtrlShiftP" xml:space="preserve">
+    <value>Ctrl+Shift+P</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (window section). Key names stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_CtrlShiftP" xml:space="preserve">
+    <value>Palette de commandes</value>
+    <comment>Description, right column of the F1 shortcuts overlay (window section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_CtrlW" xml:space="preserve">
+    <value>Ctrl+W</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (window section). Key names stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_CtrlW" xml:space="preserve">
+    <value>Changer de workspace</value>
+    <comment>Description, right column of the F1 shortcuts overlay (window section): opens the command palette directly on the workspace choice.</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_CtrlO" xml:space="preserve">
+    <value>Ctrl+O / Ctrl+,</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (window section). Both alternatives stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_CtrlO" xml:space="preserve">
+    <value>Paramètres</value>
+    <comment>Description, right column of the F1 shortcuts overlay (window section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_CtrlQ" xml:space="preserve">
+    <value>Ctrl+Q</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (window section). Key names stay identical in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_CtrlQ" xml:space="preserve">
+    <value>Quitter</value>
+    <comment>Description, right column of the F1 shortcuts overlay (window section).</comment>
+  </data>
+  <data name="QuickSearch_Help_Key_Esc" xml:space="preserve">
+    <value>Échap</value>
+    <comment>Key label, left column of the F1 shortcuts overlay (window section). The key name is localized: Esc in English, Échap in French.</comment>
+  </data>
+  <data name="QuickSearch_Help_Desc_Esc" xml:space="preserve">
+    <value>Fermer overlay / vider recherche / fermer</value>
+    <comment>Description, right column of the F1 shortcuts overlay (window section). Three alternatives: keep the " / " separator pattern.</comment>
+  </data>
+  <data name="QuickSearch_Banner_IsolatedData" xml:space="preserve">
+    <value>Données isolées — environnement de test</value>
+    <comment>Text of the isolated-data banner at the top of the quick search window (shown when the data directory is a test environment). Full-width single line.</comment>
+  </data>
+  <data name="QuickSearch_Tooltip_SortField" xml:space="preserve">
+    <value>Champ de tri (Ctrl+S)</value>
+    <comment>Tooltip on the sort-field icon in the quick search filter bar. The "(Ctrl+S)" part stays identical in all languages. Keep short: dense toolbar.</comment>
+  </data>
+  <data name="QuickSearch_Sort_Date" xml:space="preserve">
+    <value>Date</value>
+    <comment>Sort field combo box item "Date" (quick search filter bar). Combo is 90-130 px wide: keep the label short.</comment>
+  </data>
+  <data name="QuickSearch_Sort_Content" xml:space="preserve">
+    <value>Contenu</value>
+    <comment>Sort field combo box item "Content" (quick search filter bar). Combo is 90-130 px wide: keep the label short.</comment>
+  </data>
+  <data name="QuickSearch_Sort_SourceApp" xml:space="preserve">
+    <value>Application</value>
+    <comment>Sort field combo box item "Application" (quick search filter bar). Combo is 90-130 px wide: keep the label short.</comment>
+  </data>
+  <data name="QuickSearch_Sort_ContentType" xml:space="preserve">
+    <value>Type</value>
+    <comment>Sort field combo box item, content type (quick search filter bar). Combo is 90-130 px wide: keep the label short.</comment>
+  </data>
+  <data name="QuickSearch_Sort_PasteCount" xml:space="preserve">
+    <value>Fréquence</value>
+    <comment>Sort field combo box item, paste frequency (quick search filter bar). Combo is 90-130 px wide: keep the label short.</comment>
+  </data>
+  <data name="QuickSearch_Sort_LastPastedAt" xml:space="preserve">
+    <value>Dernier usage</value>
+    <comment>Sort field combo box item, date of last paste (quick search filter bar). Combo is 90-130 px wide: keep the label short.</comment>
+  </data>
+  <data name="QuickSearch_Tooltip_ToggleSortDirection" xml:space="preserve">
+    <value>Inverser le sens du tri</value>
+    <comment>Tooltip on the ascending/descending toggle button next to the sort field combo (quick search filter bar).</comment>
+  </data>
+  <data name="QuickSearch_TypeFilter_All" xml:space="preserve">
+    <value>Tous</value>
+    <comment>Content-type filter combo box item meaning "no type filter" (quick search filter bar). Combo is 90-130 px wide: keep the label short.</comment>
+  </data>
+  <data name="QuickSearch_TypeFilter_Text" xml:space="preserve">
+    <value>Texte</value>
+    <comment>Content type label, text entries: value of the filter palette and row of the statistics by-type breakdown. Keep it short.</comment>
+  </data>
+  <data name="QuickSearch_TypeFilter_Image" xml:space="preserve">
+    <value>Image</value>
+    <comment>Content type label, image entries: value of the filter palette and row of the statistics by-type breakdown. Keep it short.</comment>
+  </data>
+  <data name="QuickSearch_TypeFilter_Files" xml:space="preserve">
+    <value>Fichiers</value>
+    <comment>Content type label, file entries: value of the filter palette and row of the statistics by-type breakdown. Keep it short.</comment>
+  </data>
+  <data name="QuickSearch_StateFilter_Active" xml:space="preserve">
+    <value>Actifs</value>
+    <comment>State filter combo box item, non-deleted entries (quick search filter bar). Combo is 90-130 px wide: keep the label short.</comment>
+  </data>
+  <data name="QuickSearch_StateFilter_Deleted" xml:space="preserve">
+    <value>Supprimés</value>
+    <comment>State filter combo box item, deleted entries (quick search filter bar). Combo is 90-130 px wide: keep the label short.</comment>
+  </data>
+  <data name="QuickSearch_StateFilter_All" xml:space="preserve">
+    <value>Tous</value>
+    <comment>State filter combo box item, both active and deleted entries (quick search filter bar). Combo is 90-130 px wide: keep the label short.</comment>
+  </data>
+  <data name="QuickSearch_Status_FuzzyOne" xml:space="preserve">
+    <value>~{0} résultat approximatif</value>
+    <comment>Status line of the quick search window after a fuzzy search matching exactly one entry. {0} = number of entries. Singular form: never append a plural suffix in code.</comment>
+  </data>
+  <data name="QuickSearch_Status_FuzzyMany" xml:space="preserve">
+    <value>~{0} résultats approximatifs</value>
+    <comment>Status line of the quick search window after a fuzzy search matching zero or several entries. {0} = number of entries. Plural form: never append a plural suffix in code.</comment>
+  </data>
+  <data name="QuickSearch_Status_RegexInvalid" xml:space="preserve">
+    <value>Expression régulière invalide ou non prise en charge</value>
+    <comment>status line of the quick search window while a "/r" pattern does not compile; lookarounds and backreferences are unsupported.</comment>
+  </data>
+  <data name="QuickSearch_Confirm_DeletePinned" xml:space="preserve">
+    <value>La sélection contient un élément épinglé. Confirmer la suppression ?</value>
+    <comment>Message of the soft-delete confirmation dialog when the selection contains a pinned entry (quick search window). Plain message: no access key.</comment>
+  </data>
+  <data name="QuickSearch_Confirm_DeleteSelected" xml:space="preserve">
+    <value>Supprimer le ou les éléments sélectionnés ?</value>
+    <comment>Message of the soft-delete confirmation dialog for a multi-selection with no pinned entry (quick search window). Plain message: no access key.</comment>
+  </data>
+  <data name="QuickSearch_Label_NoTag" xml:space="preserve">
+    <value>(sans tag)</value>
+    <comment>Placeholder shown on the second line of an entry with no tag, tag search mode (quick search window). Parentheses kept in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Tooltip_MoreTags" xml:space="preserve">
+    <value>… et {0} de plus</value>
+    <comment>Last line of the tag tooltip on the 🏷️ icon of a list entry carrying more than ten tags. {0} = number of tags not listed. Wording valid for 1 as for 12: no plural rule.</comment>
+  </data>
+  <data name="QuickSearch_Tooltip_HtmlFormatting" xml:space="preserve">
+    <value>Mise en forme HTML : Entrée la colle, Shift+Entrée colle le texte seul</value>
+    <comment>Tooltip on the 🎨 icon of a list entry that carries HTML formatting alongside its text. Key names localized as in the F1 help (Shift+Entrée in French).</comment>
+  </data>
+  <data name="QuickSearch_Tooltip_Settings" xml:space="preserve">
+    <value>Options</value>
+    <comment>Tooltip on the gear button opening the settings window (top right of the quick search box).</comment>
+  </data>
+  <data name="QuickSearch_Menu_TogglePin" xml:space="preserve">
+    <value>Épingler / Désépingler</value>
+    <comment>Entries-list context menu item: pin or unpin the selected entries. Keep the " / " separator pattern.</comment>
+  </data>
+  <data name="QuickSearch_Menu_Groups" xml:space="preserve">
+    <value>Groupes</value>
+    <comment>Entries-list context menu submenu header for group actions.</comment>
+  </data>
+  <data name="QuickSearch_Menu_AddToGroup" xml:space="preserve">
+    <value>Ajouter à un groupe...</value>
+    <comment>Entries-list context menu item opening the assign-to-group submenu. The trailing "..." ellipsis is kept in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Menu_RemoveFromGroup" xml:space="preserve">
+    <value>Supprimer du groupe</value>
+    <comment>Entries-list context menu item removing the selected entries from their group.</comment>
+  </data>
+  <data name="QuickSearch_Menu_CreateGroup" xml:space="preserve">
+    <value>Créer un groupe...</value>
+    <comment>Entries-list context menu item creating a new group. The trailing "..." ellipsis is kept in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Menu_MoveToWorkspace" xml:space="preserve">
+    <value>Déplacer vers le workspace</value>
+    <comment>Entries-list context menu item opening the workspace submenu; the chosen workspace receives the selected entries. Workspace names (user data) follow, no access key here.</comment>
+  </data>
+  <data name="QuickSearch_Menu_Edit" xml:space="preserve">
+    <value>Modifier...</value>
+    <comment>Entries-list context menu item editing the selected entry. The trailing "..." ellipsis is kept in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Menu_Tags" xml:space="preserve">
+    <value>Tags...</value>
+    <comment>Entries-list context menu item editing the tags of the selected entry. The trailing "..." ellipsis is kept in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Menu_Restore" xml:space="preserve">
+    <value>Restaurer</value>
+    <comment>Entries-list context menu item restoring deleted entries (visible only for a deleted selection).</comment>
+  </data>
+  <data name="QuickSearch_Menu_Delete" xml:space="preserve">
+    <value>Supprimer</value>
+    <comment>Entries-list context menu item deleting the selected entries.</comment>
+  </data>
+  <data name="QuickSearch_ImageTooltip_Loading" xml:space="preserve">
+    <value>Chargement…</value>
+    <comment>Placeholder in the image preview tooltip while the bitmap loads (entries list). Keep short.</comment>
+  </data>
+  <data name="QuickSearch_Btn_Close" xml:space="preserve">
+    <value>Fermer</value>
+    <comment>Close button of the F1 help overlay in the quick search window.</comment>
+  </data>
+  <data name="QuickSearch_Palette_Title" xml:space="preserve">
+    <value>Transformations à appliquer</value>
+    <comment>Title of the transformation palette overlay (Ctrl+Enter in the quick search window).</comment>
+  </data>
+  <data name="QuickSearch_Palette_OrderNote" xml:space="preserve">
+    <value>Appliquées dans l'ordre de sélection.</value>
+    <comment>Hint under the palette title: transformations run in the order they were checked.</comment>
+  </data>
+  <data name="QuickSearch_Palette_EmptyText" xml:space="preserve">
+    <value>Aucune transformation à la demande active. Les règles et scripts actifs en mode « À la demande » apparaîtront ici (Paramètres).</value>
+    <comment>Message shown in the palette body when no on-demand rule/script is active. Wraps on several lines (overlay max width 480 px).</comment>
+  </data>
+  <data name="QuickSearch_Palette_PreviewTitle" xml:space="preserve">
+    <value>Aperçu</value>
+    <comment>Caption above the paste preview in the transformation palette overlay.</comment>
+  </data>
+  <data name="QuickSearch_Palette_Btn_Paste" xml:space="preserve">
+    <value>Coller</value>
+    <comment>Paste button of the transformation palette overlay (primary button, MinWidth 88 px).</comment>
+  </data>
+  <data name="QuickSearch_Palette_Btn_Cancel" xml:space="preserve">
+    <value>Annuler</value>
+    <comment>Cancel button of the transformation palette overlay (MinWidth 88 px).</comment>
+  </data>
+  <data name="QuickSearch_Palette_KeyboardHelp" xml:space="preserve">
+    <value>Espace cocher · Entrée confirmer · Échap fermer</value>
+    <comment>Keyboard help line at the bottom of the transformation palette overlay; wraps at the 360 px minimum window width. "·" separators kept in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Palette_TypeHint" xml:space="preserve">
+    <value>Tapez le début d'un nom pour filtrer</value>
+    <comment>Italic hint above the transformation palette list (Ctrl+Enter) while nothing is typed; typing keeps the rules and scripts with a word of their name starting with the typed text. No access key.</comment>
+  </data>
+  <data name="QuickSearch_Palette_Status_OneEntry" xml:space="preserve">
+    <value>Sur {0} entrée sélectionnée.</value>
+    <comment>Entry count line at the bottom of the transformation palette overlay, exactly one selected entry. {0} = number of entries. Singular form: never append a plural suffix in code.</comment>
+  </data>
+  <data name="QuickSearch_Palette_Status_ManyEntries" xml:space="preserve">
+    <value>Sur {0} entrées sélectionnées.</value>
+    <comment>Entry count line at the bottom of the transformation palette overlay, zero or several selected entries. {0} = number of entries. Plural form: never append a plural suffix in code.</comment>
+  </data>
+  <data name="QuickSearch_Palette_Status_PreviewFirst" xml:space="preserve">
+    <value>Aperçu de la 1re entrée sur {0} sélectionnées.</value>
+    <comment>Preview note of the transformation palette overlay when several entries are selected: only the first one is previewed. {0} = number of entries.</comment>
+  </data>
+  <data name="QuickSearch_Palette_Section_Rules" xml:space="preserve">
+    <value>Règles</value>
+    <comment>Section header of the transformation palette list, above the on-demand rules (quick search window, built from code-behind). No access key.</comment>
+  </data>
+  <data name="QuickSearch_Palette_Section_Scripts" xml:space="preserve">
+    <value>Scripts</value>
+    <comment>Section header of the transformation palette list, above the on-demand scripts (quick search window, built from code-behind). No access key.</comment>
+  </data>
+  <data name="QuickSearch_Palette_Status_OneChecked" xml:space="preserve">
+    <value>1 coché</value>
+    <comment>Checked-item counter at the bottom of the transformation palette overlay, exactly one box checked. Singular form: never append a plural suffix in code.</comment>
+  </data>
+  <data name="QuickSearch_Palette_Status_ManyChecked" xml:space="preserve">
+    <value>{0} cochés</value>
+    <comment>Checked-item counter at the bottom of the transformation palette overlay, zero or several boxes checked. {0} = number of checked boxes. Plural form: never append a plural suffix in code.</comment>
+  </data>
+  <data name="QuickSearch_Palette_Preview_Empty" xml:space="preserve">
+    <value>(rien à coller)</value>
+    <comment>Preview zone of the transformation palette overlay when no pastable entry is selected. Parentheses kept in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Palette_Note_FilesUntransformed" xml:space="preserve">
+    <value>Fichiers : collés tels quels, sans transformation.</value>
+    <comment>Preview note of the transformation palette overlay when the first selected entry is a file list: files bypass every transformation. Single line.</comment>
+  </data>
+  <data name="QuickSearch_FiltersPalette_Title" xml:space="preserve">
+    <value>Filtres</value>
+    <comment>Title of the filters palette overlay, shown at the dimensions level (Ctrl+Shift+F). Keep short.</comment>
+  </data>
+  <data name="QuickSearch_FiltersPalette_Dim_Group" xml:space="preserve">
+    <value>Groupe</value>
+    <comment>Dimension label of the filters palette overlay (group dimension). Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_FiltersPalette_Dim_Type" xml:space="preserve">
+    <value>Type</value>
+    <comment>Dimension label of the filters palette overlay (content-type dimension). Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_FiltersPalette_Dim_App" xml:space="preserve">
+    <value>Application</value>
+    <comment>Dimension label of the filters palette overlay (source-application dimension). Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_FiltersPalette_Dim_State" xml:space="preserve">
+    <value>État</value>
+    <comment>Dimension label of the filters palette overlay (active/deleted state dimension). Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_FiltersPalette_Dim_Period" xml:space="preserve">
+    <value>Période</value>
+    <comment>Dimension label of the filters palette overlay (capture-period dimension). Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_Period_All" xml:space="preserve">
+    <value>Toutes les dates</value>
+    <comment>Period filter value, neutral value of the capture-period dimension (no date filter). Keep the label short.</comment>
+  </data>
+  <data name="QuickSearch_Period_Today" xml:space="preserve">
+    <value>Aujourd'hui</value>
+    <comment>Period filter value, entries captured during the current local day. Keep the label short.</comment>
+  </data>
+  <data name="QuickSearch_Period_Last7Days" xml:space="preserve">
+    <value>7 derniers jours</value>
+    <comment>Period filter value, today plus the six preceding local days. Keep the label short.</comment>
+  </data>
+  <data name="QuickSearch_Period_Custom" xml:space="preserve">
+    <value>Personnalisé…</value>
+    <comment>Period filter value, last one of the list: opens the custom date-range sub-overlay instead of applying a filter. Keep the label short, keep the trailing ellipsis.</comment>
+  </data>
+  <data name="QuickSearch_Period_CustomRange" xml:space="preserve">
+    <value>{0} – {1}</value>
+    <comment>Composition format of the current custom period: {0} start date, {1} end date (both already formatted in the short date pattern). Separator only, no words to translate.</comment>
+  </data>
+  <data name="QuickSearch_PeriodCustom_Title" xml:space="preserve">
+    <value>Période personnalisée</value>
+    <comment>Title of the custom date-range sub-overlay, shown over the filters palette. Keep it short.</comment>
+  </data>
+  <data name="QuickSearch_PeriodCustom_From" xml:space="preserve">
+    <value>Du</value>
+    <comment>Label of the start-date picker in the custom period sub-overlay. One or two words.</comment>
+  </data>
+  <data name="QuickSearch_PeriodCustom_To" xml:space="preserve">
+    <value>Au</value>
+    <comment>Label of the end-date picker in the custom period sub-overlay (this day is included). One or two words.</comment>
+  </data>
+  <data name="QuickSearch_PeriodCustom_Btn_Apply" xml:space="preserve">
+    <value>Appliquer</value>
+    <comment>Button of the custom period sub-overlay: applies the range. Disabled while the range is invalid.</comment>
+  </data>
+  <data name="QuickSearch_PeriodCustom_Btn_Cancel" xml:space="preserve">
+    <value>Annuler</value>
+    <comment>Button of the custom period sub-overlay: closes it and goes back to the palette without applying.</comment>
+  </data>
+  <data name="QuickSearch_FiltersPalette_Dim_Sort" xml:space="preserve">
+    <value>Tri</value>
+    <comment>Dimension label of the filters palette overlay (sort-field dimension; never produces a chip). Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_FiltersPalette_Back" xml:space="preserve">
+    <value>Retour aux filtres</value>
+    <comment>Tooltip of the back chevron of the filters palette overlay, shown at the values level.</comment>
+  </data>
+  <data name="QuickSearch_FiltersPalette_TypeHint" xml:space="preserve">
+    <value>Tapez pour filtrer la liste</value>
+    <comment>Hint shown in the query area of the filters palette overlay while nothing has been typed.</comment>
+  </data>
+  <data name="QuickSearch_FiltersPalette_EmptyText" xml:space="preserve">
+    <value>Aucune correspondance</value>
+    <comment>Text shown in the filters palette overlay when the typed query filters out every line of the current level.</comment>
+  </data>
+  <data name="QuickSearch_FiltersPalette_Btn_Close" xml:space="preserve">
+    <value>Fermer</value>
+    <comment>Close button of the filters palette overlay (MinWidth 88 px).</comment>
+  </data>
+  <data name="QuickSearch_FiltersPalette_KeyboardHelp" xml:space="preserve">
+    <value>Tapez pour filtrer · Entrée ouvre ou applique · Échap revient ou ferme</value>
+    <comment>Keyboard help line at the bottom of the filters palette overlay; wraps at the 360 px minimum window width. "·" separators kept in all languages.</comment>
+  </data>
+  <data name="QuickSearch_Chip_Format" xml:space="preserve">
+    <value>{0} : {1}</value>
+    <comment>Active filter chip under the search box. {0} = dimension label, {1} = current value. Trailing colon kept in all languages; the French value keeps the space before the colon. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_Chip_Remove" xml:space="preserve">
+    <value>Retirer ce filtre</value>
+    <comment>Tooltip of the cross button on an active filter chip; clicking it removes that filter. Keep short.</comment>
+  </data>
+  <data name="QuickSearch_GroupFilter_All" xml:space="preserve">
+    <value>Tous</value>
+    <comment>Sentinel entry of the group filter combo box, meaning no group filter. English has no gender; the French satellite uses a distinct feminine form for the app filter (QuickSearch_AppFilter_All).</comment>
+  </data>
+  <data name="QuickSearch_AppFilter_All" xml:space="preserve">
+    <value>Toutes</value>
+    <comment>Sentinel entry of the application filter combo box, meaning no application filter. English has no gender; the French satellite uses a distinct feminine form (Toutes) from the group filter's (Tous).</comment>
+  </data>
+  <data name="QuickSearch_Palette_Failure_Rule" xml:space="preserve">
+    <value>Règle « {0} » ignorée : {1}</value>
+    <comment>Failure line in the transformation palette confirmation, for a rule. {0} is the rule name, {1} is the reason (one of QuickSearch_Palette_Reason_*). Placeholders are positional.</comment>
+  </data>
+  <data name="QuickSearch_Palette_Failure_Script" xml:space="preserve">
+    <value>Script « {0} » ignoré : {1}</value>
+    <comment>Failure line in the transformation palette confirmation, for a script. {0} is the script name, {1} is the reason (one of QuickSearch_Palette_Reason_*). Placeholders are positional.</comment>
+  </data>
+  <data name="QuickSearch_Palette_Reason_Timeout" xml:space="preserve">
+    <value>délai dépassé</value>
+    <comment>Reason fragment composed into QuickSearch_Palette_Failure_Rule/Script: a regex hit its execution time limit. Lowercase, no trailing punctuation.</comment>
+  </data>
+  <data name="QuickSearch_Palette_Reason_InvalidPattern" xml:space="preserve">
+    <value>motif invalide</value>
+    <comment>Reason fragment composed into QuickSearch_Palette_Failure_Rule/Script: the rule's regex pattern is invalid. Lowercase, no trailing punctuation.</comment>
+  </data>
+  <data name="QuickSearch_Palette_Reason_ScriptError" xml:space="preserve">
+    <value>erreur d'exécution</value>
+    <comment>Reason fragment composed into QuickSearch_Palette_Failure_Rule/Script: a script threw during execution. Lowercase, no trailing punctuation.</comment>
+  </data>
+  <data name="QuickSearch_Confirm_Title" xml:space="preserve">
+    <value>Appliquer et coller ?</value>
+    <comment>Title of the confirmation overlay of the transformation palette.</comment>
+  </data>
+  <data name="QuickSearch_Confirm_Btn_Paste" xml:space="preserve">
+    <value>Coller</value>
+    <comment>Paste button of the transformation confirmation overlay (primary button, MinWidth 88 px).</comment>
+  </data>
+  <data name="QuickSearch_Confirm_Btn_Back" xml:space="preserve">
+    <value>Retour</value>
+    <comment>Back button returning from the confirmation overlay to the palette (MinWidth 88 px).</comment>
+  </data>
+  <data name="Common_Workspace_Default" xml:space="preserve">
+    <value>Général</value>
+    <comment>Display name of the built-in default workspace (never stored in the database). Shown in the tray menu, palette and settings. Keep short.</comment>
+  </data>
+  <data name="Common_Btn_Remove" xml:space="preserve">
+    <value>Supprimer</value>
+    <comment>Tooltip on the - button deleting the selected rule or script (transform rules and scripts tabs). Icon-only button: no access key.</comment>
+  </data>
+  <data name="Common_Btn_MoveUp" xml:space="preserve">
+    <value>Monter</value>
+    <comment>Tooltip on the up-arrow button moving the selected rule or script up (transform rules and scripts tabs). Icon-only button: no access key.</comment>
+  </data>
+  <data name="Common_Btn_MoveDown" xml:space="preserve">
+    <value>Descendre</value>
+    <comment>Tooltip on the down-arrow button moving the selected rule or script down (transform rules and scripts tabs). Icon-only button: no access key.</comment>
+  </data>
+  <data name="Common_Label_Execution" xml:space="preserve">
+    <value>Exécution :</value>
+    <comment>Label before the execution mode radio buttons (transform rules and scripts tabs). Trailing colon kept in all languages; the French value keeps the space before the colon.</comment>
+  </data>
+  <data name="Common_Unit_Bytes" xml:space="preserve">
+    <value>o</value>
+    <comment>File size unit suffix, bytes (below 1024 B).</comment>
+  </data>
+  <data name="Common_Unit_Kilobytes" xml:space="preserve">
+    <value>Ko</value>
+    <comment>File size unit suffix, kilobytes (1024 B to 1024 KB).</comment>
+  </data>
+  <data name="Common_Unit_Megabytes" xml:space="preserve">
+    <value>Mo</value>
+    <comment>File size unit suffix, megabytes (1024 KB to 1024 MB).</comment>
+  </data>
+  <data name="Common_Unit_Gigabytes" xml:space="preserve">
+    <value>Go</value>
+    <comment>File size unit suffix, gigabytes (1024 MB and above).</comment>
+  </data>
+  <data name="Common_Confirm_DiscardChanges" xml:space="preserve">
+    <value>Les modifications du formulaire ne sont pas enregistrées. Les abandonner ?</value>
+    <comment>Question asked when selecting another item or starting a new one while the form has unsaved changes (transform rules, scripts, groups tabs). No access key, like every Common_ key.</comment>
+  </data>
+  <data name="Common_Confirm_Title_Delete" xml:space="preserve">
+    <value>Confirmer la suppression</value>
+    <comment>Title of the delete confirmation dialogs shared by the quick search window and the groups and tags tabs. No access key, like every Common_ key.</comment>
+  </data>
+  <data name="Common_Trash_Entries_One" xml:space="preserve">
+    <value>{0} élément</value>
+    <comment>Trash content, entries part, singular. {0} = 1.</comment>
+  </data>
+  <data name="Common_Trash_Entries_Many" xml:space="preserve">
+    <value>{0} éléments</value>
+    <comment>Trash content, entries part, plural. {0} = count.</comment>
+  </data>
+  <data name="Common_Trash_Workspaces_One" xml:space="preserve">
+    <value>{0} workspace</value>
+    <comment>Trash content, deleted workspaces part, singular.</comment>
+  </data>
+  <data name="Common_Trash_Workspaces_Many" xml:space="preserve">
+    <value>{0} workspaces</value>
+    <comment>Trash content, deleted workspaces part, plural.</comment>
+  </data>
+  <data name="Common_Trash_Both" xml:space="preserve">
+    <value>{0} et {1}</value>
+    <comment>Joins the entries part {0} and the workspaces part {1}.</comment>
+  </data>
+  <data name="Common_Confirm_EmptyTrash" xml:space="preserve">
+    <value>Supprimer définitivement {0} de la corbeille ? C'est irréversible. La base est ensuite compactée.</value>
+    <comment>Empty-trash confirmation (Settings and command palette). {0} = trash content (Common_Trash_*). Plain message: no access key.</comment>
+  </data>
+  <data name="Common_Title_Error" xml:space="preserve">
+    <value>Clypher — Erreur</value>
+    <comment>Title of the error message boxes (import/export tab export failure and import failures). The "Clypher —" prefix is shared by every message-box title and stays identical in all languages. No access key, like every Common_ key.</comment>
+  </data>
+  <data name="Settings_Window_Title" xml:space="preserve">
+    <value>Paramètres — Clypher</value>
+    <comment>Title of the settings window. The app name "Clypher" stays identical in all languages.</comment>
+  </data>
+  <data name="Settings_Tab_General" xml:space="preserve">
+    <value>Général</value>
+    <comment>Settings window tab header, general options. Tab headers have no access key and share the tab strip width: keep short.</comment>
+  </data>
+  <data name="Settings_Tab_Hotkey" xml:space="preserve">
+    <value>Raccourci clavier</value>
+    <comment>Settings window tab header, global hotkey. Tab headers have no access key and share the tab strip width: keep short.</comment>
+  </data>
+  <data name="Settings_Tab_ExcludedApps" xml:space="preserve">
+    <value>Applications exclues</value>
+    <comment>Settings window tab header, applications excluded from capture. Tab headers have no access key and share the tab strip width: keep short.</comment>
+  </data>
+  <data name="Settings_Tab_TransformRules" xml:space="preserve">
+    <value>Règles de transformation</value>
+    <comment>Settings window tab header, transformation rules (content hosted from TransformRulesView). Tab headers have no access key and share the tab strip width: keep short.</comment>
+  </data>
+  <data name="Settings_Tab_Scripts" xml:space="preserve">
+    <value>Scripts</value>
+    <comment>Settings window tab header, transformation scripts. Tab headers have no access key and share the tab strip width: keep short.</comment>
+  </data>
+  <data name="Settings_Tab_Groups" xml:space="preserve">
+    <value>Groupes</value>
+    <comment>Settings window tab header, entry groups. Tab headers have no access key and share the tab strip width: keep short.</comment>
+  </data>
+  <data name="Settings_Tab_Workspaces" xml:space="preserve">
+    <value>Workspaces</value>
+    <comment>Settings window tab header, workspaces (entry silos). Tab headers have no access key and share the tab strip width: keep short.</comment>
+  </data>
+  <data name="Settings_Tab_Tags" xml:space="preserve">
+    <value>Tags</value>
+    <comment>Settings window tab header, entry tags. Tab headers have no access key and share the tab strip width: keep short.</comment>
+  </data>
+  <data name="Settings_Tab_ImportExport" xml:space="preserve">
+    <value>Import/Export</value>
+    <comment>Settings window tab header, history import/export. Keep the "/" separator pattern. Tab headers have no access key and share the tab strip width: keep short.</comment>
+  </data>
+  <data name="Settings_Tab_Statistics" xml:space="preserve">
+    <value>Statistiques</value>
+    <comment>Settings window tab header, usage statistics. Tab headers have no access key and share the tab strip width: keep short.</comment>
+  </data>
+  <data name="Settings_Tab_Errors" xml:space="preserve">
+    <value>Erreurs</value>
+    <comment>Settings window tab header, error log. Tab headers have no access key and share the tab strip width: keep short.</comment>
+  </data>
+  <data name="Settings_Label_Startup" xml:space="preserve">
+    <value>Démarrage</value>
+    <comment>Section label above the start-with-Windows check box (general tab). Single word, no access key (the check box carries it).</comment>
+  </data>
+  <data name="Settings_CheckBox_StartWithWindows" xml:space="preserve">
+    <value>Démarrer Clypher à l'ouverture de ma session _Windows</value>
+    <comment>Check box registering Clypher in the Windows per-user Run registry key (general tab). Single line: keep concise.</comment>
+  </data>
+  <data name="Settings_Hint_StartWithWindows" xml:space="preserve">
+    <value>Clypher démarre réduit dans la zone de notification. Ce réglage est enregistré dans Windows, pas dans settings.json, et s'applique dès que la case est cochée.</value>
+    <comment>Muted hint under the start-with-Windows check box. The file name "settings.json" stays identical in all languages. Wraps on several lines.</comment>
+  </data>
+  <data name="Settings_Label_Theme" xml:space="preserve">
+    <value>_Thème de l'application</value>
+    <comment>Label above the theme selector combo box (general tab). Single line: keep concise.</comment>
+  </data>
+  <data name="Settings_Hint_ThemeFollowSystem" xml:space="preserve">
+    <value>L'option système aligne Clypher sur le thème clair/sombre de Windows. Le changement s'applique immédiatement.</value>
+    <comment>Muted hint under the theme combo box. Must never quote the follow-system option's own label (localized separately by Settings_Theme_FollowSystem): a prior version cited it verbatim in French in the English value, which was wrong. Wraps on two lines.</comment>
+  </data>
+  <data name="Settings_Theme_FollowSystem" xml:space="preserve">
+    <value>Suivre le système</value>
+    <comment>First entry of the theme selector combo box (general tab), before the theme list. Persisted preference id stays "System" regardless of this label.</comment>
+  </data>
+  <data name="Settings_Label_AppIcon" xml:space="preserve">
+    <value>Icône _de l'application</value>
+    <comment>Label above the application icon selector combo box (general tab). Single line: keep concise. Access key D: the only free letter of the general-tab scope that appears in the label (I is taken by the "_Images" check box).</comment>
+  </data>
+  <data name="Settings_Hint_AppIcon" xml:space="preserve">
+    <value>S'applique immédiatement à l'icône de la zone de notification et aux fenêtres. L'icône de l'exécutable, montrée par l'Explorateur et les raccourcis épinglés, ne change pas.</value>
+    <comment>Muted hint under the application icon combo box. Wraps on several lines.</comment>
+  </data>
+  <data name="Settings_AppIcon_PadlockBadge" xml:space="preserve">
+    <value>Cadenas badge</value>
+    <comment>Entry of the application icon selector combo box (general tab). Persisted id stays "PadlockBadge" regardless of this label.</comment>
+  </data>
+  <data name="Settings_AppIcon_Keyhole" xml:space="preserve">
+    <value>Trou de serrure</value>
+    <comment>Entry of the application icon selector combo box (general tab). Persisted id stays "Keyhole" regardless of this label.</comment>
+  </data>
+  <data name="Settings_AppIcon_ClipboardPadlock" xml:space="preserve">
+    <value>Presse-papiers cadenas (d'origine)</value>
+    <comment>Entry of the application icon selector combo box (general tab), the original icon. Persisted id stays "ClipboardPadlock" regardless of this label.</comment>
+  </data>
+  <data name="Settings_AppIcon_EncryptedText" xml:space="preserve">
+    <value>Texte chiffré</value>
+    <comment>Entry of the application icon selector combo box (general tab). Persisted id stays "EncryptedText" regardless of this label.</comment>
+  </data>
+  <data name="Settings_Label_MaxHistorySize" xml:space="preserve">
+    <value>_Nombre maximum d'entrées dans l'historique</value>
+    <comment>Label above the max history size text box (general tab). Single line: keep concise.</comment>
+  </data>
+  <data name="Settings_Hint_MaxHistorySize" xml:space="preserve">
+    <value>Les entrées non épinglées les plus anciennes sont supprimées au-delà de cette limite.</value>
+    <comment>Muted hint under the max history size box. Wraps on two lines.</comment>
+  </data>
+  <data name="Settings_Label_MaxContentLength" xml:space="preserve">
+    <value>_Longueur maximale du contenu capturé</value>
+    <comment>Label above the max captured content length text box (general tab). Single line: keep concise.</comment>
+  </data>
+  <data name="Settings_Hint_MaxContentLength" xml:space="preserve">
+    <value>Les entrées dont le texte dépasse ce nombre de caractères sont ignorées.</value>
+    <comment>Muted hint under the max content length box. Wraps on two lines.</comment>
+  </data>
+  <data name="Settings_Label_CaptureTypes" xml:space="preserve">
+    <value>T_ypes de contenus capturés</value>
+    <comment>Label above the captured content type check boxes (general tab). Single line: keep concise.</comment>
+  </data>
+  <data name="Settings_CheckBox_CaptureText" xml:space="preserve">
+    <value>Te_xte</value>
+    <comment>Check box enabling text capture (general tab). Short label in a vertical stack.</comment>
+  </data>
+  <data name="Settings_CheckBox_CaptureImages" xml:space="preserve">
+    <value>_Images</value>
+    <comment>Check box enabling image capture (general tab). Short label in a vertical stack.</comment>
+  </data>
+  <data name="Settings_CheckBox_CaptureFiles" xml:space="preserve">
+    <value>_Fichiers (chemins copiés)</value>
+    <comment>Check box enabling file capture, stored as copied paths (general tab). Short label in a vertical stack.</comment>
+  </data>
+  <data name="Settings_CheckBox_CaptureHtml" xml:space="preserve">
+    <value>Mise en f_orme HTML (avec le texte)</value>
+    <comment>Check box enabling the capture of the HTML formatting stored alongside copied text (general tab). Disabled while text capture is off. Short label in a vertical stack.</comment>
+  </data>
+  <data name="Settings_Hint_CaptureTypes" xml:space="preserve">
+    <value>Les types décochés ne sont plus ajoutés à l'historique. Les entrées déjà capturées sont conservées.</value>
+    <comment>Muted hint under the capture type check boxes. Wraps on two lines.</comment>
+  </data>
+  <data name="Settings_Label_Privacy" xml:space="preserve">
+    <value>_Confidentialité</value>
+    <comment>Section label above the clipboard exclusion check box (general tab). Single word.</comment>
+  </data>
+  <data name="Settings_CheckBox_RespectExclusion" xml:space="preserve">
+    <value>_Respecter les demandes d'exclusion des applications</value>
+    <comment>Check box respecting the clipboard exclusion formats signaled by other applications (general tab). Single line: keep concise.</comment>
+  </data>
+  <data name="Settings_Hint_Exclusion" xml:space="preserve">
+    <value>Certaines applications (gestionnaires de mots de passe, navigation privée) signalent que leur contenu ne doit pas être historisé. Décocher cette option fait capturer ce contenu par Clypher.</value>
+    <comment>Muted hint under the exclusion check box. Wraps on several lines. The app name "Clypher" stays identical in all languages.</comment>
+  </data>
+  <data name="Settings_CheckBox_DetectSensitive" xml:space="preserve">
+    <value>Ignorer les copies contenant des _secrets (clés, jetons, coordonnées bancaires)</value>
+    <comment>Check box skipping the capture of copies that contain a recognized secret (general tab, privacy card). Single line: keep concise.</comment>
+  </data>
+  <data name="Settings_Hint_DetectSensitive" xml:space="preserve">
+    <value>Les copies contenant un jeton d'accès (SonarQube, GitHub, GitLab, AWS), une clé privée, un IBAN ou un numéro de carte bancaire ne sont pas historisées. Pour en garder une quand même, décocher cette option avant de copier.</value>
+    <comment>Muted hint under the sensitive content check box. Wraps on several lines. Product names stay identical in all languages.</comment>
+  </data>
+  <data name="Settings_Label_MultiPaste" xml:space="preserve">
+    <value>Collage _multiple</value>
+    <comment>Label above the multi-paste separator text box (general tab). Single line: keep concise.</comment>
+  </data>
+  <data name="Settings_Hint_MultiPasteSeparator" xml:space="preserve">
+    <value>Séparateur inséré entre les entrées lors d'un collage multiple (Alt+Entrée). Utiliser \n pour un saut de ligne, \t pour une tabulation.</value>
+    <comment>Muted hint under the separator box. The "\n" and "\t" sequences are typed literally by users: keep them verbatim. The "(Alt+Enter)" part stays identical in all languages. Wraps on two lines.</comment>
+  </data>
+  <data name="Settings_Label_ListDisplay" xml:space="preserve">
+    <value>_Affichage de la liste</value>
+    <comment>Section label above the entries list display options (general tab). Single line: keep concise.</comment>
+  </data>
+  <data name="Settings_CheckBox_CompactDisplay" xml:space="preserve">
+    <value>Affic_hage compact (masquer application et heure)</value>
+    <comment>Check box enabling compact entry display, hiding application name and time (general tab). Single line: keep concise.</comment>
+  </data>
+  <data name="Settings_CheckBox_ImagePreview" xml:space="preserve">
+    <value>A_perçu des images au survol de la souris</value>
+    <comment>Check box enabling the image preview tooltip on hover (general tab). Single line: keep concise.</comment>
+  </data>
+  <data name="Settings_Label_PurgeDeletedAfter" xml:space="preserve">
+    <value>Pur_ger les éléments supprimés après (jours)</value>
+    <comment>Label above the deleted entries retention days text box (general tab). Single line: keep concise.</comment>
+  </data>
+  <data name="Settings_Hint_PurgeDeleted" xml:space="preserve">
+    <value>Les éléments supprimés depuis plus de ce nombre de jours sont effacés définitivement. Mettre 0 pour désactiver la purge.</value>
+    <comment>Muted hint under the retention days box. Wraps on two lines.</comment>
+  </data>
+  <data name="Settings_Link_OpenSettingsFolder" xml:space="preserve">
+    <value>Ouvrir le dossier des paramètres</value>
+    <comment>Hyperlink text next to the folder icon, opens the settings data folder (general tab). Inline Run inside a Hyperlink. No access key.</comment>
+  </data>
+  <data name="Settings_Label_Maintenance" xml:space="preserve">
+    <value>Maintenance</value>
+    <comment>Section label above the database maintenance button (general tab). No access key.</comment>
+  </data>
+  <data name="Settings_Btn_Vacuum" xml:space="preserve">
+    <value>Compacter la _base</value>
+    <comment>Database compaction (SQLite VACUUM) button (general tab). Fixed 160 px width: keep the label short.</comment>
+  </data>
+  <data name="Settings_Hint_Vacuum" xml:space="preserve">
+    <value>Reconstruit le fichier de la base pour rendre au disque l'espace inutilisé. Ne s'exécute qu'à la demande, ou juste après le vidage de la corbeille.</value>
+    <comment>Muted hint under the compaction button. Wraps on two lines.</comment>
+  </data>
+  <data name="Settings_Status_VacuumResult" xml:space="preserve">
+    <value>{0} → {1} ({2} libérés)</value>
+    <comment>Result of a successful database compaction, next to the Vacuum button (general tab). {0} = size before, {1} = size after, {2} = freed size, all formatted by FileSizeFormatter. The → arrow kept identical in all languages.</comment>
+  </data>
+  <data name="Settings_Status_VacuumFailed" xml:space="preserve">
+    <value>Compaction impossible — détails dans l'onglet Erreurs.</value>
+    <comment>Failure message shown in red after a failed database compaction (general tab). Single line.</comment>
+  </data>
+  <data name="Settings_Btn_EmptyTrash" xml:space="preserve">
+    <value>_Vider la corbeille</value>
+    <comment>Empty-trash button (general tab, Maintenance). Fixed 160 px width: keep the label short. Access key V: C (corbeille) is taken by the Privacy label in the general-tab scope.</comment>
+  </data>
+  <data name="Settings_Status_TrashContents" xml:space="preserve">
+    <value>Corbeille : {0}.</value>
+    <comment>Next to the empty-trash button. {0} = trash content (Common_Trash_*).</comment>
+  </data>
+  <data name="Settings_Status_TrashEmpty" xml:space="preserve">
+    <value>La corbeille est vide.</value>
+    <comment>Next to the disabled empty-trash button.</comment>
+  </data>
+  <data name="Settings_Status_EmptyTrashFailed" xml:space="preserve">
+    <value>Vidage de la corbeille impossible — détails dans l'onglet Erreurs.</value>
+    <comment>Failure message shown in red in the Maintenance section. Single line.</comment>
+  </data>
+  <data name="Settings_Label_CurrentHotkey" xml:space="preserve">
+    <value>Raccourci actuel :</value>
+    <comment>Label before the current hotkey display box (hotkey tab). Single line: keep concise.</comment>
+  </data>
+  <data name="Settings_Hint_HotkeyCapture" xml:space="preserve">
+    <value>Cliquez sur Modifier le raccourci puis appuyez sur la combinaison souhaitée.</value>
+    <comment>Muted hint explaining how to capture a new hotkey (hotkey tab). Wraps on two lines.</comment>
+  </data>
+  <data name="Settings_Status_WaitingForHotkey" xml:space="preserve">
+    <value>En attente d'une combinaison de touches...</value>
+    <comment>Status line shown while the hotkey box waits for the new combination (hotkey tab). Single line: keep concise. Keep the "..." ellipsis.</comment>
+  </data>
+  <data name="Settings_Btn_ModifyHotkey" xml:space="preserve">
+    <value>_Modifier le raccourci</value>
+    <comment>Button of the hotkey tab that starts capturing a new key combination. Content set through a Style Setter. Fixed 160 px width: keep the label short.</comment>
+  </data>
+  <data name="Settings_Btn_ConfirmHotkey" xml:space="preserve">
+    <value>C_liquez pour valider</value>
+    <comment>Button shown while the hotkey box captures a new combination; clicking it validates the capture. Content set through a Style Setter. Fixed 160 px width: keep the label short.</comment>
+  </data>
+  <data name="Settings_Label_IgnoredApps" xml:space="preserve">
+    <value>Applications dont la capture est ignorée</value>
+    <comment>Header above the excluded applications list (excluded applications tab). Single line: keep concise.</comment>
+  </data>
+  <data name="Settings_Tooltip_RemoveExcludedApp" xml:space="preserve">
+    <value>Supprimer</value>
+    <comment>Tooltip on the X button removing an application from the excluded list (excluded applications tab). Single word.</comment>
+  </data>
+  <data name="Settings_Label_RunningApps" xml:space="preserve">
+    <value>Applications en cours d'exécution</value>
+    <comment>Header above the running applications selector (excluded applications tab). Single line: keep concise.</comment>
+  </data>
+  <data name="Settings_Tooltip_RunningAppsInput" xml:space="preserve">
+    <value>Sélectionner ou taper le nom d'une application en cours d'exécution</value>
+    <comment>Tooltip on the running applications combo box (excluded applications tab).</comment>
+  </data>
+  <data name="Settings_Btn_AddRunningApp" xml:space="preserve">
+    <value>Ajou_ter</value>
+    <comment>Add button of the running applications selector (excluded applications tab). Fixed 120 px width: keep the label short. Access key differs from the other Add button of this tab.</comment>
+  </data>
+  <data name="Settings_Tooltip_RefreshRunningApps" xml:space="preserve">
+    <value>Actualiser la liste des applications en cours d'exécution</value>
+    <comment>Tooltip on the refresh button of the running applications list (excluded applications tab).</comment>
+  </data>
+  <data name="Settings_Btn_Cancel" xml:space="preserve">
+    <value>Ann_uler</value>
+    <comment>Cancel button of the settings window bottom bar, closes without saving. Fixed 90 px width: keep the label short.</comment>
+  </data>
+  <data name="Settings_Btn_Save" xml:space="preserve">
+    <value>_Enregistrer</value>
+    <comment>Save button of the settings window bottom bar (default button). Fixed 90 px width: keep the label short.</comment>
+  </data>
+  <data name="Settings_Btn_Close" xml:space="preserve">
+    <value>Fermer</value>
+    <comment>Close button of the settings window bottom bar, shown on tabs where everything is already saved (General tab shows Save / Cancel instead). No access key: Escape triggers it. Fixed 90 px width: keep the label short.</comment>
+  </data>
+  <data name="Settings_Confirm_UnsavedChanges" xml:space="preserve">
+    <value>Enregistrer les modifications des réglages généraux ?</value>
+    <comment>Question asked when closing the settings window while General settings have unsaved changes.</comment>
+  </data>
+  <data name="Settings_Confirm_UnsavedChanges_Title" xml:space="preserve">
+    <value>Modifications non enregistrées</value>
+    <comment>Title of the dialog asking what to do with unsaved General settings on close.</comment>
+  </data>
+  <data name="Settings_Confirm_DiscardFormsOnClose" xml:space="preserve">
+    <value>Un formulaire (règles de transformation, scripts ou groupes) contient des modifications non enregistrées. Les abandonner et fermer ?</value>
+    <comment>Question asked when closing the settings window while a form (transform rules, scripts or groups tabs) has unsaved changes.</comment>
+  </data>
+  <data name="TransformRules_Header_Rules" xml:space="preserve">
+    <value>Règles</value>
+    <comment>Header above the rules list, left column (transform rules tab).</comment>
+  </data>
+  <data name="TransformRules_Header_Editor" xml:space="preserve">
+    <value>Édition de la règle</value>
+    <comment>Header of the rule editor, right column (transform rules tab).</comment>
+  </data>
+  <data name="TransformRules_Label_Name" xml:space="preserve">
+    <value>_Nom</value>
+    <comment>Label above the rule name text box (transform rules tab). Access key must stay unique within the tab plus the window bottom bar (Save/Cancel).</comment>
+  </data>
+  <data name="TransformRules_Label_Pattern" xml:space="preserve">
+    <value>_Pattern (recherche)</value>
+    <comment>Label above the regex pattern text box (transform rules tab). "Pattern" is the regex term and stays identical in all languages; only the gloss translates. Access key unique within the tab plus the window bottom bar.</comment>
+  </data>
+  <data name="TransformRules_Label_Replacement" xml:space="preserve">
+    <value>_Remplacement</value>
+    <comment>Label above the replacement text box (transform rules tab). Access key unique within the tab plus the window bottom bar.</comment>
+  </data>
+  <data name="TransformRules_CheckBox_Regex" xml:space="preserve">
+    <value>Expression régulière</value>
+    <comment>Check box enabling regex interpretation of the pattern (transform rules tab). No access key.</comment>
+  </data>
+  <data name="TransformRules_CheckBox_IgnoreCase" xml:space="preserve">
+    <value>Insensible à la casse</value>
+    <comment>Check box for case-insensitive matching, RegexOptions.IgnoreCase (transform rules tab). No access key.</comment>
+  </data>
+  <data name="TransformRules_CheckBox_Multiline" xml:space="preserve">
+    <value>Multiligne (^$ par ligne)</value>
+    <comment>Check box for RegexOptions.Multiline (transform rules tab). "Multiline" is the option name and stays identical; only the "(^$ per line)" gloss translates. No access key.</comment>
+  </data>
+  <data name="TransformRules_CheckBox_Singleline" xml:space="preserve">
+    <value>Singleline (. inclut \n)</value>
+    <comment>Check box for RegexOptions.Singleline (transform rules tab). "Singleline" is the option name and stays identical; only the "(. matches \n)" gloss translates. No access key.</comment>
+  </data>
+  <data name="TransformRules_Label_TestRealtime" xml:space="preserve">
+    <value>Test en temps réel</value>
+    <comment>Header of the live test area at the bottom of the rule editor (transform rules tab). No access key.</comment>
+  </data>
+  <data name="TransformRules_Radio_Always" xml:space="preserve">
+    <value>_Systématique</value>
+    <comment>Radio button applying the rule on every paste (transform rules tab). Duplicated per view on purpose: a Common_ key carrying an access key would break per-prefix access-key uniqueness.</comment>
+  </data>
+  <data name="TransformRules_Radio_OnDemand" xml:space="preserve">
+    <value>À la _demande</value>
+    <comment>Radio button applying the rule only when chosen in the paste palette (transform rules tab). Duplicated per view on purpose: a Common_ key carrying an access key would break per-prefix access-key uniqueness.</comment>
+  </data>
+  <data name="TransformRules_CheckBox_IsActive" xml:space="preserve">
+    <value>Règle active</value>
+    <comment>Check box enabling the selected rule (transform rules tab). No access key.</comment>
+  </data>
+  <data name="TransformRules_Btn_Save_Add" xml:space="preserve">
+    <value>Ajouter</value>
+    <comment>Button saving the form as a new rule, when no rule is selected (transform rules tab). No access key.</comment>
+  </data>
+  <data name="TransformRules_Btn_Save_Edit" xml:space="preserve">
+    <value>Modifier</value>
+    <comment>Button saving the form over the selected rule (transform rules tab). No access key.</comment>
+  </data>
+  <data name="TransformRules_Btn_NewRule" xml:space="preserve">
+    <value>Nou_velle règle</value>
+    <comment>Button clearing the selection and the form to create a rule (transform rules tab). Access key unique within the tab plus the window bottom bar.</comment>
+  </data>
+  <data name="TransformRules_Confirm_DeleteRule" xml:space="preserve">
+    <value>Supprimer la règle « {0} » ?</value>
+    <comment>Confirmation message before deleting the selected rule; {0} is the rule name (transform rules tab).</comment>
+  </data>
+  <data name="Scripts_Header_Editor" xml:space="preserve">
+    <value>Édition du script</value>
+    <comment>Header of the script editor, right column (scripts tab).</comment>
+  </data>
+  <data name="Scripts_Label_Name" xml:space="preserve">
+    <value>_Nom du script</value>
+    <comment>Label above the script name text box (scripts tab). Access key unique within the tab plus the window bottom bar.</comment>
+  </data>
+  <data name="Scripts_Radio_Always" xml:space="preserve">
+    <value>_Systématique</value>
+    <comment>Radio button running the script on every paste (scripts tab). Duplicated per view on purpose: a Common_ key carrying an access key would break per-prefix access-key uniqueness.</comment>
+  </data>
+  <data name="Scripts_Radio_OnDemand" xml:space="preserve">
+    <value>À la _demande</value>
+    <comment>Radio button running the script only when chosen in the paste palette (scripts tab). Duplicated per view on purpose: a Common_ key carrying an access key would break per-prefix access-key uniqueness.</comment>
+  </data>
+  <data name="Scripts_CheckBox_IsActive" xml:space="preserve">
+    <value>Script actif</value>
+    <comment>Check box enabling the selected script (scripts tab). No access key.</comment>
+  </data>
+  <data name="Scripts_Btn_Save_Add" xml:space="preserve">
+    <value>Ajouter</value>
+    <comment>Button saving the form as a new script, when no script is selected (scripts tab). No access key.</comment>
+  </data>
+  <data name="Scripts_Btn_Save_Edit" xml:space="preserve">
+    <value>Modifier</value>
+    <comment>Button saving the form over the selected script (scripts tab). No access key.</comment>
+  </data>
+  <data name="Scripts_Btn_NewScript" xml:space="preserve">
+    <value>Nou_veau script</value>
+    <comment>Button clearing the selection and the form to create a script (scripts tab). Access key unique within the tab plus the window bottom bar.</comment>
+  </data>
+  <data name="Scripts_Confirm_DeleteScript" xml:space="preserve">
+    <value>Supprimer le script « {0} » ?</value>
+    <comment>Confirmation message before deleting the selected script; {0} is the script name (scripts tab).</comment>
+  </data>
+  <data name="Scripts_Label_JavaScriptCode" xml:space="preserve">
+    <value>Code JavaScript :</value>
+    <comment>Header above the JavaScript code editor (scripts tab). "JavaScript" stays identical in all languages. Trailing colon kept in all languages; the French value keeps the space before the colon.</comment>
+  </data>
+  <data name="Scripts_Header_Test" xml:space="preserve">
+    <value>Test du script</value>
+    <comment>Header of the script test area (scripts tab). No access key.</comment>
+  </data>
+  <data name="TagsManagement_Label_Search" xml:space="preserve">
+    <value>Recherche par _tags</value>
+    <comment>Label next to the magnifier icon, above the tag search mode combo (tags tab). The access key sits on "tags": FR "R" collided with the Rename button, EN "S" with the window Save button.</comment>
+  </data>
+  <data name="TagsManagement_ComboItem_TagModeAnd" xml:space="preserve">
+    <value>Tous les tags (ET)</value>
+    <comment>Tag search mode combo box item requiring every tag to match (AND logic). The (AND)/(OR) operators stay identical in all languages.</comment>
+  </data>
+  <data name="TagsManagement_ComboItem_TagModeOr" xml:space="preserve">
+    <value>Au moins un tag (OU)</value>
+    <comment>Tag search mode combo box item requiring at least one tag to match (OR logic). The (AND)/(OR) operators stay identical in all languages.</comment>
+  </data>
+  <data name="TagsManagement_Hint_TagSearchMode" xml:space="preserve">
+    <value>Détermine comment « /t tag1 tag2 » combine plusieurs tags : exiger tous les tags, ou au moins un. S'applique immédiatement.</value>
+    <comment>Muted hint under the tag search mode combo. The /t command prefix stays identical in all languages. Wraps on two lines (right panel width 320 px).</comment>
+  </data>
+  <data name="TagsManagement_Hint_SelectTag" xml:space="preserve">
+    <value>Sélectionnez un tag.</value>
+    <comment>Muted placeholder shown in the detail panel when no tag is selected (tags tab).</comment>
+  </data>
+  <data name="TagsManagement_Label_TagName" xml:space="preserve">
+    <value>Nom du tag</value>
+    <comment>Small label above the tag name text box, detail panel (tags tab). No access key.</comment>
+  </data>
+  <data name="TagsManagement_Btn_Rename" xml:space="preserve">
+    <value>_Renommer</value>
+    <comment>Rename button of the tag detail panel (tags tab). Access key unique within the tab plus the window bottom bar (Save/Cancel).</comment>
+  </data>
+  <data name="TagsManagement_CheckBox_Shared" xml:space="preserve">
+    <value>_Partagé entre les workspaces</value>
+    <comment>Check box in the selected tag panel (tags tab), applied immediately. Access key P, unique within the tab plus the window bottom bar (Save/Cancel).</comment>
+  </data>
+  <data name="TagsManagement_Tooltip_Shared" xml:space="preserve">
+    <value>Coché : les entrées qui portent ce tag sont visibles depuis tous les workspaces.</value>
+    <comment>Tooltip of the shared check box (tags tab).</comment>
+  </data>
+  <data name="TagsManagement_Tooltip_SharedTag" xml:space="preserve">
+    <value>Partagé entre les workspaces</value>
+    <comment>Tooltip of the 🔗 icon in the tag list (tags tab).</comment>
+  </data>
+  <data name="TagsManagement_Btn_ShowEntries" xml:space="preserve">
+    <value>_Voir les entrées ({0})</value>
+    <comment>Toggle button revealing the selected tag's entries (tags tab); the ({0}) placeholder receives the entry count, injected as a Binding StringFormat on a Style Setter. Access key unique within the tab plus the window bottom bar (Save/Cancel).</comment>
+  </data>
+  <data name="TagsManagement_Btn_HideEntries" xml:space="preserve">
+    <value>_Masquer les entrées</value>
+    <comment>Toggle button state hiding the selected tag's entries (tags tab), set through a Style Setter. Access key unique within the tab plus the window bottom bar (Save/Cancel).</comment>
+  </data>
+  <data name="TagsManagement_Btn_DeleteTag" xml:space="preserve">
+    <value>_Supprimer le tag</value>
+    <comment>Delete button of the tag detail panel (tags tab). Access key unique within the tab plus the window bottom bar (Save/Cancel).</comment>
+  </data>
+  <data name="TagsManagement_Error_DuplicateName" xml:space="preserve">
+    <value>Ce nom de tag existe déjà.</value>
+    <comment>Inline error shown when renaming a tag to an already-taken name (tags tab). Single line.</comment>
+  </data>
+  <data name="TagsManagement_Confirm_DeleteTagWithEntries" xml:space="preserve">
+    <value>Supprimer le tag « {0} » ? Il sera retiré de {1} entrée(s).</value>
+    <comment>Message of the tag deletion confirmation dialog when the tag is used by at least one entry (tags tab). {0} = tag name, {1} = number of entries. The neutral entry/entries form is kept in all languages (matches the existing French wording).</comment>
+  </data>
+  <data name="TagsManagement_Confirm_DeleteTag" xml:space="preserve">
+    <value>Supprimer le tag « {0} » ?</value>
+    <comment>Message of the tag deletion confirmation dialog when the tag is used by no entry (tags tab). {0} = tag name.</comment>
+  </data>
+  <data name="Errors_Header_Title" xml:space="preserve">
+    <value>Journaux d'erreurs et de plantages</value>
+    <comment>Title next to the log icon, top bar of the errors tab.</comment>
+  </data>
+  <data name="Errors_Btn_Refresh" xml:space="preserve">
+    <value>_Actualiser</value>
+    <comment>Refresh button of the errors tab. The E72C (refresh) glyph is rendered in XAML next to the label: Segoe MDL2 private-use glyphs must not live in a resource value (no font substitution, empty box).</comment>
+  </data>
+  <data name="Errors_Tooltip_Refresh" xml:space="preserve">
+    <value>Recharger la liste</value>
+    <comment>Tooltip on the refresh button of the errors tab.</comment>
+  </data>
+  <data name="Errors_Btn_OpenFolder" xml:space="preserve">
+    <value>_Ouvrir le dossier</value>
+    <comment>Open-folder button of the errors tab. The E838 (folder) glyph is rendered in XAML next to the label: Segoe MDL2 private-use glyphs must not live in a resource value (no font substitution, empty box).</comment>
+  </data>
+  <data name="Errors_Tooltip_OpenFolder" xml:space="preserve">
+    <value>Ouvrir le dossier des journaux</value>
+    <comment>Tooltip on the open-folder button of the errors tab.</comment>
+  </data>
+  <data name="Errors_Btn_Copy" xml:space="preserve">
+    <value>_Copier</value>
+    <comment>Copy button of the errors tab: puts the content of the selected log on the clipboard. The E8C8 (copy) glyph is rendered in XAML next to the label: Segoe MDL2 private-use glyphs must not live in a resource value (no font substitution, empty box).</comment>
+  </data>
+  <data name="Errors_Tooltip_Copy" xml:space="preserve">
+    <value>Copier le journal sélectionné dans le presse-papiers (Ctrl+C)</value>
+    <comment>Tooltip on the copy button of the errors tab.</comment>
+  </data>
+  <data name="Errors_Btn_DeleteAll" xml:space="preserve">
+    <value>Tout _supprimer</value>
+    <comment>Delete-all button of the errors tab. The E74D (delete) glyph is rendered in XAML next to the label: Segoe MDL2 private-use glyphs must not live in a resource value (no font substitution, empty box).</comment>
+  </data>
+  <data name="Errors_Tooltip_DeleteAll" xml:space="preserve">
+    <value>Supprimer tous les journaux</value>
+    <comment>Tooltip on the delete-all button of the errors tab.</comment>
+  </data>
+  <data name="Errors_Empty_List" xml:space="preserve">
+    <value>Aucune erreur journalisée.</value>
+    <comment>Placeholder shown in the log list when it is empty (errors tab).</comment>
+  </data>
+  <data name="Errors_Confirm_DeleteAll" xml:space="preserve">
+    <value>Supprimer définitivement tous les journaux d'erreurs ?</value>
+    <comment>Message of the confirmation dialog before deleting every error log file (errors tab). Plain message: no access key.</comment>
+  </data>
+  <data name="Errors_Confirm_Title_DeleteAll" xml:space="preserve">
+    <value>Tout supprimer</value>
+    <comment>Title of the confirmation dialog before deleting every error log file (errors tab). No access key.</comment>
+  </data>
+  <data name="Statistics_Header_Title" xml:space="preserve">
+    <value>Éléments copiés (entrées actives et supprimées comprises)</value>
+    <comment>Title next to the chart icon, top bar of the statistics tab.</comment>
+  </data>
+  <data name="Statistics_Btn_Refresh" xml:space="preserve">
+    <value>_Actualiser</value>
+    <comment>Refresh button of the statistics tab. The E72C (refresh) glyph is rendered in XAML next to the label: Segoe MDL2 private-use glyphs must not live in a resource value (no font substitution, empty box).</comment>
+  </data>
+  <data name="Statistics_Tooltip_Refresh" xml:space="preserve">
+    <value>Recharger les statistiques</value>
+    <comment>Tooltip on the refresh button of the statistics tab.</comment>
+  </data>
+  <data name="Statistics_Status_Computing" xml:space="preserve">
+    <value>Calcul en cours…</value>
+    <comment>Transient right-aligned status shown while the statistics compute (statistics tab). The ellipsis character stays identical in all languages.</comment>
+  </data>
+  <data name="Statistics_Header_ByMonth" xml:space="preserve">
+    <value>📅 Par mois</value>
+    <comment>Header of the by-month breakdown panel (statistics tab). The calendar emoji is glued to the label and stays identical in all languages.</comment>
+  </data>
+  <data name="Statistics_Header_ByType" xml:space="preserve">
+    <value>🏷️ Par type</value>
+    <comment>Header of the by-type breakdown panel (statistics tab). The label emoji is glued to the label and stays identical in all languages.</comment>
+  </data>
+  <data name="Statistics_Header_ByApp" xml:space="preserve">
+    <value>🖥️ Par application</value>
+    <comment>Header of the by-application breakdown panel (statistics tab). The desktop emoji is glued to the label and stays identical in all languages.</comment>
+  </data>
+  <data name="Statistics_Workspace_All" xml:space="preserve">
+    <value>Tous les workspaces</value>
+    <comment>Statistics tab, workspace selector: first option, counts the whole history.</comment>
+  </data>
+  <data name="Statistics_UnknownApp" xml:space="preserve">
+    <value>(inconnue)</value>
+    <comment>Statistics tab, by-application breakdown: label of the bucket for entries with no known source application.</comment>
+  </data>
+  <data name="Groups_Tooltip_ProtectedEntries" xml:space="preserve">
+    <value>Entrées protégées (non supprimables sans confirmation)</value>
+    <comment>Tooltip on the padlock icon shown before protected groups in the groups list (groups tab).</comment>
+  </data>
+  <data name="Groups_Btn_DeleteGroup" xml:space="preserve">
+    <value>_Supprimer le groupe</value>
+    <comment>Delete button under the groups list (groups tab). Access key unique within the tab plus the window bottom bar (Save/Cancel).</comment>
+  </data>
+  <data name="Groups_Header_Details" xml:space="preserve">
+    <value>Détails du groupe</value>
+    <comment>Title next to the pencil icon above the group form, right panel (groups tab).</comment>
+  </data>
+  <data name="Groups_Label_Name" xml:space="preserve">
+    <value>Nom du groupe</value>
+    <comment>Small label above the group name text box (groups tab). No access key.</comment>
+  </data>
+  <data name="Groups_CheckBox_ProtectEntries" xml:space="preserve">
+    <value>Protéger les entrées</value>
+    <comment>Check box marking a group's entries as protected against unconfirmed deletion (groups tab). No access key.</comment>
+  </data>
+  <data name="Groups_Tooltip_ProtectEntries" xml:space="preserve">
+    <value>Coché : les entrées de ce groupe ne peuvent pas être supprimées sans confirmation.</value>
+    <comment>Tooltip on the protect-entries check box (groups tab).</comment>
+  </data>
+  <data name="Groups_CheckBox_Shared" xml:space="preserve">
+    <value>Partagé entre les workspaces</value>
+    <comment>Check box marking a group as shared between workspaces (groups tab). No access key, like "Protect entries".</comment>
+  </data>
+  <data name="Groups_Tooltip_Shared" xml:space="preserve">
+    <value>Coché : les entrées de ce groupe sont visibles depuis tous les workspaces.</value>
+    <comment>Tooltip of the shared check box (groups tab).</comment>
+  </data>
+  <data name="Groups_Tooltip_SharedGroup" xml:space="preserve">
+    <value>Partagé entre les workspaces</value>
+    <comment>Tooltip of the 🔗 icon in the group list (groups tab).</comment>
+  </data>
+  <data name="Groups_Btn_NewGroup" xml:space="preserve">
+    <value>_Nouveau groupe</value>
+    <comment>Button resetting the form to create a new group (groups tab). Access key unique within the tab plus the window bottom bar (Save/Cancel).</comment>
+  </data>
+  <data name="Groups_Btn_Save_Add" xml:space="preserve">
+    <value>Ajouter</value>
+    <comment>Label of the group form save button when no group is selected, i.e. creation mode (groups tab). Bound from the view model: no access key.</comment>
+  </data>
+  <data name="Groups_Btn_Save_Edit" xml:space="preserve">
+    <value>Modifier</value>
+    <comment>Label of the group form save button when a group is selected, i.e. edition mode (groups tab). Bound from the view model: no access key.</comment>
+  </data>
+  <data name="Groups_Confirm_DeleteGroup" xml:space="preserve">
+    <value>Supprimer le groupe « {0} » ?
+
+Les entrées du presse-papiers de ce groupe ne seront pas supprimées : elles seront simplement détachées du groupe.</value>
+    <comment>Message of the group deletion confirmation dialog (groups tab). {0} = group name. Two paragraphs: keep the empty line between them.</comment>
+  </data>
+  <data name="ExportImport_Header_Title" xml:space="preserve">
+    <value>Import / Export</value>
+    <comment>Title next to the arrows icon above the import/export panel. Keep the " / " separator pattern.</comment>
+  </data>
+  <data name="ExportImport_Hint_Intro" xml:space="preserve">
+    <value>Exporter ou importer l'historique complet du presse-papiers, y compris les groupes et métadonnées.</value>
+    <comment>Muted hint under the panel title (import/export tab). Wraps on two lines.</comment>
+  </data>
+  <data name="ExportImport_Btn_Export" xml:space="preserve">
+    <value>E_xporter l'historique...</value>
+    <comment>Export button of the import/export tab. FR access key sits on "x": the leading "E" collided with the window Save button (_Enregistrer).</comment>
+  </data>
+  <data name="ExportImport_Btn_Import" xml:space="preserve">
+    <value>_Importer un historique...</value>
+    <comment>Import button of the import/export tab. Access keys unique within the tab plus the window bottom bar (Save/Cancel).</comment>
+  </data>
+  <data name="ExportImport_Btn_ImportDitto" xml:space="preserve">
+    <value>Importer les données de _Ditto...</value>
+    <comment>Import button for data coming from the Ditto clipboard manager (import/export tab). "Ditto" is the app name and stays identical; the access key sits on it in all languages.</comment>
+  </data>
+  <data name="ExportImport_Btn_ExportDitto" xml:space="preserve">
+    <value>Exporter _vers Ditto (.dto)...</value>
+    <comment>Export button producing a .dto file readable by Ditto's "Import Clips" (import/export tab). FR access key "v": E, x, I and D are taken by the neighbouring buttons and the window bottom bar.</comment>
+  </data>
+  <data name="ExportImport_Dialog_ExportTitle" xml:space="preserve">
+    <value>Exporter l'historique Clypher</value>
+    <comment>Title of the save-file dialog opening on the Export button (import/export tab).</comment>
+  </data>
+  <data name="ExportImport_Dialog_ImportTitle" xml:space="preserve">
+    <value>Importer un historique Clypher</value>
+    <comment>Title of the open-file dialog opening on the Import button (import/export tab).</comment>
+  </data>
+  <data name="ExportImport_FileFilter_Json" xml:space="preserve">
+    <value>Fichiers JSON (*.json)|*.json</value>
+    <comment>File-type filter of the export and import dialogs (import/export tab). The "|*.json" part is the Win32 filter syntax and stays identical in all languages.</comment>
+  </data>
+  <data name="ExportImport_FileFilter_Dto" xml:space="preserve">
+    <value>Export Ditto (*.dto)|*.dto</value>
+    <comment>File-type filter of the "Export to Ditto" save dialog (import/export tab). The "|*.dto" part is the Win32 filter syntax and stays identical in all languages.</comment>
+  </data>
+  <data name="ExportImport_Msg_ExportSuccess" xml:space="preserve">
+    <value>Export réussi : {0} entrée(s) exportée(s).</value>
+    <comment>Message box after a successful export (import/export tab). {0} = number of exported entries. Neutral entry form kept in all languages, matching the import summary.</comment>
+  </data>
+  <data name="ExportImport_Dialog_ExportDittoTitle" xml:space="preserve">
+    <value>Exporter vers un fichier Ditto</value>
+    <comment>Title of the save-file dialog opening on the "Export to Ditto" button (import/export tab).</comment>
+  </data>
+  <data name="ExportImport_Msg_ExportDittoUnencrypted" xml:space="preserve">
+    <value>Le fichier .dto ne sera PAS chiffré : tout ce qu'il contient (contenu du presse-papiers) sera lisible par quiconque peut accéder au fichier.
+
+Exporter quand même ?</value>
+    <comment>Warning shown before writing the .dto file (import/export tab), as a Yes/No confirmation. Two paragraphs: keep the empty line between them.</comment>
+  </data>
+  <data name="ExportImport_Msg_ExportDittoSuccess" xml:space="preserve">
+    <value>Export terminé : {0} entrée(s) exportée(s), {1} image(s) ignorée(s) (le format .dto ne porte pas les images).</value>
+    <comment>Message box after a successful Ditto export (import/export tab). {0} = exported entries, {1} = ignored images.</comment>
+  </data>
+  <data name="ExportImport_Msg_ExportFailed" xml:space="preserve">
+    <value>Erreur lors de l'export : {0}</value>
+    <comment>Message box after a failed export (import/export tab). {0} = exception message.</comment>
+  </data>
+  <data name="ExportImport_Msg_ImportSummary" xml:space="preserve">
+    <value>Import terminé :
+• {0} entrée(s) importée(s)
+• {1} doublon(s) ignoré(s)
+• {2} erreur(s)
+• {3} règle(s) de transformation et {4} script(s) importé(s)</value>
+    <comment>Message box after a successful import (import/export tab). {0} = imported entries, {1} = skipped duplicates, {2} = errors, {3} = imported transformation rules, {4} = imported scripts. Five lines, one count per line: keep the line breaks and the "•" bullets.</comment>
+  </data>
+  <data name="ExportImport_Msg_ImportAutomaticTransformations" xml:space="preserve">
+    <value>Ce fichier contient {0} règle(s) ou script(s) de transformation actifs, qui modifieraient automatiquement chaque collage.
+
+Les activer ? Répondre « Non » si le fichier vient de quelqu'un d'autre : ils seront importés, mais désactivés.</value>
+    <comment>Yes/No question shown before an import whose file would add enabled automatic transformation rules or scripts (import/export tab). {0} = number of such rules and scripts. "No" is the default button: they are then imported, but disabled. Two paragraphs: keep the empty line between them.</comment>
+  </data>
+  <data name="ExportImport_Msg_ImportUnsupported" xml:space="preserve">
+    <value>Format non supporté : {0}</value>
+    <comment>Message box when the imported file is not a supported history format (import/export tab). {0} = exception message.</comment>
+  </data>
+  <data name="ExportImport_Msg_ImportFailed" xml:space="preserve">
+    <value>Erreur lors de l'import : {0}</value>
+    <comment>Message box after a failed import (import/export tab). {0} = exception message.</comment>
+  </data>
+  <data name="ExportImport_Title_Export" xml:space="preserve">
+    <value>Clypher — Export</value>
+    <comment>Title of the export result message boxes (import/export tab). The "Clypher —" prefix is shared by every message-box title and stays identical in all languages.</comment>
+  </data>
+  <data name="ExportImport_Title_Import" xml:space="preserve">
+    <value>Clypher — Import</value>
+    <comment>Title of the import result message boxes (import/export tab). The "Clypher —" prefix is shared by every message-box title and stays identical in all languages.</comment>
+  </data>
+  <data name="TagsWindow_Title" xml:space="preserve">
+    <value>Tags</value>
+    <comment>Window title of the tags editor. "Tags" stays identical in all languages.</comment>
+  </data>
+  <data name="TagsWindow_Tooltip_NewTag" xml:space="preserve">
+    <value>Nom du tag (sans espace). Entrée pour ajouter.</value>
+    <comment>Tooltip on the new tag text box of the tags window.</comment>
+  </data>
+  <data name="TagsWindow_Btn_Add" xml:space="preserve">
+    <value>_Ajouter</value>
+    <comment>Add button next to the new tag text box (tags window). Deliberately not the Common_Btn_Add key: this one carries an access key, Common_Btn_* values have none. Access key unique within the window.</comment>
+  </data>
+  <data name="TagsWindow_Tooltip_RemoveTag" xml:space="preserve">
+    <value>Retirer ce tag</value>
+    <comment>Tooltip on the close button of each tag chip in the tags window.</comment>
+  </data>
+  <data name="TagsWindow_Btn_Close" xml:space="preserve">
+    <value>_Fermer</value>
+    <comment>Close button, bottom bar of the tags window. Access key unique within the window.</comment>
+  </data>
+  <data name="EditEntry_Window_Title" xml:space="preserve">
+    <value>Modifier l'entrée</value>
+    <comment>Title of the entry edit window.</comment>
+  </data>
+  <data name="EditEntry_CheckBox_Restore" xml:space="preserve">
+    <value>_Réactiver cet élément</value>
+    <comment>Check box, shown only when editing a deleted entry, that re-activates it on save (edit window). Access key unique within the window.</comment>
+  </data>
+  <data name="EditEntry_Btn_Cancel" xml:space="preserve">
+    <value>A_nnuler</value>
+    <comment>Cancel button, bottom bar of the edit window. Access key unique within the window.</comment>
+  </data>
+  <data name="EditEntry_Btn_Save" xml:space="preserve">
+    <value>_Enregistrer</value>
+    <comment>Save button (default), bottom bar of the edit window. Access key unique within the window.</comment>
+  </data>
+  <data name="EntryMeta_Tooltip_CapturedAt" xml:space="preserve">
+    <value>Date de capture</value>
+    <comment>Tooltip on the date segment of the entry metadata footer (edit and image preview windows).</comment>
+  </data>
+  <data name="EntryMeta_Tooltip_SourceApp" xml:space="preserve">
+    <value>Application source</value>
+    <comment>Tooltip on the source application segment of the entry metadata footer (edit and image preview windows).</comment>
+  </data>
+  <data name="EntryMeta_UnknownApp" xml:space="preserve">
+    <value>(inconnue)</value>
+    <comment>Shown on the second line of a list entry when the source application is not known. Keep it short.</comment>
+  </data>
+  <data name="EntryMeta_Tooltip_Dimensions" xml:space="preserve">
+    <value>Dimensions</value>
+    <comment>Tooltip on the image dimensions segment of the entry metadata footer (edit and image preview windows). "Dimensions" stays identical in all languages.</comment>
+  </data>
+  <data name="ConfirmDialog_Btn_Cancel" xml:space="preserve">
+    <value>_Annuler</value>
+    <comment>Cancel button of the delete confirmation dialog (default and cancel button: Enter and Esc both cancel). Access key unique within the window.</comment>
+  </data>
+  <data name="ConfirmDialog_Btn_Delete" xml:space="preserve">
+    <value>_Supprimer</value>
+    <comment>Dangerous-action button of the delete confirmation dialog. Access key unique within the window.</comment>
+  </data>
+  <data name="ConfirmDialog_Btn_Discard" xml:space="preserve">
+    <value>A_bandonner</value>
+    <comment>Confirmation button label of the discard-changes dialog, set from code. Access key unique within the window (distinct from Cancel).</comment>
+  </data>
+  <data name="ImagePreview_Window_Title" xml:space="preserve">
+    <value>Prévisualisation de l'image</value>
+    <comment>Title of the image preview window.</comment>
+  </data>
+  <data name="ImagePreview_Btn_Close" xml:space="preserve">
+    <value>_Fermer</value>
+    <comment>Close button, bottom bar of the image preview window. Access key unique within the window.</comment>
+  </data>
+  <data name="Tray_Menu_Workspaces" xml:space="preserve">
+    <value>Workspaces</value>
+    <comment>Header of the workspaces submenu of the notification icon context menu; the chosen workspace becomes active. Deliberately no access key: the tray menu is mouse-driven.</comment>
+  </data>
+  <data name="Tray_Menu_NewWorkspace" xml:space="preserve">
+    <value>Nouveau workspace…</value>
+    <comment>Last item of the Workspaces submenu of the notification icon, after a separator: opens Settings > Workspaces ready to create one. Deliberately no access key: the tray menu is mouse-driven.</comment>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>Paramètres</value>
+    <comment>Settings entry of the notification icon context menu. Deliberately no access key: the tray menu is mouse-driven.</comment>
+  </data>
+  <data name="Tray_Tooltip_Workspace" xml:space="preserve">
+    <value>Clypher — {0}</value>
+    <comment>Tray icon tooltip when a non-default workspace is active; {0} is the workspace name (user data). Product name not translated.</comment>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>Quitter</value>
+    <comment>Exit entry of the notification icon context menu. Deliberately no access key: the tray menu is mouse-driven.</comment>
+  </data>
+  <data name="Tray_Notification_EmptyTrashTitle" xml:space="preserve">
+    <value>Corbeille vidée</value>
+    <comment>Title of the notification-area balloon shown after emptying the trash from the command palette. Max 63 characters.</comment>
+  </data>
+  <data name="Tray_Notification_EmptyTrashResult" xml:space="preserve">
+    <value>Base de données : {0} → {1} ({2} libérés)</value>
+    <comment>Body of that balloon. {0} = size before, {1} = size after, {2} = freed size, all formatted by FileSizeFormatter. The → arrow kept identical in all languages. Max 255 characters.</comment>
+  </data>
+  <data name="Tray_Notification_EmptyTrashFailedTitle" xml:space="preserve">
+    <value>Corbeille non vidée</value>
+    <comment>Title of the error balloon when emptying the trash failed. Max 63 characters.</comment>
+  </data>
+  <data name="Tray_Notification_EmptyTrashFailed" xml:space="preserve">
+    <value>Le vidage de la corbeille a échoué — détails dans l'onglet Erreurs des paramètres.</value>
+    <comment>Body of that error balloon. Max 255 characters.</comment>
+  </data>
+  <data name="Tray_Notification_VacuumFailed" xml:space="preserve">
+    <value>La base n'a pas pu être compactée — détails dans l'onglet Erreurs des paramètres.</value>
+    <comment>Body of the error balloon when the trash was emptied but the compaction failed (title: Tray_Notification_EmptyTrashTitle). Max 255 characters.</comment>
+  </data>
+  <data name="Tray_Notification_SettingsResetTitle" xml:space="preserve">
+    <value>Paramètres réinitialisés</value>
+    <comment>Title of the error balloon shown at startup when the settings file could not be read and the default settings are in use. Max 63 characters.</comment>
+  </data>
+  <data name="Tray_Notification_SettingsReset" xml:space="preserve">
+    <value>Le fichier de paramètres est illisible. Les réglages par défaut sont utilisés : les applications exclues sont à ajouter de nouveau. Détails dans l'onglet Erreurs des paramètres.</value>
+    <comment>Body of that balloon (title: Tray_Notification_SettingsResetTitle). Max 255 characters.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Format_Title" xml:space="preserve">
+    <value>{0} : {1}</value>
+    <comment>Command palette row title. {0} = category, {1} = command label. The French value keeps the space before the colon. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Category_Entry" xml:space="preserve">
+    <value>Entrée</value>
+    <comment>Command palette (Ctrl+Shift+P): category label, shown before the command label as "Category: Label". Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Category_Filters" xml:space="preserve">
+    <value>Filtres</value>
+    <comment>Command palette (Ctrl+Shift+P): category label, shown before the command label as "Category: Label". Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Category_Window" xml:space="preserve">
+    <value>Fenêtre</value>
+    <comment>Command palette (Ctrl+Shift+P): category label, shown before the command label as "Category: Label". Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_Paste" xml:space="preserve">
+    <value>Coller l'entrée sélectionnée</value>
+    <comment>Command palette (Ctrl+Shift+P), category Entry: pastes the current entry. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_PastePlainText" xml:space="preserve">
+    <value>Coller l'entrée sélectionnée en texte brut</value>
+    <comment>Command palette (Ctrl+Shift+P), category Entry: pastes the current entry without its HTML formatting. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_PasteAll" xml:space="preserve">
+    <value>Coller toutes les entrées sélectionnées</value>
+    <comment>Command palette (Ctrl+Shift+P), category Entry: pastes every selected entry at once. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_PasteAllReversed" xml:space="preserve">
+    <value>Coller toutes les entrées sélectionnées, ordre inverse</value>
+    <comment>Command palette (Ctrl+Shift+P), category Entry: same, in reverse order. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_PasteWithTransforms" xml:space="preserve">
+    <value>Coller avec des transformations…</value>
+    <comment>Command palette (Ctrl+Shift+P), category Entry: opens the transformations palette. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_TogglePin" xml:space="preserve">
+    <value>Épingler / désépingler</value>
+    <comment>Command palette (Ctrl+Shift+P), category Entry: toggles the pinned state of the selection. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_ManageTags" xml:space="preserve">
+    <value>Gérer les tags…</value>
+    <comment>Command palette (Ctrl+Shift+P), category Entry: opens the tags window for the entry. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_EditOrPreview" xml:space="preserve">
+    <value>Modifier (texte) / prévisualiser (image)</value>
+    <comment>Command palette (Ctrl+Shift+P), category Entry: edits a text entry or previews an image. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_Delete" xml:space="preserve">
+    <value>Supprimer</value>
+    <comment>Command palette (Ctrl+Shift+P), category Entry: deletes the selection, with confirmation. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_ForceDelete" xml:space="preserve">
+    <value>Supprimer sans confirmation</value>
+    <comment>Command palette (Ctrl+Shift+P), category Entry: deletes the selection without asking. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_Restore" xml:space="preserve">
+    <value>Restaurer</value>
+    <comment>Command palette (Ctrl+Shift+P), category Entry: restores deleted entries of the selection. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_UndoDelete" xml:space="preserve">
+    <value>Annuler la dernière suppression</value>
+    <comment>Command palette (Ctrl+Shift+P), category Entry: undoes the last soft deletion. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_EmptyTrash" xml:space="preserve">
+    <value>Vider la corbeille</value>
+    <comment>Command palette (Ctrl+Shift+P), category Entry: permanently deletes the whole trash after a confirmation, then compacts the database. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_SelectAll" xml:space="preserve">
+    <value>Tout sélectionner</value>
+    <comment>Command palette (Ctrl+Shift+P), category Entry: selects every entry of the list. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_RemoveFromGroup" xml:space="preserve">
+    <value>Retirer du groupe</value>
+    <comment>Command palette (Ctrl+Shift+P), category Entry: removes the selection from its group. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_FocusSearch" xml:space="preserve">
+    <value>Rechercher</value>
+    <comment>Command palette (Ctrl+Shift+P), category Filters: moves the focus to the search box. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_FilterByTags" xml:space="preserve">
+    <value>Filtrer par tags</value>
+    <comment>Command palette (Ctrl+Shift+P), category Filters: starts a "/t" tag search in the search box. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_OpenFilters" xml:space="preserve">
+    <value>Tous les filtres…</value>
+    <comment>Command palette (Ctrl+Shift+P), category Filters: opens the filters palette. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_FilterByGroup" xml:space="preserve">
+    <value>Par groupe…</value>
+    <comment>Command palette (Ctrl+Shift+P), category Filters: opens the filters palette on groups. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_FilterByType" xml:space="preserve">
+    <value>Par type…</value>
+    <comment>Command palette (Ctrl+Shift+P), category Filters: opens the filters palette on types. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_FilterByApp" xml:space="preserve">
+    <value>Par application…</value>
+    <comment>Command palette (Ctrl+Shift+P), category Filters: opens the filters palette on applications. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_FilterByState" xml:space="preserve">
+    <value>Par état…</value>
+    <comment>Command palette (Ctrl+Shift+P), category Filters: opens the filters palette on states. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_FilterByPeriod" xml:space="preserve">
+    <value>Par période…</value>
+    <comment>Command palette (Ctrl+Shift+P), category Filters: opens the filters palette on periods. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_SortBy" xml:space="preserve">
+    <value>Trier par…</value>
+    <comment>Command palette (Ctrl+Shift+P), category Filters: opens the filters palette on sort fields. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_ToggleSortDirection" xml:space="preserve">
+    <value>Inverser le sens du tri</value>
+    <comment>Command palette (Ctrl+Shift+P), category Filters: flips ascending / descending. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_ResetFilters" xml:space="preserve">
+    <value>Réinitialiser filtres et tri</value>
+    <comment>Command palette (Ctrl+Shift+P), category Filters: resets every filter and the sort. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_ShowHelp" xml:space="preserve">
+    <value>Raccourcis clavier</value>
+    <comment>Command palette (Ctrl+Shift+P), category Window: shows the keyboard shortcuts help. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_OpenSettings" xml:space="preserve">
+    <value>Paramètres</value>
+    <comment>Command palette (Ctrl+Shift+P), category Window: opens the settings window. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_HideWindow" xml:space="preserve">
+    <value>Masquer la fenêtre</value>
+    <comment>Command palette (Ctrl+Shift+P), category Window: hides the Clypher window. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_Quit" xml:space="preserve">
+    <value>Quitter Clypher</value>
+    <comment>Command palette (Ctrl+Shift+P), category Window: exits the application. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Title" xml:space="preserve">
+    <value>Commandes</value>
+    <comment>Title of the command palette overlay (Ctrl+Shift+P). Keep short.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_TypeHint" xml:space="preserve">
+    <value>Tapez le nom d'une commande</value>
+    <comment>Hint shown in the query area of the command palette overlay while nothing has been typed.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_EmptyText" xml:space="preserve">
+    <value>Aucune commande ne correspond</value>
+    <comment>Text shown in the command palette overlay when the typed query filters out every command.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Btn_Close" xml:space="preserve">
+    <value>Fermer</value>
+    <comment>Close button of the command palette overlay (MinWidth 88 px).</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_KeyboardHelp" xml:space="preserve">
+    <value>Tapez pour filtrer · Entrée exécute · Échap ferme ou revient</value>
+    <comment>Keyboard help line at the bottom of the command palette overlay; wraps at the 360 px minimum window width. "·" separators kept in all languages.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Category_Preferences" xml:space="preserve">
+    <value>Préférences</value>
+    <comment>Command palette (Ctrl+Shift+P): category label, shown before the command label as "Category: Label". Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_State_On" xml:space="preserve">
+    <value>Activé</value>
+    <comment>Command palette: current state of a preference switch, shown on the right of its line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_State_Off" xml:space="preserve">
+    <value>Désactivé</value>
+    <comment>Command palette: current state of a preference switch, shown on the right of its line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_ToggleStartWithWindows" xml:space="preserve">
+    <value>Démarrer avec Windows</value>
+    <comment>Command palette (Ctrl+Shift+P), category Preferences: toggles starting Clypher with the Windows session. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_ToggleCaptureText" xml:space="preserve">
+    <value>Capturer le texte</value>
+    <comment>Command palette (Ctrl+Shift+P), category Preferences: toggles the capture of text entries. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_ToggleCaptureImages" xml:space="preserve">
+    <value>Capturer les images</value>
+    <comment>Command palette (Ctrl+Shift+P), category Preferences: toggles the capture of images. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_ToggleCaptureFiles" xml:space="preserve">
+    <value>Capturer les fichiers</value>
+    <comment>Command palette (Ctrl+Shift+P), category Preferences: toggles the capture of copied file paths. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_ToggleRespectExclusion" xml:space="preserve">
+    <value>Respecter les demandes d'exclusion des applications</value>
+    <comment>Command palette (Ctrl+Shift+P), category Preferences: toggles honouring the clipboard exclusion formats set by applications. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_ToggleCompactDisplay" xml:space="preserve">
+    <value>Affichage compact</value>
+    <comment>Command palette (Ctrl+Shift+P), category Preferences: toggles the compact display of the list. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_ToggleImageHoverPreview" xml:space="preserve">
+    <value>Aperçu des images au survol</value>
+    <comment>Command palette (Ctrl+Shift+P), category Preferences: toggles the image preview shown on mouse hover. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_ChooseTheme" xml:space="preserve">
+    <value>Thème…</value>
+    <comment>Command palette (Ctrl+Shift+P), category Preferences: opens the list of themes. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_State_Current" xml:space="preserve">
+    <value>Actuel</value>
+    <comment>Command palette, second level: marks the value currently in use, shown on the right of its line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_ChoiceHint" xml:space="preserve">
+    <value>Tapez pour filtrer les choix</value>
+    <comment>Command palette, second level (e.g. themes): shown while nothing is typed. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Category_Settings" xml:space="preserve">
+    <value>Paramètres</value>
+    <comment>Command palette (Ctrl+Shift+P): category label, shown before the command label as "Category: Label". Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_GoToGeneral" xml:space="preserve">
+    <value>Général</value>
+    <comment>Command palette (Ctrl+Shift+P), category Settings: opens the Settings window on the General tab. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_GoToMaxHistorySize" xml:space="preserve">
+    <value>Nombre maximum d'entrées dans l'historique</value>
+    <comment>Command palette (Ctrl+Shift+P), category Settings: opens the Settings window on the General tab and focuses the maximum history entries field. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_GoToMaxContentLength" xml:space="preserve">
+    <value>Longueur maximale du contenu capturé</value>
+    <comment>Command palette (Ctrl+Shift+P), category Settings: opens the Settings window on the General tab and focuses the maximum content length field. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_GoToMultiPasteSeparator" xml:space="preserve">
+    <value>Séparateur du collage multiple</value>
+    <comment>Command palette (Ctrl+Shift+P), category Settings: opens the Settings window on the General tab and focuses the multiple paste separator field. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_GoToDeletedEntriesRetention" xml:space="preserve">
+    <value>Purger les éléments supprimés après (jours)</value>
+    <comment>Command palette (Ctrl+Shift+P), category Settings: opens the Settings window on the General tab and focuses the deleted entries purge delay field. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_GoToCompactDatabase" xml:space="preserve">
+    <value>Compacter la base de données</value>
+    <comment>Command palette (Ctrl+Shift+P), category Settings: opens the Settings window on the General tab and focuses the Compact database button. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_GoToHotkey" xml:space="preserve">
+    <value>Raccourci clavier global</value>
+    <comment>Command palette (Ctrl+Shift+P), category Settings: opens the Settings window on the keyboard shortcut tab. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_GoToExcludedApps" xml:space="preserve">
+    <value>Applications exclues</value>
+    <comment>Command palette (Ctrl+Shift+P), category Settings: opens the Settings window on the excluded applications tab. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_GoToTransformRules" xml:space="preserve">
+    <value>Règles de transformation</value>
+    <comment>Command palette (Ctrl+Shift+P), category Settings: opens the Settings window on the transform rules tab. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_GoToScripts" xml:space="preserve">
+    <value>Scripts</value>
+    <comment>Command palette (Ctrl+Shift+P), category Settings: opens the Settings window on the scripts tab. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_GoToGroups" xml:space="preserve">
+    <value>Groupes</value>
+    <comment>Command palette (Ctrl+Shift+P), category Settings: opens the Settings window on the groups tab. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_GoToWorkspaces" xml:space="preserve">
+    <value>Workspaces</value>
+    <comment>Command palette (Ctrl+Shift+P), category Settings: opens the Settings window on the workspaces tab. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_GoToTags" xml:space="preserve">
+    <value>Tags</value>
+    <comment>Command palette (Ctrl+Shift+P), category Settings: opens the Settings window on the tags tab. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_GoToImportExport" xml:space="preserve">
+    <value>Import/Export</value>
+    <comment>Command palette (Ctrl+Shift+P), category Settings: opens the Settings window on the import/export tab. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_GoToStatistics" xml:space="preserve">
+    <value>Statistiques</value>
+    <comment>Command palette (Ctrl+Shift+P), category Settings: opens the Settings window on the statistics tab. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_GoToErrors" xml:space="preserve">
+    <value>Erreurs</value>
+    <comment>Command palette (Ctrl+Shift+P), category Settings: opens the Settings window on the errors tab. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_OpenSettingsFolder" xml:space="preserve">
+    <value>Ouvrir le dossier des paramètres</value>
+    <comment>Command palette (Ctrl+Shift+P), category Settings: opens the folder holding settings.json and the database in Explorer. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_AddToGroup" xml:space="preserve">
+    <value>Ajouter au groupe…</value>
+    <comment>Command palette (Ctrl+Shift+P), category Entry: opens the list of groups; the chosen one receives the selected entries. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_ChooseTagSearchMode" xml:space="preserve">
+    <value>Recherche par tags…</value>
+    <comment>Command palette (Ctrl+Shift+P), category Preferences: opens the choice between the two modes of the /t tag search (all tags, or at least one). Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_ChooseWorkspace" xml:space="preserve">
+    <value>Changer de workspace…</value>
+    <comment>Command palette (Ctrl+Shift+P), category Window: opens the list of active workspaces; the chosen one becomes active. Always listed, even with a single workspace. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Choice_NewWorkspace" xml:space="preserve">
+    <value>Nouveau workspace…</value>
+    <comment>Last choice of the "Switch workspace…" palette level: opens Settings > Workspaces ready to create one, name field focused.</comment>
+  </data>
+  <data name="QuickSearch_CommandPalette_Cmd_MoveToWorkspace" xml:space="preserve">
+    <value>Déplacer vers le workspace…</value>
+    <comment>Command palette (Ctrl+Shift+P), category Entry: opens the list of target workspaces (active one excluded); the chosen one receives the selected entries, without merging duplicates. Only listed with a selection and at least two workspaces. Keep it short, one line. Referenced from C#.</comment>
+  </data>
+  <data name="Workspaces_Btn_Save_Add" xml:space="preserve">
+    <value>Ajouter</value>
+    <comment>Label of the workspace form save button when no workspace is selected, i.e. creation mode (workspaces tab). Bound from the view model: no access key.</comment>
+  </data>
+  <data name="Workspaces_Btn_Save_Edit" xml:space="preserve">
+    <value>Modifier</value>
+    <comment>Label of the workspace form save button when a workspace is selected, i.e. edition mode (workspaces tab). Bound from the view model: no access key.</comment>
+  </data>
+  <data name="Workspaces_Confirm_Delete_Empty" xml:space="preserve">
+    <value>Supprimer le workspace « {0} » ?</value>
+    <comment>Message of the workspace deletion confirmation dialog when it holds no active entry (workspaces tab). {0} = workspace display name.</comment>
+  </data>
+  <data name="Workspaces_Confirm_Delete_One" xml:space="preserve">
+    <value>Supprimer le workspace « {0} » et son élément ? Il part à la corbeille.</value>
+    <comment>Message of the workspace deletion confirmation dialog when it holds exactly one active entry (workspaces tab). {0} = workspace display name. Singular form.</comment>
+  </data>
+  <data name="Workspaces_Confirm_Delete_Many" xml:space="preserve">
+    <value>Supprimer le workspace « {0} » et ses {1} éléments ? Ils partent à la corbeille.</value>
+    <comment>Message of the workspace deletion confirmation dialog when it holds two or more active entries (workspaces tab). {0} = workspace display name, {1} = entry count. Plural form.</comment>
+  </data>
+  <data name="Workspaces_Header_Details" xml:space="preserve">
+    <value>Détails du workspace</value>
+    <comment>Title next to the pencil icon above the workspace form, right panel (workspaces tab).</comment>
+  </data>
+  <data name="Workspaces_Label_Name" xml:space="preserve">
+    <value>Nom du workspace</value>
+    <comment>Small label above the workspace name text box (workspaces tab). No access key.</comment>
+  </data>
+  <data name="Workspaces_Label_Color" xml:space="preserve">
+    <value>Couleur</value>
+    <comment>Small label above the color swatches of the workspace form (workspaces tab). No access key.</comment>
+  </data>
+  <data name="Workspaces_Header_Deleted" xml:space="preserve">
+    <value>Workspaces supprimés</value>
+    <comment>Section header above the deleted workspaces list, left panel (workspaces tab).</comment>
+  </data>
+  <data name="Workspaces_Btn_Delete" xml:space="preserve">
+    <value>_Supprimer le workspace</value>
+    <comment>Delete button under the active workspaces list (workspaces tab). Access key unique within the tab plus the window bottom bar (Save/Cancel).</comment>
+  </data>
+  <data name="Workspaces_Btn_New" xml:space="preserve">
+    <value>_Nouveau workspace</value>
+    <comment>Button resetting the form to create a new workspace (workspaces tab). Access key unique within the tab plus the window bottom bar (Save/Cancel).</comment>
+  </data>
+  <data name="Workspaces_Btn_Restore" xml:space="preserve">
+    <value>_Restaurer</value>
+    <comment>Restore button under the deleted workspaces list (workspaces tab). Access key unique within the tab plus the window bottom bar (Save/Cancel).</comment>
+  </data>
+</root>

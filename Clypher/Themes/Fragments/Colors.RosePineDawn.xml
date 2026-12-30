@@ -1,0 +1,68 @@
+<!-- Rosé Pine Dawn — thème clair. Palette officielle : https://rosepinetheme.com/palette
+     base #FAF4ED · surface #FFFAF3 · overlay #F2E9E1 · highlightMed #DFDAD9 · highlightHigh #CECACD
+     text #575279 · subtle #797593 · muted #9893A5
+     iris #907AA9 · pine #286983 · love #B4637A · gold #EA9D34 · foam #56949F
+
+     Fragment XML sans élément racine : concaténé par ThemeService entre les voiles de
+     polarité et la couche de pinceaux Fluent (cf. outils/Extraire-Fluent.ps1).
+     • Texte atténué : muted #9893A5 ne passe pas 3:1 sur la base — le rôle échoit à subtle
+     #797593 (comme le jeton texte secondaire, la palette n'offre que trois textes).
+     • La palette n'a pas de vert : le succès prend foam, son plus proche équivalent. -->
+
+<!-- === Rampe d'accent (consommée par les pinceaux Fluent) ================== -->
+<Color x:Key="ClypherAccent">#907AA9</Color>
+<Color x:Key="ClypherAccentFill">#907AA9</Color>
+<Color x:Key="ClypherAccentText">#907AA9</Color>
+
+<!-- === Fonds et surfaces =================================================== -->
+<Color x:Key="ApplicationBackgroundColor">#FAF4ED</Color>
+<Color x:Key="SolidBackgroundFillColorBase">#FAF4ED</Color>
+<Color x:Key="SolidBackgroundFillColorBaseAlt">#FFFAF3</Color>
+<Color x:Key="SolidBackgroundFillColorSecondary">#F2E9E1</Color>
+<Color x:Key="SolidBackgroundFillColorTertiary">#FFFAF3</Color>
+<Color x:Key="SolidBackgroundFillColorQuarternary">#DFDAD9</Color>
+<Color x:Key="ControlSolidFillColorDefault">#FFFAF3</Color>
+<Color x:Key="AcrylicBackgroundFillColorDefault">#F2E9E1</Color>
+<Color x:Key="LayerOnMicaBaseAltFillColorTertiary">#FFFAF3</Color>
+
+<!-- === Textes ============================================================== -->
+<Color x:Key="TextFillColorPrimary">#575279</Color>
+<Color x:Key="TextFillColorSecondary">#797593</Color>
+<Color x:Key="TextFillColorTertiary">#9893A5</Color>
+<Color x:Key="TextFillColorDisabled">#9893A5</Color>
+<Color x:Key="TextFillColorInverse">#FAF4ED</Color>
+<!-- « OnAccent » : posé SUR l'accent #907AA9 sombre, donc clair. -->
+<Color x:Key="TextOnAccentFillColorPrimary">#FAF4ED</Color>
+<Color x:Key="TextOnAccentFillColorSecondary">#FFFAF3</Color>
+<Color x:Key="TextOnAccentFillColorDisabled">#CECACD</Color>
+<Color x:Key="TextOnAccentFillColorSelectedText">#FAF4ED</Color>
+
+<!-- === Contours ============================================================ -->
+<Color x:Key="CardStrokeColorDefaultSolid">#FFFAF3</Color>
+<Color x:Key="FocusStrokeColorOuter">#575279</Color>
+
+<!-- === Couleurs sémantiques ================================================ -->
+<Color x:Key="SystemFillColorSuccess">#56949F</Color>
+<Color x:Key="SystemFillColorCaution">#EA9D34</Color>
+<Color x:Key="SystemFillColorCritical">#B4637A</Color>
+<Color x:Key="SystemFillColorSolidNeutral">#9893A5</Color>
+<Color x:Key="SystemFillColorSuccessBackground">#FFFAF3</Color>
+<Color x:Key="SystemFillColorCautionBackground">#FFFAF3</Color>
+<Color x:Key="SystemFillColorCriticalBackground">#FFFAF3</Color>
+<Color x:Key="SystemFillColorSolidAttentionBackground">#DFDAD9</Color>
+<Color x:Key="SystemFillColorSolidNeutralBackground">#DFDAD9</Color>
+
+<!-- === Jetons Clypher (consommés par les vues en DynamicResource) ========== -->
+<SolidColorBrush x:Key="BrushBackground"    Color="#FAF4ED" />
+<SolidColorBrush x:Key="BrushBackgroundAlt" Color="#F2E9E1" />
+<SolidColorBrush x:Key="BrushSurface"       Color="#FFFAF3" />
+<SolidColorBrush x:Key="BrushBorder"        Color="#CECACD" />
+<SolidColorBrush x:Key="BrushAccent"        Color="#907AA9" />
+<SolidColorBrush x:Key="BrushAccentHover"   Color="#286983" />
+<SolidColorBrush x:Key="BrushTextPrimary"   Color="#575279" />
+<SolidColorBrush x:Key="BrushTextSecondary" Color="#797593" />
+<SolidColorBrush x:Key="BrushTextMuted"     Color="#797593" />
+<SolidColorBrush x:Key="BrushDanger"        Color="#B4637A" />
+<SolidColorBrush x:Key="BrushSuccess"       Color="#56949F" />
+<SolidColorBrush x:Key="BrushSelection"     Color="#33907AA9" />
+<SolidColorBrush x:Key="BrushOnAccent"      Color="#FAF4ED" />

@@ -1,0 +1,67 @@
+<!-- Dracula — thème sombre. Palette officielle : https://draculatheme.com/contribute
+     background #282A36 · current line / selection #44475A · comment #6272A4
+     foreground #F8F8F2 · purple #BD93F9 · pink #FF79C6 · red #FF5555 · green #50FA7B
+     yellow #F1FA8C
+
+     Fragment XML sans élément racine : concaténé par ThemeService entre les voiles de
+     polarité et la couche de pinceaux Fluent (cf. outils/Extraire-Fluent.ps1).
+     • La palette ne définit qu'un fond : BaseAlt reprend background (rien de plus sombre).
+     • Deux couleurs de texte seulement (foreground, comment) : Secondary reprend foreground. -->
+
+<!-- === Rampe d'accent (consommée par les pinceaux Fluent) ================== -->
+<Color x:Key="ClypherAccent">#BD93F9</Color>
+<Color x:Key="ClypherAccentFill">#BD93F9</Color>
+<Color x:Key="ClypherAccentText">#BD93F9</Color>
+
+<!-- === Fonds et surfaces =================================================== -->
+<Color x:Key="ApplicationBackgroundColor">#282A36</Color>
+<Color x:Key="SolidBackgroundFillColorBase">#282A36</Color>
+<Color x:Key="SolidBackgroundFillColorBaseAlt">#282A36</Color>
+<Color x:Key="SolidBackgroundFillColorSecondary">#44475A</Color>
+<Color x:Key="SolidBackgroundFillColorTertiary">#44475A</Color>
+<Color x:Key="SolidBackgroundFillColorQuarternary">#6272A4</Color>
+<Color x:Key="ControlSolidFillColorDefault">#44475A</Color>
+<Color x:Key="AcrylicBackgroundFillColorDefault">#44475A</Color>
+<Color x:Key="LayerOnMicaBaseAltFillColorTertiary">#44475A</Color>
+
+<!-- === Textes ============================================================== -->
+<Color x:Key="TextFillColorPrimary">#F8F8F2</Color>
+<Color x:Key="TextFillColorSecondary">#F8F8F2</Color>
+<Color x:Key="TextFillColorTertiary">#6272A4</Color>
+<Color x:Key="TextFillColorDisabled">#44475A</Color>
+<Color x:Key="TextFillColorInverse">#282A36</Color>
+<!-- « OnAccent » : posé SUR l'accent #BD93F9 lumineux, donc sombre. -->
+<Color x:Key="TextOnAccentFillColorPrimary">#282A36</Color>
+<Color x:Key="TextOnAccentFillColorSecondary">#44475A</Color>
+<Color x:Key="TextOnAccentFillColorDisabled">#6272A4</Color>
+<Color x:Key="TextOnAccentFillColorSelectedText">#282A36</Color>
+
+<!-- === Contours ============================================================ -->
+<Color x:Key="CardStrokeColorDefaultSolid">#44475A</Color>
+<Color x:Key="FocusStrokeColorOuter">#F8F8F2</Color>
+
+<!-- === Couleurs sémantiques ================================================ -->
+<Color x:Key="SystemFillColorSuccess">#50FA7B</Color>
+<Color x:Key="SystemFillColorCaution">#F1FA8C</Color>
+<Color x:Key="SystemFillColorCritical">#FF5555</Color>
+<Color x:Key="SystemFillColorSolidNeutral">#6272A4</Color>
+<Color x:Key="SystemFillColorSuccessBackground">#44475A</Color>
+<Color x:Key="SystemFillColorCautionBackground">#44475A</Color>
+<Color x:Key="SystemFillColorCriticalBackground">#44475A</Color>
+<Color x:Key="SystemFillColorSolidAttentionBackground">#6272A4</Color>
+<Color x:Key="SystemFillColorSolidNeutralBackground">#6272A4</Color>
+
+<!-- === Jetons Clypher (consommés par les vues en DynamicResource) ========== -->
+<SolidColorBrush x:Key="BrushBackground"    Color="#282A36" />
+<SolidColorBrush x:Key="BrushBackgroundAlt" Color="#44475A" />
+<SolidColorBrush x:Key="BrushSurface"       Color="#44475A" />
+<SolidColorBrush x:Key="BrushBorder"        Color="#6272A4" />
+<SolidColorBrush x:Key="BrushAccent"        Color="#BD93F9" />
+<SolidColorBrush x:Key="BrushAccentHover"   Color="#FF79C6" />
+<SolidColorBrush x:Key="BrushTextPrimary"   Color="#F8F8F2" />
+<SolidColorBrush x:Key="BrushTextSecondary" Color="#6272A4" />
+<SolidColorBrush x:Key="BrushTextMuted"     Color="#6272A4" />
+<SolidColorBrush x:Key="BrushDanger"        Color="#FF5555" />
+<SolidColorBrush x:Key="BrushSuccess"       Color="#50FA7B" />
+<SolidColorBrush x:Key="BrushSelection"     Color="#33BD93F9" />
+<SolidColorBrush x:Key="BrushOnAccent"      Color="#282A36" />

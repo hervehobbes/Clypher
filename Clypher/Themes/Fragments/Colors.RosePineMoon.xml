@@ -1,0 +1,67 @@
+<!-- Rosé Pine Moon — thème sombre. Palette officielle : https://rosepinetheme.com/palette
+     base #232136 · surface #2A273F · overlay #393552 · highlightMed #44415A
+     text #E0DEF4 · subtle #908CAA · muted #6E6A86 · _nc #1F1D30
+     rose #EA9A97 · iris #C4A7E7 · love #EB6F92 · gold #F6C177 · foam #9CCFD8
+
+     Fragment XML sans élément racine : concaténé par ThemeService entre les voiles de
+     polarité et la couche de pinceaux Fluent (cf. outils/Extraire-Fluent.ps1).
+     • Le rose de Moon est #EA9A97 (celui de Rosé Pine de base ne s'y transpose pas).
+     • La palette n'a pas de vert : le succès prend foam, son plus proche équivalent. -->
+
+<!-- === Rampe d'accent (consommée par les pinceaux Fluent) ================== -->
+<Color x:Key="ClypherAccent">#EA9A97</Color>
+<Color x:Key="ClypherAccentFill">#EA9A97</Color>
+<Color x:Key="ClypherAccentText">#EA9A97</Color>
+
+<!-- === Fonds et surfaces =================================================== -->
+<Color x:Key="ApplicationBackgroundColor">#232136</Color>
+<Color x:Key="SolidBackgroundFillColorBase">#232136</Color>
+<Color x:Key="SolidBackgroundFillColorBaseAlt">#1F1D30</Color>
+<Color x:Key="SolidBackgroundFillColorSecondary">#2A273F</Color>
+<Color x:Key="SolidBackgroundFillColorTertiary">#393552</Color>
+<Color x:Key="SolidBackgroundFillColorQuarternary">#44415A</Color>
+<Color x:Key="ControlSolidFillColorDefault">#393552</Color>
+<Color x:Key="AcrylicBackgroundFillColorDefault">#2A273F</Color>
+<Color x:Key="LayerOnMicaBaseAltFillColorTertiary">#393552</Color>
+
+<!-- === Textes ============================================================== -->
+<Color x:Key="TextFillColorPrimary">#E0DEF4</Color>
+<Color x:Key="TextFillColorSecondary">#908CAA</Color>
+<Color x:Key="TextFillColorTertiary">#6E6A86</Color>
+<Color x:Key="TextFillColorDisabled">#6E6A86</Color>
+<Color x:Key="TextFillColorInverse">#232136</Color>
+<!-- « OnAccent » : posé SUR l'accent #EA9A97 lumineux, donc sombre. -->
+<Color x:Key="TextOnAccentFillColorPrimary">#232136</Color>
+<Color x:Key="TextOnAccentFillColorSecondary">#2A273F</Color>
+<Color x:Key="TextOnAccentFillColorDisabled">#6E6A86</Color>
+<Color x:Key="TextOnAccentFillColorSelectedText">#232136</Color>
+
+<!-- === Contours ============================================================ -->
+<Color x:Key="CardStrokeColorDefaultSolid">#393552</Color>
+<Color x:Key="FocusStrokeColorOuter">#E0DEF4</Color>
+
+<!-- === Couleurs sémantiques ================================================ -->
+<Color x:Key="SystemFillColorSuccess">#9CCFD8</Color>
+<Color x:Key="SystemFillColorCaution">#F6C177</Color>
+<Color x:Key="SystemFillColorCritical">#EB6F92</Color>
+<Color x:Key="SystemFillColorSolidNeutral">#908CAA</Color>
+<Color x:Key="SystemFillColorSuccessBackground">#393552</Color>
+<Color x:Key="SystemFillColorCautionBackground">#393552</Color>
+<Color x:Key="SystemFillColorCriticalBackground">#393552</Color>
+<Color x:Key="SystemFillColorSolidAttentionBackground">#44415A</Color>
+<Color x:Key="SystemFillColorSolidNeutralBackground">#44415A</Color>
+
+<!-- === Jetons Clypher (consommés par les vues en DynamicResource) ========== -->
+<SolidColorBrush x:Key="BrushBackground"    Color="#232136" />
+<SolidColorBrush x:Key="BrushBackgroundAlt" Color="#2A273F" />
+<SolidColorBrush x:Key="BrushSurface"       Color="#393552" />
+<SolidColorBrush x:Key="BrushBorder"        Color="#44415A" />
+<SolidColorBrush x:Key="BrushAccent"        Color="#EA9A97" />
+<SolidColorBrush x:Key="BrushAccentHover"   Color="#C4A7E7" />
+<SolidColorBrush x:Key="BrushTextPrimary"   Color="#E0DEF4" />
+<SolidColorBrush x:Key="BrushTextSecondary" Color="#908CAA" />
+<SolidColorBrush x:Key="BrushTextMuted"     Color="#6E6A86" />
+<SolidColorBrush x:Key="BrushDanger"        Color="#EB6F92" />
+<SolidColorBrush x:Key="BrushSuccess"       Color="#9CCFD8" />
+<SolidColorBrush x:Key="BrushSelection"     Color="#33EA9A97" />
+<SolidColorBrush x:Key="BrushOnAccent"      Color="#232136" />

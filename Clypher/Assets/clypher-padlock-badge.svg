@@ -1,0 +1,22 @@
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2E8BF0"/>
+      <stop offset="1" stop-color="#5B40F7"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bgA)"/>
+  <!-- clipboard clip -->
+  <path d="M94 70 v-16 a16 16 0 0 1 16 -16 h28 a16 16 0 0 1 16 16 v16 z" fill="#C9D8FB"/>
+  <rect x="60" y="54" width="128" height="160" rx="18" fill="#FFFFFF"/>
+  <rect x="94" y="54" width="60" height="16" fill="#C9D8FB"/>
+  <!-- text lines -->
+  <rect x="82" y="96" width="84" height="13" rx="6.5" fill="#B9C6E8"/>
+  <rect x="82" y="122" width="64" height="13" rx="6.5" fill="#B9C6E8"/>
+  <rect x="82" y="148" width="64" height="13" rx="6.5" fill="#B9C6E8"/>
+  <!-- padlock badge -->
+  <path d="M165 158 v-19 a15 15 0 0 1 30 0 v19" fill="none" stroke="#FFB900" stroke-width="15" stroke-linecap="round"/>
+  <rect x="144" y="152" width="72" height="62" rx="16" fill="#FFB900"/>
+  <circle cx="180" cy="176" r="7" fill="#7A4E00"/>
+  <rect x="176" y="178" width="8" height="18" rx="4" fill="#7A4E00"/>
+</svg>

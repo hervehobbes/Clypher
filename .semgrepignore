@@ -1,0 +1,12 @@
+# Fichiers et dossiers ignorés par Semgrep.
+#
+# ATTENTION : un .semgrepignore explicite REMPLACE la liste par défaut de Semgrep.
+# La directive ci-dessous réintègre le .gitignore du dépôt (bin/, obj/, .vs/…), sans
+# quoi Semgrep analyserait les artefacts de build.
+:include .gitignore
+
+# Projets de tests : les règles ci-dessus visent le code de production. Un test a le
+# droit de forger une regex sans plafond ou un chemin de données à lui — c'est même
+# souvent le sujet du test.
+Clypher.Tests/
+Clypher.UiTests/

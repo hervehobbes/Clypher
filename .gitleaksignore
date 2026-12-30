@@ -1,0 +1,9 @@
+# Fingerprints (file:rule:line, valid for any commit) of the only accepted detections: dummy
+# values used to test the sensitive content detector, never real credentials. No path
+# allowlist: a real secret added to these files later must still be reported.
+Clypher.Tests/Services/ClipboardServiceTests.cs:generic-api-key:209
+Clypher.Tests/Services/ClipboardServiceTests.cs:generic-api-key:228
+Clypher.Tests/Services/SensitiveContentDetectorTests.cs:gitlab-pat:14
+Clypher.Tests/Services/SensitiveContentDetectorTests.cs:private-key:16
+Clypher.Tests/Services/SensitiveContentDetectorTests.cs:private-key:18
+Clypher.Tests/Services/SensitiveContentDetectorTests.cs:sonar-api-token:26
